@@ -1,6 +1,8 @@
 .site-header .header-inner { flex-wrap: wrap; row-gap: 0.35rem; padding: 0.45rem 0; }
 .site-header .nav { width: 100%; justify-content: flex-end; }
 .header-tools { display: flex; align-items: center; gap: 0.7rem; margin-left: auto; }
+.lang-switch { display: flex; gap: 0.35rem; }
+.lang-switch a { color: #fff; text-decoration: none; font-size: 0.75rem; letter-spacing: 0.04em; }
 .season-switch { display: flex; gap: 0.25rem; background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0.2rem; }
 .season-switch button, .trip-link {
   border: 0;
@@ -29,6 +31,52 @@ body:not(:has(.hero)) .site-header { background: var(--ink); }
 .portal-main { padding: 6.5rem 0 3rem; }
 .site-header + .portal-main { margin-top: 0; }
 .portal-hero { margin-bottom: 1.5rem; }
+.hospitality-hero { min-height: min(78vh, 720px); }
+.hospitality-hero img { height: min(78vh, 720px); object-position: center 42%; }
+.hospitality-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13,23,32,0.18) 0%, rgba(13,23,32,0.62) 100%);
+}
+.hospitality-hero-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7.5rem;
+  z-index: 1;
+  color: #fff;
+  text-align: center;
+}
+.hospitality-hero-copy .kicker { color: #fff; letter-spacing: 0.16em; }
+.hospitality-hero-copy h1 {
+  margin: 0.2rem 0 0.8rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 0.95;
+}
+.hospitality-hero-copy p { max-width: 46rem; margin: 0 auto; }
+.hospitality-search { position: relative; z-index: 2; margin-top: -4.2rem; margin-bottom: 1.4rem; }
+.hospitality-filters {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.15rem 1.25rem 1.25rem;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(17,30,41,0.14);
+}
+.hospitality-filters label { display: grid; gap: 0.35rem; font-weight: 650; }
+.hospitality-filters input, .hospitality-filters select {
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 1rem;
+  background: #f1f3f5;
+  font: inherit;
+}
+.hospitality-hint, [data-hospitality-count] { margin: 1rem 0 0; color: #5c6b76; }
+.hospitality-results { padding-bottom: 2.5rem; }
 .listing-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; }
 .experience-filters {
   display: grid;
@@ -180,7 +228,9 @@ html[data-season="summer"] .hero img { object-position: center 42%; }
   .site-header .logo { max-width: 108px; height: auto; }
   .hero { margin-top: 0; }
   .site-header { background: var(--ink); }
-  .card-grid, .filters { grid-template-columns: 1fr; }
+  .card-grid, .filters, .hospitality-filters { grid-template-columns: 1fr; }
+  .hospitality-hero-copy { bottom: 6.2rem; text-align: left; }
+  .hospitality-search { margin-top: -2.4rem; }
   .explore-area text { display: none; }
   .nav.open { top: 100%; }
 }

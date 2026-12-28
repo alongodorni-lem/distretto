@@ -15,7 +15,12 @@
     "test:events": "node scripts/test-events.mjs",
     "test:soci": "node data/source/verifica.mjs",
     "admin": "node scripts/admin-server.mjs",
-    "bollettini": "node scripts/refresh-bollettini.mjs"
+    "bollettini": "node scripts/refresh-bollettini.mjs",
+    "migration:map": "node scripts/build-redirect-map.mjs",
+    "migration:sitemap": "node scripts/build-sitemap.mjs",
+    "migration:verify": "node scripts/verify-migration.mjs",
+    "migration:simulate": "node scripts/simulate-domain.mjs",
+    "test:migration": "node scripts/test-migration-router.mjs"
   },
   "dependencies": {
     "astro": "^5.16.6"

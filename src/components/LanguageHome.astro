@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import "../styles/global.css";
+import "../styles/portal.css";
+
+interface Props {
+  lang: "en" | "fr" | "de";
+  title: string;
+  description: string;
+  lead: string;
+}
+const { lang, title, description, lead } = Astro.props;
+---
+<Base title={title} description={description} canonicalPath={`/${lang}`}>
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">{lang.toUpperCase()}</p>
+      <h1>{title}</h1>
+      <p>{lead}</p>
+      <p>Gli alias originali restano invariati, con il prefisso <code>/{lang}</code>. Le schede storiche di questa lingua restano su Drupal finché non vengono migrate, e non vengono reindirizzate alla homepage italiana.</p>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

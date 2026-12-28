@@ -1,4 +1,6 @@
-const ORIGIN = process.env.DRUPAL_ORIGIN || "https://www.distrettolaghi.it";
+import { loadDomains } from "../lib/domains.mjs";
+
+const ORIGIN = loadDomains().drupalBaseUrl;
 const MAX_CONCURRENT = 2;
 
 let active = 0;

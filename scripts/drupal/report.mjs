@@ -1,5 +1,8 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { CONTENT_TYPES } from "./fields.mjs";
+import { loadDomains } from "../lib/domains.mjs";
+
+const drupalBase = loadDomains().drupalBaseUrl;
 
 async function readJson(file, fallback) {
   try {
@@ -19,8 +22,8 @@ const sitemap = (await readFile("data/source/url.csv", "utf8"))
   .map((line) => line.split(";")[1])
   .filter(Boolean);
 const distinct = [...new Set(sitemap)];
-const importedPaths = new Set(urls.map((item) => `https://www.distrettolaghi.it${item.path}`));
-const italian = distinct.filter((url) => url.startsWith("https://www.distrettolaghi.it/it"));
+const importedPaths = new Set(urls.map((item) => `${drupalBase}${item.path}`));
+const italian = distinct.filter((url) => url.startsWith(`${drupalBase}/it`));
 const covered = italian.filter((url) => importedPaths.has(url));
 const counts = {};
 for (const type of CONTENT_TYPES) counts[type] = (await readJson(`data/archive/${type}.json`, [])).length;

@@ -8,16 +8,65 @@ import "../../styles/global.css";
 import "../../styles/portal.css";
 
 const items = loadType("struttura");
+const qualities = ["1 stella", "2 stelle", "3 stelle", "4 stelle", "5 stelle", "5 stelle lusso", "1 girasole", "2 girasoli", "3 girasoli", "4 girasoli", "5 girasoli"];
+const typologies = ["Alberghi", "Bed&Breakfast", "Affittacamere", "Campeggi", "Agriturismi", "Case e Appartamenti Vacanza", "Case per Ferie", "Residenze Turistico Alberghiere", "Residenze di Campagna", "Rifugi", "Ostelli", "Alloggi Vacanze", "Strutture ricettive innovative"];
+const services = ["Accesso disabili", "Centro benessere", "Piscina", "Sala congressi", "Animali ammessi"];
+const hero = "https://www.distrettolaghi.it/sites/default/files/styles/banner/public/page/preview/terrazza5_suite_hemingway_desilesborromees_ph_silvia_longodorni.jpg";
 ---
-<Base title="Ospitalità | Distretto dei Laghi" description="Strutture ricettive del Distretto Turistico dei Laghi." canonicalPath="/it/ospitalita">
+<Base title="Ospitalità | Distretto dei Laghi" description="Strutture ricettive del Distretto Turistico dei Laghi." canonicalPath="/it/ospitalita" image={hero}>
   <SiteHeader />
-  <main id="contenuto" class="portal-main">
-    <section class="wrap portal-hero">
-      <p class="kicker">Dove stare</p>
-      <h1>Ospitalità</h1>
+  <main id="contenuto">
+    <section class="hero hospitality-hero">
+      <img
+        src={hero}
+        alt="Colazione al Grand Hotel des Iles Borromées & SPA - Archivio Fotografico Distretto Turistico dei Laghi, Foto di Silvia Longo Dorni"
+        width="1920"
+        height="900"
+      />
+      <div class="hospitality-hero-copy wrap">
+        <p class="kicker">Distretto dei Laghi</p>
+        <h1>Ospitalità</h1>
+        <p>Vacanza al lago o in montagna? Dai lussuosi grand hotels a bordo lago, agli spa hotels montani o gli intimi boutique hotels tra le colline. Dai camping villages family friendly dotati di ogni comfort agli agriturismi dove si respira aria di campagna. La scelta è ampia… l'ospitalità è per tradizione.</p>
+      </div>
     </section>
-    <section class="wrap card-grid">
-      {items.map((item) => <ContentCard item={item} />)}
+    <section class="wrap hospitality-search">
+      <form class="hospitality-filters" data-hospitality-filters>
+        <label>Dove
+          <input type="search" name="dove" placeholder="Comune o area di interesse..." autocomplete="off" />
+        </label>
+        <label>Qualità struttura
+          <select name="qualita">
+            <option value="">Seleziona</option>
+            {qualities.map((value) => <option value={value}>{value}</option>)}
+          </select>
+        </label>
+        <label>Tipologia struttura
+          <select name="tipologia">
+            <option value="">Seleziona</option>
+            {typologies.map((value) => <option value={value}>{value}</option>)}
+          </select>
+        </label>
+        <label>Servizi
+          <select name="servizi">
+            <option value="">Seleziona</option>
+            {services.map((value) => <option value={value}>{value}</option>)}
+          </select>
+        </label>
+      </form>
+      <p class="hospitality-hint" data-hospitality-hint>Usa il formulario per cercare le strutture.</p>
+      <p data-hospitality-count hidden></p>
+    </section>
+    <section class="wrap hospitality-results" data-hospitality-results hidden>
+      <div class="card-grid">
+        {items.map((item) => (
+          <ContentCard
+            item={item}
+            hidden
+            hideBook
+            meta={[item.typology || item.categories[0], item.quality, item.comune].filter(Boolean).join(" · ")}
+          />
+        ))}
+      </div>
     </section>
   </main>
   <SiteFooter />

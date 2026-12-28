@@ -16,8 +16,8 @@ export const TYPE_QUERY = {
   },
   struttura: {
     fields:
-      "title,path,langcode,changed,status,created,body,field_indirizzo,field_geolocation,field_sito_web,field_link_prenota,field_email,field_telefono,field_disabili,field_mostra_su_esplora,metatag,field_foto,field_preview,field_comuni,field_localita,field_tipologia_struttura",
-    include: "field_preview,field_foto,field_comuni,field_localita,field_tipologia_struttura",
+      "title,path,langcode,changed,status,created,body,field_indirizzo,field_geolocation,field_sito_web,field_link_prenota,field_email,field_telefono,field_disabili,field_animali_ammessi,field_centro_benessere,field_piscina,field_sala_congressi,field_mostra_su_esplora,metatag,field_foto,field_preview,field_comuni,field_localita,field_tipologia_struttura,field_qualita_struttura,field_servizi_struttura",
+    include: "field_preview,field_foto,field_comuni,field_localita,field_tipologia_struttura,field_qualita_struttura,field_servizi_struttura",
   },
   ispirazione: {
     fields: "title,path,langcode,changed,status,created,body,metatag,field_preview,field_localita",

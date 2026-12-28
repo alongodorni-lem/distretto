@@ -45,5 +45,9 @@ npm run build
 
 - `PUBLIC_SITE_ENV`: `local` | `staging` | `production`. Default `staging`.
 - `DRUPAL_ORIGIN`: default `https://www.distrettolaghi.it`.
-- `PUBLIC_SITE_URL`: URL del clone.
+- `PUBLIC_SITE_URL`: `https://www.lagomaggiore.it` in produzione futura.
+- `LEGACY_SITE_URL`: `https://www.distrettolaghi.it`.
+- `DRUPAL_BASE_URL`: origine Drupal attuale, default `https://www.distrettolaghi.it`.
+- `FUTURE_DRUPAL_ORIGIN`: `https://cms.distrettolaghi.it`.
+- `STAGING_URL`: `https://distretto.onrender.com`.
 - Indicizzazione consentita solo se `PUBLIC_SITE_ENV=production` e `PUBLIC_ALLOW_INDEX=true`.

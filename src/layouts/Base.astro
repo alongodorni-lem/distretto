@@ -1,24 +1,49 @@
 ---
+import { absoluteUrl, allowIndex, canonicalOrigin, domains, languageFromPath } from "../lib/domains";
+
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  image?: string;
 }
-const { title, description, canonicalPath = "/it" } = Astro.props;
-const env = import.meta.env.PUBLIC_SITE_ENV || "staging";
-const allowIndex = env === "production" && import.meta.env.PUBLIC_ALLOW_INDEX === "true";
-const canonical = new URL(canonicalPath, Astro.site || "https://distretto.onrender.com").href;
+const { title, description, canonicalPath = "/", image = "" } = Astro.props;
+const env = domains.siteEnv;
+const indexable = allowIndex();
+const lang = languageFromPath(canonicalPath);
+const canonical = absoluteUrl(canonicalPath, canonicalOrigin());
+const languageHome = (code: string) => absoluteUrl(code === "it" ? "/it" : `/${code}`, canonicalOrigin());
+const ogImage = image || absoluteUrl("/hero-isole-di-luce.jpg", canonicalOrigin());
 ---
 <!doctype html>
-<html lang="it" data-season="winter" data-env={env}>
+<html lang={lang} data-season="winter" data-env={env}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={allowIndex ? "index, follow" : "noindex, nofollow"} />
+    <meta name="robots" content={indexable ? "index, follow" : "noindex, nofollow"} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="it" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    {canonicalPath === "/" || canonicalPath === "/it" || canonicalPath === "/en" || canonicalPath === "/fr" || canonicalPath === "/de" ? (
+      <>
+        <link rel="alternate" hreflang="it" href={languageHome("it")} />
+        <link rel="alternate" hreflang="en" href={languageHome("en")} />
+        <link rel="alternate" hreflang="fr" href={languageHome("fr")} />
+        <link rel="alternate" hreflang="de" href={languageHome("de")} />
+        <link rel="alternate" hreflang="x-default" href={languageHome("it")} />
+      </>
+    ) : null}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Distretto Turistico dei Laghi" />
+    <meta property="og:locale" content={lang === "it" ? "it_IT" : lang === "en" ? "en_GB" : lang === "fr" ? "fr_FR" : "de_DE"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" href="/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

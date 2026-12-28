@@ -1,4 +1,4 @@
-export const official = "https://www.distrettolaghi.it";
+export const official = (typeof process !== "undefined" && (process.env.DRUPAL_BASE_URL || process.env.DRUPAL_ORIGIN)) || "https://www.distrettolaghi.it";
 
 export const isoleOffers = [
   {

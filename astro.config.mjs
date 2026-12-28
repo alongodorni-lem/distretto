@@ -1,8 +1,13 @@
 import { defineConfig } from "astro/config";
 
+const drupalBase = (process.env.DRUPAL_BASE_URL || process.env.DRUPAL_ORIGIN || "https://www.distrettolaghi.it").replace(/\/+$/, "");
+const site = process.env.PUBLIC_SITE_ENV === "production"
+  ? (process.env.PUBLIC_SITE_URL || "https://www.lagomaggiore.it")
+  : (process.env.STAGING_URL || "https://distretto.onrender.com");
+
 const ddlProxy = {
   "/ddl": {
-    target: "https://www.distrettolaghi.it",
+    target: drupalBase,
     changeOrigin: true,
     rewrite: (path) => path.replace(/^\/ddl/, ""),
   },
@@ -19,7 +24,7 @@ const ddlProxy = {
 };
 
 export default defineConfig({
-  site: "https://distretto.onrender.com",
+  site,
   output: "static",
   vite: {
     server: { proxy: ddlProxy },

@@ -495,6 +495,48 @@ function initExplore() {
   showHighlights();
 }
 
+function initHospitalityFilters() {
+  const form = document.querySelector("[data-hospitality-filters]");
+  const results = document.querySelector("[data-hospitality-results]");
+  const hint = document.querySelector("[data-hospitality-hint]");
+  const count = document.querySelector("[data-hospitality-count]");
+  if (!form || !results) return;
+  const cards = [...results.querySelectorAll("[data-card]")];
+  const apply = () => {
+    const dove = String(form.dove?.value || "").trim().toLowerCase();
+    const qualita = String(form.qualita?.value || "");
+    const tipologia = String(form.tipologia?.value || "");
+    const servizi = String(form.servizi?.value || "");
+    const active = Boolean(dove || qualita || tipologia || servizi);
+    results.hidden = !active;
+    if (hint) hint.hidden = active;
+    if (!active) {
+      cards.forEach((card) => { card.hidden = true; });
+      if (count) count.hidden = true;
+      return;
+    }
+    let shown = 0;
+    cards.forEach((card) => {
+      const hay = String(card.getAttribute("data-search") || "").toLowerCase();
+      const services = (card.getAttribute("data-services") || "").split("|").filter(Boolean);
+      const match = (!dove || hay.includes(dove))
+        && (!qualita || card.getAttribute("data-quality") === qualita)
+        && (!tipologia || card.getAttribute("data-tipologia") === tipologia)
+        && (!servizi || services.includes(servizi));
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (count) {
+      count.hidden = false;
+      count.textContent = shown ? `${shown} strutture trovate` : "Nessuna struttura corrisponde ai filtri.";
+    }
+  };
+  form.addEventListener("input", apply);
+  form.addEventListener("change", apply);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  apply();
+}
+
 function initSearch() {
   const input = document.querySelector("[data-search-input]");
   const results = document.querySelector("[data-search-results]");
@@ -525,5 +567,6 @@ initChooser();
 initPreferences();
 filterSeasonLists();
 initExperienceFilters();
+initHospitalityFilters();
 initSearch();
 initExplore();

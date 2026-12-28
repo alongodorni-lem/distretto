@@ -1,12 +1,17 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { canonicalOrigin, loadDomains } from "./lib/domains.mjs";
+
+const domains = loadDomains();
+const canonicalBase = canonicalOrigin(domains);
+const robots = domains.allowIndex ? "index, follow" : "noindex, nofollow";
 
 const types = [
   "evento", "luogo", "percorso_outdoor", "struttura", "ispirazione", "prodotto_enogastronomico",
   "ricetta", "webcam", "ebook", "article", "page", "categoria", "sottocategoria", "news_media_room",
   "foto_mediaroom", "video_mediaroom", "press_media_room", "monti_e_laghi_today", "amministrazione_trasparente",
 ];
-const reserved = new Set(["/it", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi"]);
+const reserved = new Set(["/it", "/en", "/fr", "/de", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi"]);
 
 function esc(value) {
   return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -17,12 +22,12 @@ function safeHtml(html) {
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/javascript:/gi, "")
-    .replace(/\shref=(["'])https?:\/\/(?:www\.)?distrettolaghi\.it([^"'#]*)/gi, (_match, quote, rest) => {
+    .replace(/\shref=(["'])https?:\/\/(?:www\.)?(?:distrettolaghi\.it|lagomaggiore\.it)([^"'#]*)/gi, (_match, quote, rest) => {
       const path = String(rest || "").split("?")[0];
       const href = path.startsWith("/") ? path || "/" : "/";
       return ` href=${quote}${href === "/it" || href === "/it/" ? "/" : href}`;
     })
-    .replace(/\ssrc=(["'])\/(?!\/)/gi, ' src=$1https://www.distrettolaghi.it/');
+    .replace(/\ssrc=(["'])\/(?!\/)/gi, ` src=$1${domains.drupalBaseUrl}/`);
 }
 
 function romeToday() {
@@ -78,14 +83,30 @@ for (const type of types) {
         ? "<p class=\"notice\">Evento appena concluso.</p>"
         : "";
     const html = `<!doctype html>
-<html lang="it" data-season="winter" data-env="staging">
+<html lang="it" data-season="winter" data-env="${domains.siteEnv}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(item.seoTitle || item.title)}</title>
   <meta name="description" content="${esc(item.seoDescription || item.summary || item.title)}">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://distretto.onrender.com${esc(item.path)}">
+  <meta name="robots" content="${robots}">
+  <link rel="canonical" href="${canonicalBase}${esc(item.path)}">
+  <link rel="alternate" hreflang="it" href="${canonicalBase}${esc(item.path)}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Distretto Turistico dei Laghi">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="${esc(item.seoTitle || item.title)}">
+  <meta property="og:description" content="${esc(item.seoDescription || item.summary || item.title)}">
+  <meta property="og:url" content="${canonicalBase}${esc(item.path)}">
+  ${item.image ? `<meta property="og:image" content="${esc(item.image)}">` : ""}
+  <script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": item.type === "evento" ? "Event" : item.type === "struttura" ? "LodgingBusiness" : "TouristAttraction",
+    name: item.title,
+    description: item.seoDescription || item.summary || item.title,
+    url: `${canonicalBase}${item.path}`,
+    image: item.image || undefined,
+  })}</script>
   <link rel="icon" href="/logo.svg">
   ${css.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n  ")}
 </head>
@@ -109,7 +130,7 @@ for (const type of types) {
       <div class="detail-actions">
         <button class="heart" type="button" data-heart data-uuid="${esc(item.uuid)}" data-title="${esc(item.title)}" data-path="${esc(item.path)}" data-type="${esc(item.type)}" data-image="${esc(item.image)}">Salva nel mio viaggio</button>
         ${(() => { const href = String(item.website || "").replace(/^https?:\/\/(?:www\.)?distrettolaghi\.it(?=\/|$)/i, "") || ""; const local = href.startsWith("/") ? href : item.website; return local && local !== item.path ? directLink(local, item.type === "luogo" ? "Visita sito" : "Visita il sito", local.startsWith("/") ? undefined : socioForWebsite(item.website, soci)) : ""; })()}
-        ${(() => { const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value) && !/distrettolaghi\.it/i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
+        ${(() => { if (item.type === "struttura") return ""; const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value) && !/distrettolaghi\.it/i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
       </div>
       ${item.comune ? `<p><strong>Comune:</strong> ${esc(item.comune)}</p>` : ""}
       ${item.organizer ? `<p><strong>Organizzatore:</strong> ${esc(item.organizer)}</p>` : ""}

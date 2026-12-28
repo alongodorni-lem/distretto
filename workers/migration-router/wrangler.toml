@@ -1,0 +1,13 @@
+name = "lagomaggiore-migration-router"
+main = "worker.mjs"
+compatibility_date = "2026-12-28"
+workers_dev = false
+
+[vars]
+PUBLIC_SITE_URL = "https://www.lagomaggiore.it"
+LEGACY_SITE_URL = "https://www.distrettolaghi.it"
+DRUPAL_BASE_URL = "https://www.distrettolaghi.it"
+FUTURE_DRUPAL_ORIGIN = "https://cms.distrettolaghi.it"
+STAGING_URL = "https://distretto.onrender.com"
+RENDER_ORIGIN = "https://distretto.onrender.com"
+CMS_READY = "false"

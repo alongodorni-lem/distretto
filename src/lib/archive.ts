@@ -31,6 +31,9 @@ export interface ContentItem {
   localita: string[];
   territory: string;
   categories: string[];
+  typology?: string;
+  quality?: string;
+  services?: string[];
   organizer: string;
   hours: string;
   links: string[];

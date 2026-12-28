@@ -8,4 +8,4 @@ npm run build
 ```
 
 Pubblicazione prevista: GitHub `distretto` e Render Static Site `distretto`.
-Il dominio futuro `lagomaggiore.it` non viene puntato a questa anteprima.
+Il dominio futuro è `https://www.lagomaggiore.it`. `https://www.distrettolaghi.it` resterà per i redirect 301. Questa anteprima non cambia DNS, Drupal o Cloudflare. Preparazione: `docs/DOMAIN-MIGRATION.md`.

@@ -13,18 +13,20 @@ interface Props {
   highlightWinter?: number;
   highlightSummer?: number;
   hidden?: boolean;
+  hideBook?: boolean;
+  meta?: string;
 }
-const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false } = Astro.props;
+const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false, hideBook = false, meta = "" } = Astro.props;
 const booking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const visitHref = portalHref(item.website || booking?.bookingUrl || "");
 const websiteSocio = visitHref && !visitHref.startsWith("/") ? operatorSocio(socioForWebsite(visitHref)) : undefined;
 const attractorSocio = Boolean(item.website && operatorSocio(socioForWebsite(item.website)));
-const bookHref = bookingPageUrl(item.bookingUrl, booking?.bookingUrl);
-const dateLabel = item.type === "evento" && item.start
+const bookHref = item.type === "struttura" || hideBook ? "" : bookingPageUrl(item.bookingUrl, booking?.bookingUrl);
+const dateLabel = meta || (item.type === "evento" && item.start
   ? item.start === item.end
     ? item.start
     : `${item.start} – ${item.end}`
-  : item.territory || item.comune;
+  : item.territory || item.comune);
 const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type === "luogo" || !hideVisit);
 ---
 <article
@@ -39,6 +41,10 @@ const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type ==
   data-seasons={item.seasons.join(",")}
   data-path={item.path}
   data-comune={item.comune}
+  data-quality={item.quality || undefined}
+  data-tipologia={item.typology || item.categories[0] || undefined}
+  data-services={(item.services || []).join("|") || undefined}
+  data-search={[item.title, item.comune, item.territory, ...(item.localita || []), ...(item.comuni || [])].filter(Boolean).join(" ")}
   data-area={area || undefined}
   data-highlight-winter={highlightWinter || undefined}
   data-highlight-summer={highlightSummer || undefined}

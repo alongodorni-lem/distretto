@@ -62,7 +62,7 @@ const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
       <div class="detail-actions">
         <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} data-start={item.start} data-end={item.end} aria-pressed="false">Salva nel mio viaggio</button>
         {websiteHref && websiteHref !== item.path && <DirectLink href={websiteHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}
-        {bookHref && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
+        {bookHref && item.type !== "struttura" && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
       </div>
       {item.place && <p><strong>Luogo:</strong> {item.place}</p>}
       {item.comune && <p><strong>Comune:</strong> {item.comune}</p>}

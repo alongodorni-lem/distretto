@@ -99,6 +99,16 @@ function normalize(type, node, included) {
     ...relatedNames(rels.field_tipologia_struttura, included),
     ...relatedNames(rels.field_stagione, included),
   ];
+  const typology = relatedNames(rels.field_tipologia_struttura, included)[0] || "";
+  const quality = relatedNames(rels.field_qualita_struttura, included)[0] || "";
+  const services = [
+    ...relatedNames(rels.field_servizi_struttura, included),
+    attrs.field_disabili ? "Accesso disabili" : "",
+    attrs.field_centro_benessere ? "Centro benessere" : "",
+    attrs.field_piscina ? "Piscina" : "",
+    attrs.field_sala_congressi ? "Sala congressi" : "",
+    attrs.field_animali_ammessi ? "Animali ammessi" : "",
+  ].filter(Boolean);
   const preview = relatedFiles(rels.field_preview, included)[0] || relatedFiles(rels.field_foto, included)[0] || relatedFiles(rels.field_allegati, included)[0] || null;
   const gallery = [...relatedFiles(rels.field_foto, included), ...relatedFiles(rels.field_allegati, included)];
   const remoteImage = absoluteUrl(attrs.field_remote_image || "");
@@ -134,6 +144,9 @@ function normalize(type, node, included) {
     localita,
     territory: territoryFromNames([...localita, ...comuni]),
     categories,
+    typology,
+    quality,
+    services: [...new Set(services)],
     organizer: attrs.field_organizzatore || "",
     hours: attrs.field_orari || "",
     address: attrs.field_indirizzo || null,
