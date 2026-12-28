@@ -19,7 +19,8 @@ function safeHtml(html) {
     .replace(/javascript:/gi, "")
     .replace(/\shref=(["'])https?:\/\/(?:www\.)?distrettolaghi\.it([^"'#]*)/gi, (_match, quote, rest) => {
       const path = String(rest || "").split("?")[0];
-      return ` href=${quote}${path.startsWith("/") ? path || "/it" : "/it"}`;
+      const href = path.startsWith("/") ? path || "/" : "/";
+      return ` href=${quote}${href === "/it" || href === "/it/" ? "/" : href}`;
     })
     .replace(/\ssrc=(["'])\/(?!\/)/gi, ' src=$1https://www.distrettolaghi.it/');
 }
@@ -92,7 +93,7 @@ for (const type of types) {
   <a class="skip" href="#contenuto">Salta al contenuto</a>
   <header class="site-header is-solid">
     <div class="header-inner">
-      <a href="/it"><img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32"></a>
+      <a href="/"><img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32"></a>
       <nav class="nav" aria-label="Sezioni del portale">
         <a href="/it/esplora">Esplora</a><a href="/it/esperienze">Esperienze</a><a href="/it/ospitalita">Ospitalità</a><a href="/it/eventi">Eventi</a><a href="/it/webcams">Webcam</a>
       </nav>

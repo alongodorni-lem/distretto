@@ -4,7 +4,8 @@ export function portalHref(url: string) {
   const value = String(url || "").trim();
   const match = value.match(/^https?:\/\/(?:www\.)?distrettolaghi\.it(\/[^?#]*)?/i);
   if (!match) return value;
-  return match[1] || "/it";
+  const path = match[1] || "/";
+  return path === "/it" || path === "/it/" ? "/" : path;
 }
 
 export function safeHtml(html: string) {
@@ -15,7 +16,8 @@ export function safeHtml(html: string) {
     .replace(/javascript:/gi, "")
     .replace(/\shref=(["'])https?:\/\/(?:www\.)?distrettolaghi\.it([^"'#]*)/gi, (_match, quote, rest) => {
       const path = String(rest || "").split("?")[0];
-      return ` href=${quote}${path.startsWith("/") ? path || "/it" : "/it"}`;
+      const href = path.startsWith("/") ? path || "/" : "/";
+      return ` href=${quote}${href === "/it" || href === "/it/" ? "/" : href}`;
     })
     .replace(/\ssrc=("|')\/(?!\/)/gi, ` src=$1${ORIGIN}/`);
 }
