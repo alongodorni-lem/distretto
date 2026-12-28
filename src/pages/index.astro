@@ -4,13 +4,13 @@ import Rail from "../components/Rail.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import EventGroups from "../components/EventGroups.astro";
-import { listedEvents, loadType, socioComune } from "../lib/archive";
+import { listedEvents, loadType } from "../lib/archive";
 import { homeEventCards, splitHomeEvents } from "../lib/home-events";
 import { christmas, inspirations, intents, isoleOffers, newyear, partners, snowtreks, stations, summerEvents, summerInspirations, summerIntents, walks, wheels, winterTickets } from "../data/home";
 import "../styles/global.css";
 import "../styles/portal.css";
 
-const featured = listedEvents().filter((item) => socioComune(item.comune));
+const featured = listedEvents();
 const christmasEvents = splitHomeEvents(homeEventCards(christmas));
 const newyearEvents = splitHomeEvents(homeEventCards(newyear));
 const summerEventGroups = splitHomeEvents(homeEventCards(summerEvents));
@@ -339,8 +339,7 @@ const description =
       <section class="section">
         <div class="wrap">
           <p class="kicker">In primo piano dal territorio</p>
-          <h2>Esperienze e iniziative nei Comuni soci</h2>
-          <p class="lead">La presenza nel territorio di un Comune socio non attribuisce al Comune l'organizzazione dell'evento.</p>
+          <h2>Eventi in programma</h2>
         </div>
         <EventGroups items={featured} shortTitle="Eventi" />
       </section>

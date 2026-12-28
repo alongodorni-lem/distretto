@@ -1,6 +1,6 @@
 ---
 import type { ContentItem } from "../lib/archive";
-import { bookingFor, bookingPageUrl, comuneSocioLabel, socioComune, socioForWebsite } from "../lib/archive";
+import { bookingFor, bookingPageUrl, operatorSocio, socioForWebsite } from "../lib/archive";
 import DirectLink from "./DirectLink.astro";
 import { portalHref } from "../lib/html";
 
@@ -15,11 +15,10 @@ interface Props {
   hidden?: boolean;
 }
 const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false } = Astro.props;
-const comuneSocio = socioComune(item.comune);
 const booking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const visitHref = portalHref(item.website || booking?.bookingUrl || "");
-const websiteSocio = visitHref && !visitHref.startsWith("/") ? socioForWebsite(visitHref) : undefined;
-const attractorSocio = Boolean(item.website && socioForWebsite(item.website));
+const websiteSocio = visitHref && !visitHref.startsWith("/") ? operatorSocio(socioForWebsite(visitHref)) : undefined;
+const attractorSocio = Boolean(item.website && operatorSocio(socioForWebsite(item.website)));
 const bookHref = bookingPageUrl(item.bookingUrl, booking?.bookingUrl);
 const dateLabel = item.type === "evento" && item.start
   ? item.start === item.end
@@ -41,7 +40,6 @@ const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type ==
   data-path={item.path}
   data-comune={item.comune}
   data-area={area || undefined}
-  data-socio={socioComune(item.comune) ? "true" : undefined}
   data-highlight-winter={highlightWinter || undefined}
   data-highlight-summer={highlightSummer || undefined}
   hidden={hidden || undefined}
@@ -52,7 +50,6 @@ const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type ==
       <span class="content-card-meta">{dateLabel}</span>
       <strong>{heading || item.title}</strong>
       {reason ? <span class="highlight-reason">{reason}</span> : item.summary && <span>{item.summary}</span>}
-      {comuneSocio && <span class="socio-note">Nel territorio del comune di {comuneSocioLabel(comuneSocio)}</span>}
     </span>
   </a>
   {showVisit && visitHref && <DirectLink href={visitHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}

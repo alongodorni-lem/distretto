@@ -42,7 +42,7 @@ function siteHost(url) {
 function socioForWebsite(url, soci) {
   const host = siteHost(url);
   if (!host) return undefined;
-  return soci.find((socio) => socio.sito && siteHost(socio.sito) === host);
+  return soci.find((socio) => socio.tipo !== "Comune" && socio.sito && siteHost(socio.sito) === host);
 }
 
 function directLink(href, label, socio) {
@@ -70,7 +70,6 @@ for (const type of types) {
   try { items = JSON.parse(await readFile(`data/archive/${type}.json`, "utf8")); } catch { items = []; }
   for (const item of items) {
     if (!item.path?.startsWith("/it/") || reserved.has(item.path)) continue;
-    const comune = soci.find((socio) => socio.tipo === "Comune" && (socio.comune || "").toLowerCase() === (item.comune || "").toLowerCase());
     const status = bucket(item, today);
     const notice = status === "expired"
       ? "<p class=\"notice\">Evento concluso. La scheda resta disponibile come riferimento storico.</p>"
@@ -112,7 +111,6 @@ for (const type of types) {
         ${(() => { const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value) && !/distrettolaghi\.it/i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
       </div>
       ${item.comune ? `<p><strong>Comune:</strong> ${esc(item.comune)}</p>` : ""}
-      ${comune ? `<p class="socio-note">Nel territorio del comune di ${esc(comune.nome.replace(/^Comune di\s+/i, ""))}</p>` : ""}
       ${item.organizer ? `<p><strong>Organizzatore:</strong> ${esc(item.organizer)}</p>` : ""}
       <div class="detail-body">${safeHtml(item.bodyHtml)}</div>
     </article>

@@ -114,6 +114,10 @@ export function comuneSocioLabel(socio?: Socio) {
   return socio.nome.replace(/^Comune di\s+/i, "");
 }
 
+export function operatorSocio(socio?: Socio) {
+  return socio && socio.tipo !== "Comune" ? socio : undefined;
+}
+
 export function bookingFor(uuid: string): BookingInfo | undefined {
   return (bookingData as Record<string, BookingInfo>)[uuid];
 }

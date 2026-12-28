@@ -5,7 +5,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
 import DirectLink from "../../components/DirectLink.astro";
 import EventGroups from "../../components/EventGroups.astro";
-import { bookingFor, bookingPageUrl, comuneSocioLabel, eventBucket, loadAll, listedEvents, socioComune, socioForWebsite, type ContentItem } from "../../lib/archive";
+import { bookingFor, bookingPageUrl, eventBucket, loadAll, listedEvents, operatorSocio, socioForWebsite, type ContentItem } from "../../lib/archive";
 import { portalHref, safeHtml } from "../../lib/html";
 import "../../styles/global.css";
 import "../../styles/portal.css";
@@ -38,12 +38,11 @@ export function getStaticPaths() {
 interface Props { item: ContentItem }
 const { item } = Astro.props;
 const bucket = eventBucket(item);
-const comuneSocio = socioComune(item.comune);
 const alternatives = bucket === "expired" || bucket === "recent"
   ? listedEvents().filter((event) => event.uuid !== item.uuid).slice(0, 8)
   : [];
 const websiteHref = portalHref(item.website);
-const websiteSocio = websiteHref && !websiteHref.startsWith("/") ? socioForWebsite(websiteHref) : undefined;
+const websiteSocio = websiteHref && !websiteHref.startsWith("/") ? operatorSocio(socioForWebsite(websiteHref)) : undefined;
 const foundBooking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
 ---
@@ -67,7 +66,6 @@ const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
       </div>
       {item.place && <p><strong>Luogo:</strong> {item.place}</p>}
       {item.comune && <p><strong>Comune:</strong> {item.comune}</p>}
-      {comuneSocio && <p class="socio-note">Nel territorio del comune di {comuneSocioLabel(comuneSocio)}</p>}
       {item.organizer && <p><strong>Organizzatore:</strong> {item.organizer}</p>}
       {item.hours && <p><strong>Orari:</strong> {item.hours}</p>}
       {item.phone && <p><strong>Telefono:</strong> {item.phone}</p>}

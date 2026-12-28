@@ -1,4 +1,4 @@
-import { loadType, socioComune, type ContentItem } from "./archive";
+import { loadType, type ContentItem } from "./archive";
 
 export const EXPLORE_AREAS = [
   { id: "ossola", label: "Monti e Valli dell'Ossola" },
@@ -88,11 +88,10 @@ export function explorePlaces(items: ContentItem[]) {
     .map((item) => ({
       item,
       area: exploreArea(item),
-      socio: Boolean(socioComune(item.comune)),
       featured: featured.has(item.path),
     }))
     .filter((entry) => entry.area)
-    .sort((a, b) => Number(b.featured) - Number(a.featured) || Number(b.socio) - Number(a.socio) || a.item.title.localeCompare(b.item.title, "it"));
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || a.item.title.localeCompare(b.item.title, "it"));
 }
 
 function byPath(items: ContentItem[], path: string) {
