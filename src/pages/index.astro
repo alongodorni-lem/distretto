@@ -103,13 +103,17 @@ const description =
         </div>
       </section>
 
-      <section class="weather">
-        <div>
-          <p class="kicker">Meteo tra laghi e monti</p>
-          <h2>Controlla il cielo prima di partire</h2>
-          <p>Le webcam ufficiali mostrano laghi, paesi e piste.</p>
+      <section class="weather" data-weather>
+        <img class="weather-bg" data-weather-bg alt="" width="800" height="433" />
+        <div class="weather-copy">
+          <p class="kicker" data-weather-kicker>Meteo tra laghi e monti</p>
+          <h2 data-weather-condition>Aggiornamento in corso</h2>
+          <a class="btn" href={official + "/it/webcams"}>Guarda le webcam</a>
         </div>
-        <a class="btn" href={official + "/it/webcams"}>Guarda le webcam</a>
+        <div class="weather-now">
+          <p class="weather-temp" data-weather-temp>—</p>
+          <p class="weather-date" data-weather-date></p>
+        </div>
       </section>
 
       <section class="newsletter">
@@ -162,5 +166,49 @@ const description =
         rail?.scrollBy({ left: dir * Math.min(rail.clientWidth * 0.8, 640), behavior: "smooth" });
       });
     });
+
+    const weather = document.querySelector("[data-weather]");
+    const officialOrigin = "https://www.distrettolaghi.it";
+    const setText = (selector, value) => {
+      const node = weather?.querySelector(selector);
+      if (node && value) node.textContent = value;
+    };
+    const loadWeather = async () => {
+      if (!weather) return;
+      try {
+        const [homeRes, meteoRes] = await Promise.all([
+          fetch("/ddl/it", { cache: "no-store" }),
+          fetch("/ddl/it/jsonapi/block_content/meteo", {
+            cache: "no-store",
+            headers: { Accept: "application/vnd.api+json" },
+          }),
+        ]);
+        if (!homeRes.ok) throw new Error("meteo");
+        const doc = new DOMParser().parseFromString(await homeRes.text(), "text/html");
+        const temp = doc.querySelector(".forecast-temperatura")?.textContent?.trim();
+        const condition = doc.querySelector(".forecast-descrizione")?.textContent?.trim();
+        const date = doc.querySelector(".forecast-data-rilevazione")?.textContent?.replace(/\s+/g, " ").trim();
+        const image = doc.querySelector(".forecast-multimedia img")?.getAttribute("src");
+        if (!temp || !condition) throw new Error("meteo");
+        setText("[data-weather-temp]", temp);
+        setText("[data-weather-condition]", condition);
+        setText("[data-weather-date]", date || "");
+        const bg = weather.querySelector("[data-weather-bg]");
+        if (bg instanceof HTMLImageElement && image) {
+          bg.src = image.startsWith("http") ? image : officialOrigin + image;
+        }
+        if (meteoRes.ok) {
+          const payload = await meteoRes.json();
+          const title = payload?.data?.[0]?.attributes?.body?.processed?.trim();
+          setText("[data-weather-kicker]", title || "");
+        }
+        weather.classList.add("is-ready");
+      } catch {
+        setText("[data-weather-condition]", "Consulta le webcam ufficiali");
+        setText("[data-weather-temp]", "");
+      }
+    };
+    loadWeather();
+    window.setInterval(loadWeather, 10 * 60 * 1000);
   </script>
 </Base>
