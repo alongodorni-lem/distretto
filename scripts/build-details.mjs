@@ -114,6 +114,22 @@ for (const type of types) {
       <div class="detail-body">${safeHtml(item.bodyHtml)}</div>
     </article>
   </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <img class="logo" src="/logo.svg" alt="" width="136" height="32">
+      <p>Distretto Turistico dei Laghi · Corso Italia 26, 28838 Stresa (VB)</p>
+      <p><a href="tel:+39032330416">+39 0323 30416</a> · <a href="mailto:infoturismo@distrettolaghi.it">infoturismo@distrettolaghi.it</a></p>
+      <div class="footer-links">
+        <a href="/it/mio-viaggio">Il mio viaggio</a>
+        <a href="/it/scegli">Scegli cosa fare</a>
+        <a href="https://www.distrettolaghi.it/it/privacy">Privacy</a>
+        <a href="https://www.distrettolaghi.it/it/cookie-policy">Cookie Policy</a>
+        <a href="https://www.distrettolaghi.it/it/amministrazione-trasparente">Amministrazione trasparente</a>
+        <a href="https://www.distrettolaghi.it/it">Sito ufficiale</a>
+      </div>
+      <p>Anteprima locale non indicizzata. Prenotazioni e schede ufficiali restano collegate a distrettolaghi.it.</p>
+    </div>
+  </footer>
   <script src="/portal.js" defer></script>
 </body>
 </html>`;
