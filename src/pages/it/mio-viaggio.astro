@@ -2,8 +2,30 @@
 import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
+import { loadAll } from "../../lib/archive";
 import "../../styles/global.css";
 import "../../styles/portal.css";
+
+function galleryUrls(item: { gallery?: Array<{ url: string; alt?: string } | string> }) {
+  return (item.gallery || [])
+    .map((entry) => (typeof entry === "string" ? entry : entry.url))
+    .filter((url) => /\.(jpe?g|png|webp|gif)(\?|$)/i.test(url))
+    .slice(0, 4);
+}
+
+const catalog = Object.fromEntries(
+  loadAll()
+    .filter((item) => item.lang === "it" && item.path)
+    .map((item) => {
+      const lat = Number(item.geo?.lat);
+      const lng = Number(item.geo?.lng);
+      const geo = Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0) ? { lat, lng } : null;
+      const gallery = galleryUrls(item);
+      if (!geo && !gallery.length) return null;
+      return [item.uuid, { geo, gallery }];
+    })
+    .filter(Boolean),
+);
 ---
 <Base title="Il mio viaggio | Distretto dei Laghi" description="Preferiti salvati su questo dispositivo, senza registrazione." canonicalPath="/it/mio-viaggio">
   <SiteHeader />
@@ -12,8 +34,14 @@ import "../../styles/portal.css";
       <p class="kicker">Senza registrazione</p>
       <h1>Il mio viaggio</h1>
       <p>I contenuti restano su questo dispositivo. Gli eventi scaduti vengono segnalati.</p>
-      <div class="card-grid" data-trip-list></div>
+      <div class="trip-actions" data-trip-actions hidden>
+        <button class="btn btn-solid" type="button" data-generate-trip>Genera il mio viaggio</button>
+        <button class="btn" type="button" data-download-trip hidden>Scarica PDF</button>
+      </div>
+      <section class="trip-plan" data-trip-plan hidden></section>
+      <div data-trip-list></div>
     </section>
   </main>
   <SiteFooter />
+  <script type="application/json" id="trip-catalog" set:html={JSON.stringify(catalog)} />
 </Base>

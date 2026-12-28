@@ -51,6 +51,8 @@ export interface ContentItem {
   interests?: string[];
   seasons: string[];
   classificationSource?: string;
+  gallery?: Array<{ url: string; alt?: string } | string>;
+  geo?: { lat: number; lng: number } | null;
 }
 
 export interface Socio {

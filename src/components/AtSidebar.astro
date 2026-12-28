@@ -1,0 +1,17 @@
+---
+import AtMenu from "./AtMenu.astro";
+import { loadAtMenu } from "../lib/at-menu";
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const items = loadAtMenu();
+---
+{items.length > 0 && (
+  <nav class="at-menu" aria-label="Amministrazione trasparente">
+    <p class="at-menu-title">Amministrazione trasparente</p>
+    <AtMenu items={items} currentPath={currentPath} />
+  </nav>
+)}

@@ -1,0 +1,32 @@
+---
+import { atMenuTrail, type AtMenuItem } from "../lib/at-menu";
+
+interface Props {
+  items: AtMenuItem[];
+  currentPath: string;
+  nested?: boolean;
+}
+
+const { items, currentPath, nested = false } = Astro.props;
+---
+<ul class={nested ? "at-menu-sub" : "at-menu-list"}>
+  {items.map((item) => {
+    const children = item.children || [];
+    const active = item.href === currentPath;
+    const trail = active || atMenuTrail(children, currentPath);
+    return (
+      <li class:list={[active && "is-active", trail && "is-trail"]}>
+        {children.length ? (
+          <details open={trail}>
+            <summary>
+              <a href={item.href} aria-current={active ? "page" : undefined}>{item.title}</a>
+            </summary>
+            <Astro.self items={children} currentPath={currentPath} nested />
+          </details>
+        ) : (
+          <a href={item.href} aria-current={active ? "page" : undefined}>{item.title}</a>
+        )}
+      </li>
+    );
+  })}
+</ul>

@@ -1,4 +1,5 @@
 const TRIP_KEY = "ddl-trip";
+const PLAN_KEY = "ddl-trip-plan";
 const PREF_KEY = "ddl-prefs";
 const SEASON_KEY = "ddl-season";
 
@@ -56,6 +57,12 @@ function initSeason() {
   });
 }
 
+function initAtMenu() {
+  document.querySelectorAll(".at-menu summary a").forEach((link) => {
+    link.addEventListener("click", (event) => event.stopPropagation());
+  });
+}
+
 function initHeader() {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".menu-toggle");
@@ -69,27 +76,93 @@ function initHeader() {
   });
 }
 
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+function validCoord(lat, lng) {
+  if (lat === null || lng === null || lat === undefined || lng === undefined || lat === "" || lng === "") return null;
+  const y = Number(lat);
+  const x = Number(lng);
+  if (!Number.isFinite(y) || !Number.isFinite(x)) return null;
+  if (Math.abs(y) > 90 || Math.abs(x) > 180) return null;
+  if (y === 0 && x === 0) return null;
+  return { lat: y, lng: x };
+}
+
+function paintHeart(button, saved) {
+  const title = button.getAttribute("data-title") || "";
+  button.setAttribute("aria-pressed", saved ? "true" : "false");
+  if (title) button.setAttribute("aria-label", saved ? `Rimuovi ${title} dal mio viaggio` : `Salva ${title} nel mio viaggio`);
+  const label = button.querySelector("[data-heart-label]");
+  if (label) label.textContent = saved ? "Salvato nel mio viaggio" : "Salva nel mio viaggio";
+}
+
+function tripItemFromButton(button) {
+  const geo = validCoord(button.getAttribute("data-lat"), button.getAttribute("data-lng"));
+  return {
+    uuid: button.getAttribute("data-uuid"),
+    title: button.getAttribute("data-title"),
+    path: button.getAttribute("data-path"),
+    type: button.getAttribute("data-type"),
+    image: button.getAttribute("data-image"),
+    start: button.getAttribute("data-start") || "",
+    end: button.getAttribute("data-end") || "",
+    territory: button.getAttribute("data-territory") || "",
+    comune: button.getAttribute("data-comune") || "",
+    lat: geo ? geo.lat : "",
+    lng: geo ? geo.lng : "",
+  };
+}
+
+function readPlan() {
+  try { return JSON.parse(localStorage.getItem(PLAN_KEY) || "null"); } catch { return null; }
+}
+
+function writePlan(plan) {
+  if (!plan) localStorage.removeItem(PLAN_KEY);
+  else localStorage.setItem(PLAN_KEY, JSON.stringify(plan));
+}
+
+function syncPlanWithTrip(trip) {
+  const plan = readPlan();
+  if (!plan || !Array.isArray(plan.stops)) return null;
+  const ids = new Set(trip.map((item) => item.uuid));
+  const stops = plan.stops.filter((stop) => ids.has(stop.uuid)).map((stop, index) => ({ ...stop, stop: index + 1 }));
+  if (!stops.length) {
+    writePlan(null);
+    return null;
+  }
+  const next = { ...plan, stops };
+  writePlan(next);
+  return next;
+}
+
+function removeFavorite(uuid) {
+  const next = readTrip().filter((item) => item.uuid !== uuid);
+  writeTrip(next);
+  document.querySelectorAll("[data-heart]").forEach((button) => {
+    if (button.getAttribute("data-uuid") === uuid) paintHeart(button, false);
+  });
+  syncPlanWithTrip(next);
+  if (document.querySelector("[data-trip-list]")) renderTripPage();
+}
+
 function initHearts() {
   const trip = readTrip();
   writeTrip(trip);
   document.querySelectorAll("[data-heart]").forEach((button) => {
     const uuid = button.getAttribute("data-uuid");
-    const saved = trip.some((item) => item.uuid === uuid);
-    button.setAttribute("aria-pressed", saved ? "true" : "false");
+    paintHeart(button, trip.some((item) => item.uuid === uuid));
     button.addEventListener("click", () => {
       const current = readTrip();
       const exists = current.some((item) => item.uuid === uuid);
-      const next = exists ? current.filter((item) => item.uuid !== uuid) : [...current, {
-        uuid,
-        title: button.getAttribute("data-title"),
-        path: button.getAttribute("data-path"),
-        type: button.getAttribute("data-type"),
-        image: button.getAttribute("data-image"),
-        start: button.getAttribute("data-start") || "",
-        end: button.getAttribute("data-end") || "",
-      }];
+      const next = exists ? current.filter((item) => item.uuid !== uuid) : [...current, tripItemFromButton(button)];
       writeTrip(next);
-      button.setAttribute("aria-pressed", exists ? "false" : "true");
+      paintHeart(button, !exists);
+      if (exists) syncPlanWithTrip(next);
+      else if (readPlan()) writePlan(null);
+      if (document.querySelector("[data-trip-list]")) renderTripPage();
     });
   });
 }
@@ -110,17 +183,75 @@ function sortByDate(items) {
   return [...items].sort((a, b) => String(a.start || "").localeCompare(String(b.start || "")) || String(a.title || "").localeCompare(String(b.title || ""), "it"));
 }
 
-function tripCard(item) {
-  return `<article class="content-card"><a class="content-card-link" href="${item.path}"><span class="content-card-body"><strong>${item.title}</strong><span>${item.type}</span></span></a></article>`;
+function tripTypeLabel(type) {
+  return ({
+    luogo: "Luogo",
+    evento: "Evento",
+    percorso_outdoor: "Percorso",
+    struttura: "Ospitalità",
+    ispirazione: "Esperienza",
+    webcam: "Webcam",
+    ricetta: "Ricetta",
+    prodotto_enogastronomico: "Prodotto",
+  })[type] || type || "Tappa";
 }
 
-function initTripPage() {
+function tripCard(item) {
+  const image = item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" width="720" height="480" loading="lazy" />` : `<span class="content-card-fallback"></span>`;
+  return `<article class="content-card"><a class="content-card-link" href="${escapeHtml(item.path)}">${image}<span class="content-card-body"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(tripTypeLabel(item.type))}</span></span></a><button class="trip-remove" type="button" data-trip-remove data-uuid="${escapeHtml(item.uuid)}" aria-label="Rimuovi ${escapeHtml(item.title)} dal mio viaggio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h5v2H3V5h5l1-2zm1 6h2v10h-2V9zm4 0h2v10h-2V9zM6 7h12l-1 14H7L6 7z"/></svg></button></article>`;
+}
+
+function orderedTripStops(trip) {
+  const others = trip.filter((item) => item.type !== "evento");
+  const events = trip.filter((item) => item.type === "evento");
+  const short = sortByDate(events.filter((item) => !isLongSavedEvent(item)));
+  const long = sortByDate(events.filter((item) => isLongSavedEvent(item)));
+  return [...others, ...short, ...long];
+}
+
+function readTripCatalog() {
+  const node = document.querySelector("#trip-catalog");
+  try { return JSON.parse(node?.textContent || "{}"); } catch { return {}; }
+}
+
+function mapsUrl(lat, lng) {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
+}
+
+function renderTripPage() {
   const list = document.querySelector("[data-trip-list]");
   if (!list) return;
+  const actions = document.querySelector("[data-trip-actions]");
+  const generateBtn = document.querySelector("[data-generate-trip]");
+  const downloadBtn = document.querySelector("[data-download-trip]");
+  const planBox = document.querySelector("[data-trip-plan]");
   const trip = readTrip();
+  const plan = syncPlanWithTrip(trip);
   if (!trip.length) {
     list.innerHTML = "<p>Non hai ancora salvato nulla.</p>";
+    if (actions) actions.hidden = true;
+    if (planBox) {
+      planBox.hidden = true;
+      planBox.innerHTML = "";
+    }
+    if (downloadBtn) downloadBtn.hidden = true;
     return;
+  }
+  if (actions) actions.hidden = false;
+  if (generateBtn) generateBtn.hidden = false;
+  if (downloadBtn) downloadBtn.hidden = !plan;
+  if (planBox) {
+    if (plan) {
+      planBox.hidden = false;
+      planBox.innerHTML = `<h2>Percorso scelto</h2><ol>${plan.stops.map((stop) => {
+        const geo = validCoord(stop.lat, stop.lng);
+        const maps = geo ? ` · <a href="${mapsUrl(geo.lat, geo.lng)}" rel="noopener noreferrer">Indicazioni Google Maps</a>` : "";
+        return `<li><a href="${escapeHtml(stop.path)}">${escapeHtml(stop.title)}</a> <span>${escapeHtml(tripTypeLabel(stop.type))}</span>${maps}</li>`;
+      }).join("")}</ol>`;
+    } else {
+      planBox.hidden = true;
+      planBox.innerHTML = "";
+    }
   }
   const others = trip.filter((item) => item.type !== "evento");
   const events = trip.filter((item) => item.type === "evento");
@@ -131,6 +262,347 @@ function initTripPage() {
     short.length ? `<section class="event-block"><h2>Eventi</h2><div class="card-grid">${short.map(tripCard).join("")}</div></section>` : "",
     long.length ? `<section class="event-rassegne"><h2>Rassegne e mostre</h2><div class="card-grid">${long.map(tripCard).join("")}</div></section>` : "",
   ].join("") || "<p>Non hai ancora salvato nulla.</p>";
+}
+
+function htmlToText(html) {
+  const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+  return (doc.body?.textContent || "").replace(/\s+/g, " ").trim();
+}
+
+function uniqueUrls(urls) {
+  const seen = new Set();
+  return urls.filter((url) => {
+    const value = String(url || "").trim();
+    if (!value || seen.has(value) || !/\.(jpe?g|png|webp|gif)(\?|$)/i.test(value)) return false;
+    seen.add(value);
+    return true;
+  });
+}
+
+async function loadStopDetails(item) {
+  const catalog = readTripCatalog()[item.uuid] || {};
+  const geo = validCoord(item.lat, item.lng) || validCoord(catalog.geo?.lat, catalog.geo?.lng);
+  const details = {
+    ...item,
+    summary: catalog.summary || "",
+    body: "",
+    place: "",
+    comune: item.comune || "",
+    hours: "",
+    phone: "",
+    organizer: "",
+    images: uniqueUrls([item.image, ...(catalog.gallery || [])]),
+    lat: geo ? geo.lat : "",
+    lng: geo ? geo.lng : "",
+  };
+  if (!item.path) return details;
+  try {
+    const response = await fetch(item.path);
+    if (!response.ok) return details;
+    const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+    const article = doc.querySelector("article.detail") || doc.querySelector("article");
+    details.body = htmlToText(article?.querySelector(".detail-body")?.innerHTML || "");
+    details.place = article?.querySelector("p strong")?.parentElement?.textContent?.replace(/^Luogo:\s*/i, "") || details.place;
+    const paragraphs = [...(article?.querySelectorAll(":scope > p") || [])].map((node) => node.textContent.trim());
+    paragraphs.forEach((text) => {
+      if (/^Luogo:/i.test(text)) details.place = text.replace(/^Luogo:\s*/i, "");
+      if (/^Comune:/i.test(text)) details.comune = text.replace(/^Comune:\s*/i, "");
+      if (/^Organizzatore:/i.test(text)) details.organizer = text.replace(/^Organizzatore:\s*/i, "");
+      if (/^Orari:/i.test(text)) details.hours = text.replace(/^Orari:\s*/i, "");
+      if (/^Telefono:/i.test(text)) details.phone = text.replace(/^Telefono:\s*/i, "");
+    });
+    const pageGeo = validCoord(article?.getAttribute("data-lat"), article?.getAttribute("data-lng"));
+    if (pageGeo) {
+      details.lat = pageGeo.lat;
+      details.lng = pageGeo.lng;
+    }
+    const pageImages = [...(article?.querySelectorAll("img") || [])].map((img) => img.getAttribute("src"));
+    details.images = uniqueUrls([item.image, ...pageImages, ...(catalog.gallery || [])]).slice(0, 4);
+    if (!details.body) details.body = htmlToText(article?.innerHTML || "");
+  } catch {
+    details.body = details.body || "";
+  }
+  return details;
+}
+
+function pdfEscape(text) {
+  return String(text || "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+}
+
+function toWinAnsi(text) {
+  const map = { "à": "\xE0", "á": "\xE1", "è": "\xE8", "é": "\xE9", "ì": "\xEC", "í": "\xED", "ò": "\xF2", "ó": "\xF3", "ù": "\xF9", "ú": "\xFA", "À": "\xC0", "È": "\xC8", "É": "\xC9", "Ì": "\xCC", "Ò": "\xD2", "Ù": "\xD9", "’": "'", "‘": "'", "“": "\"", "”": "\"", "–": "-", "—": "-", "€": "EUR", "…": "..." };
+  return String(text || "").split("").map((char) => {
+    if (map[char]) return map[char];
+    const code = char.charCodeAt(0);
+    if (code === 9 || code === 10 || code === 13) return " ";
+    if (code < 128 || (code >= 160 && code <= 255)) return char;
+    return "?";
+  }).join("");
+}
+
+function wrapPdfText(text, maxChars) {
+  const words = toWinAnsi(text).split(/\s+/).filter(Boolean);
+  const lines = [];
+  let current = "";
+  words.forEach((word) => {
+    const next = current ? `${current} ${word}` : word;
+    if (next.length <= maxChars) current = next;
+    else {
+      if (current) lines.push(current);
+      current = word.length > maxChars ? word.slice(0, maxChars) : word;
+    }
+  });
+  if (current) lines.push(current);
+  return lines.length ? lines : [""];
+}
+
+function jpegSize(bytes) {
+  let offset = 2;
+  while (offset < bytes.length) {
+    if (bytes[offset] !== 0xFF) break;
+    const marker = bytes[offset + 1];
+    const size = (bytes[offset + 2] << 8) + bytes[offset + 3];
+    if (marker >= 0xC0 && marker <= 0xC3) {
+      return { height: (bytes[offset + 5] << 8) + bytes[offset + 6], width: (bytes[offset + 7] << 8) + bytes[offset + 8] };
+    }
+    offset += 2 + size;
+  }
+  return null;
+}
+
+function imageCandidates(url) {
+  const list = [];
+  try {
+    const parsed = new URL(url, location.href);
+    if (/distrettolaghi\.it$/i.test(parsed.hostname)) list.push(`/ddl${parsed.pathname}${parsed.search}`);
+    list.push(parsed.href);
+  } catch {
+    if (url) list.push(url);
+  }
+  return [...new Set(list)];
+}
+
+async function blobToJpeg(blob) {
+  const bitmap = await createImageBitmap(blob);
+  const maxWidth = 900;
+  const scale = Math.min(1, maxWidth / bitmap.width);
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, width, height);
+  context.drawImage(bitmap, 0, 0, width, height);
+  const jpegBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.74));
+  if (!jpegBlob) return null;
+  const bytes = new Uint8Array(await jpegBlob.arrayBuffer());
+  const size = jpegSize(bytes) || { width, height };
+  return { bytes, width: size.width, height: size.height };
+}
+
+async function loadPdfImage(url) {
+  for (const candidate of imageCandidates(url)) {
+    try {
+      const response = await fetch(candidate);
+      if (!response.ok) continue;
+      const image = await blobToJpeg(await response.blob());
+      if (image) return image;
+    } catch {
+      /* try next source */
+    }
+  }
+  return null;
+}
+
+function concatBytes(chunks) {
+  const size = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  const out = new Uint8Array(size);
+  let offset = 0;
+  chunks.forEach((chunk) => {
+    out.set(chunk, offset);
+    offset += chunk.length;
+  });
+  return out;
+}
+
+function latin1Bytes(text) {
+  const bytes = new Uint8Array(text.length);
+  for (let i = 0; i < text.length; i += 1) bytes[i] = text.charCodeAt(i) & 0xff;
+  return bytes;
+}
+
+async function buildTripPdf(plan) {
+  const stops = [];
+  for (const stop of plan.stops) stops.push(await loadStopDetails(stop));
+  const images = [];
+  for (const stop of stops) {
+    stop.pdfImages = [];
+    for (const url of stop.images.slice(0, 3)) {
+      const image = await loadPdfImage(url);
+      if (image) {
+        images.push(image);
+        stop.pdfImages.push(images.length);
+      }
+    }
+  }
+
+  const pageWidth = 595;
+  const pageHeight = 842;
+  const margin = 48;
+  const pages = [];
+  let commands = [];
+  let annots = [];
+  let y = pageHeight - margin;
+
+  const pushPage = () => {
+    pages.push({ commands: commands.join("\n"), annots: annots.slice() });
+    commands = [];
+    annots = [];
+    y = pageHeight - margin;
+  };
+  const ensure = (needed) => {
+    if (y - needed < margin) pushPage();
+  };
+  const addText = (text, size, x = margin) => {
+    wrapPdfText(text, Math.floor((pageWidth - margin - x) / (size * 0.48))).forEach((line) => {
+      ensure(size + 6);
+      commands.push(`BT /F1 ${size} Tf ${x} ${y} Td (${pdfEscape(line)}) Tj ET`);
+      y -= size + 5;
+    });
+  };
+  const addLink = (label, url) => {
+    const text = toWinAnsi(label);
+    ensure(18);
+    const width = Math.min(pageWidth - margin * 2, text.length * 6.2);
+    commands.push(`BT /F1 11 Tf 0.12 0.36 0.45 rg ${margin} ${y} Td (${pdfEscape(text)}) Tj ET`);
+    commands.push("0 0 0 rg");
+    annots.push({ rect: [margin, y - 3, margin + width, y + 12], url });
+    y -= 18;
+  };
+
+  addText("Distretto Turistico dei Laghi", 11);
+  addText("Il mio viaggio", 22);
+  addText(`Percorso scelto · ${stops.length} ${stops.length === 1 ? "tappa" : "tappe"}`, 12);
+  y -= 8;
+
+  stops.forEach((stop) => {
+    ensure(80);
+    addText(`${stop.stop}. ${stop.title}`, 16);
+    addText([tripTypeLabel(stop.type), stop.comune || stop.territory, stop.start && stop.end ? (stop.start === stop.end ? stop.start : `${stop.start} - ${stop.end}`) : ""].filter(Boolean).join(" · "), 11);
+    if (stop.place) addText(`Luogo: ${stop.place}`, 11);
+    if (stop.organizer) addText(`Organizzatore: ${stop.organizer}`, 11);
+    if (stop.hours) addText(`Orari: ${stop.hours}`, 11);
+    if (stop.phone) addText(`Telefono: ${stop.phone}`, 11);
+    stop.pdfImages.forEach((imageIndex) => {
+      const image = images[imageIndex - 1];
+      const drawWidth = pageWidth - margin * 2;
+      const drawHeight = Math.min(220, drawWidth * (image.height / image.width));
+      ensure(drawHeight + 12);
+      y -= drawHeight;
+      commands.push(`q ${drawWidth} 0 0 ${drawHeight} ${margin} ${y} cm /Im${imageIndex} Do Q`);
+      y -= 12;
+    });
+    if (stop.body) addText(stop.body, 11);
+    const geo = validCoord(stop.lat, stop.lng);
+    if (geo) addLink("Indicazioni Google Maps", mapsUrl(geo.lat, geo.lng));
+    if (stop.path) addLink("Apri la scheda", `${location.origin}${stop.path}`);
+    y -= 12;
+  });
+  pushPage();
+
+  const objects = [];
+  const addObject = (content) => {
+    objects.push(content);
+    return objects.length;
+  };
+  const fontId = addObject("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  const imageIds = images.map((image) => addObject({
+    dict: `<< /Type /XObject /Subtype /Image /Width ${image.width} /Height ${image.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${image.bytes.length} >>`,
+    stream: image.bytes,
+  }));
+  const pageIds = [];
+  pages.forEach((page) => {
+    const annotIds = page.annots.map((annot) => addObject(`<< /Type /Annot /Subtype /Link /Rect [${annot.rect.join(" ")}] /Border [0 0 0] /A << /S /URI /URI (${pdfEscape(annot.url)}) >> >>`));
+    const contentId = addObject({ dict: `<< /Length ${page.commands.length} >>`, stream: latin1Bytes(page.commands) });
+    const xobjects = imageIds.map((id, index) => `/Im${index + 1} ${id} 0 R`).join(" ");
+    const annotRef = annotIds.length ? `/Annots [${annotIds.map((id) => `${id} 0 R`).join(" ")}]` : "";
+    pageIds.push(addObject(`<< /Type /Page /Parent PAGES /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Contents ${contentId} 0 R /Resources << /Font << /F1 ${fontId} 0 R >> /XObject << ${xobjects} >> >> ${annotRef} >>`));
+  });
+  const pagesId = addObject(`<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`);
+  const catalogId = addObject(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+  objects[pagesId - 1] = objects[pagesId - 1];
+  pageIds.forEach((id) => {
+    objects[id - 1] = String(objects[id - 1]).replace("/Parent PAGES", `/Parent ${pagesId} 0 R`);
+  });
+
+  const chunks = [latin1Bytes("%PDF-1.4\n")];
+  const offsets = [0];
+  objects.forEach((object, index) => {
+    offsets.push(chunks.reduce((sum, chunk) => sum + chunk.length, 0));
+    if (typeof object === "string") {
+      chunks.push(latin1Bytes(`${index + 1} 0 obj\n${object}\nendobj\n`));
+    } else {
+      chunks.push(latin1Bytes(`${index + 1} 0 obj\n${object.dict}\nstream\n`));
+      chunks.push(object.stream);
+      chunks.push(latin1Bytes("\nendstream\nendobj\n"));
+    }
+  });
+  const xrefStart = chunks.reduce((sum, chunk) => sum + chunk.length, 0);
+  let xref = `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  offsets.slice(1).forEach((offset) => {
+    xref += `${String(offset).padStart(10, "0")} 00000 n \n`;
+  });
+  xref += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+  chunks.push(latin1Bytes(xref));
+  return concatBytes(chunks);
+}
+
+async function downloadTripPdf() {
+  const plan = readPlan();
+  const button = document.querySelector("[data-download-trip]");
+  if (!plan?.stops?.length) return;
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Preparazione PDF...";
+  }
+  try {
+    const bytes = await buildTripPdf(plan);
+    const blob = new Blob([bytes], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "il-mio-viaggio.pdf";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  } finally {
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Scarica PDF";
+    }
+  }
+}
+
+function initTripPage() {
+  const list = document.querySelector("[data-trip-list]");
+  if (!list) return;
+  renderTripPage();
+  document.querySelector("[data-generate-trip]")?.addEventListener("click", () => {
+    const stops = orderedTripStops(readTrip()).map((item, index) => ({ ...item, stop: index + 1 }));
+    if (!stops.length) return;
+    writePlan({ generatedAt: new Date().toISOString(), stops });
+    renderTripPage();
+  });
+  document.querySelector("[data-download-trip]")?.addEventListener("click", () => {
+    downloadTripPdf();
+  });
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-trip-remove]");
+    if (!button) return;
+    event.preventDefault();
+    removeFavorite(button.getAttribute("data-uuid"));
+  });
 }
 
 function eventVisible(card, filters) {
@@ -603,6 +1075,7 @@ function initSearch() {
 
 initSeason();
 initHeader();
+initAtMenu();
 initHearts();
 initTripPage();
 initEvents();

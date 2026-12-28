@@ -5,7 +5,9 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
 import DirectLink from "../../components/DirectLink.astro";
 import EventGroups from "../../components/EventGroups.astro";
+import AtSidebar from "../../components/AtSidebar.astro";
 import { bookingFor, bookingPageUrl, eventBucket, loadAll, listedEvents, operatorSocio, socioForWebsite, type ContentItem } from "../../lib/archive";
+import { isAtPath } from "../../lib/at-menu";
 import { portalHref, safeHtml } from "../../lib/html";
 import "../../styles/global.css";
 import "../../styles/portal.css";
@@ -45,12 +47,17 @@ const websiteHref = portalHref(item.website);
 const websiteSocio = websiteHref && !websiteHref.startsWith("/") ? operatorSocio(socioForWebsite(websiteHref)) : undefined;
 const foundBooking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
+const geoLat = Number(item.geo?.lat);
+const geoLng = Number(item.geo?.lng);
+const hasGeo = Number.isFinite(geoLat) && Number.isFinite(geoLng) && !(geoLat === 0 && geoLng === 0);
+const isAt = item.type === "amministrazione_trasparente" || isAtPath(item.path);
 ---
 <Base title={item.seoTitle || `${item.title} | Distretto dei Laghi`} description={item.seoDescription || item.summary || item.title} canonicalPath={item.path}>
   <SiteHeader />
   <main id="contenuto" class="portal-main">
-    <article class="wrap detail">
-      <p class="kicker">{item.territory || item.type}</p>
+    <div class:list={[isAt ? "wrap at-layout" : undefined]}>
+    <article class:list={[isAt ? "detail" : "wrap detail"]} data-lat={hasGeo ? String(geoLat) : undefined} data-lng={hasGeo ? String(geoLng) : undefined}>
+      <p class="kicker">{isAt ? "Amministrazione trasparente" : (item.territory || item.type)}</p>
       <h1>{item.title}</h1>
       {item.type === "evento" && item.start && (
         <p class="detail-date">{item.start === item.end ? item.start : `${item.start} – ${item.end}`}</p>
@@ -59,11 +66,16 @@ const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
       {bucket === "recent" && <p class="notice">Evento appena concluso.</p>}
       {bucket === "undated" && item.type === "evento" && <p class="notice">Date non disponibili nella fonte ufficiale.</p>}
       {item.image && <img class="detail-image" src={item.image} alt={item.imageAlt || item.title} width="1400" height="800" />}
+      {!isAt && (
       <div class="detail-actions">
-        <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} data-start={item.start} data-end={item.end} aria-pressed="false">Salva nel mio viaggio</button>
+        <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} data-start={item.start} data-end={item.end} data-lat={hasGeo ? String(geoLat) : undefined} data-lng={hasGeo ? String(geoLng) : undefined} aria-pressed="false">
+          <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span data-heart-label>Salva nel mio viaggio</span>
+        </button>
         {websiteHref && websiteHref !== item.path && <DirectLink href={websiteHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}
         {bookHref && item.type !== "struttura" && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
       </div>
+      )}
       {item.place && <p><strong>Luogo:</strong> {item.place}</p>}
       {item.comune && <p><strong>Comune:</strong> {item.comune}</p>}
       {item.organizer && <p><strong>Organizzatore:</strong> {item.organizer}</p>}
@@ -71,6 +83,8 @@ const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
       {item.phone && <p><strong>Telefono:</strong> {item.phone}</p>}
       <div class="detail-body" set:html={safeHtml(item.bodyHtml)} />
     </article>
+    {isAt && <AtSidebar currentPath={item.path} />}
+    </div>
     {alternatives.length > 0 && (
       <section>
         <div class="wrap">

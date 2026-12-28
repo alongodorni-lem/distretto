@@ -64,6 +64,13 @@ if (!archiveReady()) {
   process.exit(1);
 }
 
+const atMenuArchive = path.join(root, "amministrazione-trasparente-menu.json");
+const atMenuSnapshot = path.resolve("src/data/at-menu.json");
+if (!existsSync(atMenuArchive) && !existsSync(atMenuSnapshot)) {
+  console.log("Menu Amministrazione trasparente assente: importo le voci da Drupal.");
+  run("scripts/drupal/import-at-menu.mjs");
+}
+
 if (process.env.RENDER) {
   const bollettini = spawnSync(process.execPath, ["scripts/refresh-bollettini.mjs"], { stdio: "inherit" });
   if (bollettini.status) console.warn("Bollettini non aggiornati; resta lo snapshot in public/bollettini.json.");

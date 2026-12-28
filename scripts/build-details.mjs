@@ -13,6 +13,34 @@ const types = [
 ];
 const reserved = new Set(["/it", "/en", "/fr", "/de", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi"]);
 
+function isAtPath(publicPath) {
+  return publicPath === "/it/amministrazione-trasparente" || String(publicPath || "").startsWith("/it/amministrazione-trasparente/");
+}
+
+function atTrail(item, currentPath) {
+  if (item.href === currentPath) return true;
+  return (item.children || []).some((child) => atTrail(child, currentPath));
+}
+
+function renderAtMenu(items, currentPath, nested = false) {
+  return `<ul class="${nested ? "at-menu-sub" : "at-menu-list"}">${(items || []).map((item) => {
+    const children = item.children || [];
+    const active = item.href === currentPath;
+    const trail = active || children.some((child) => atTrail(child, currentPath));
+    const cls = `${active ? " is-active" : ""}${trail ? " is-trail" : ""}`.trim();
+    const current = active ? ' aria-current="page"' : "";
+    if (children.length) {
+      return `<li class="${cls}"><details${trail ? " open" : ""}><summary><a href="${esc(item.href)}"${current}>${esc(item.title)}</a></summary>${renderAtMenu(children, currentPath, true)}</details></li>`;
+    }
+    return `<li class="${cls}"><a href="${esc(item.href)}"${current}>${esc(item.title)}</a></li>`;
+  }).join("")}</ul>`;
+}
+
+function renderAtSidebar(currentPath, items) {
+  if (!items.length) return "";
+  return `<nav class="at-menu" aria-label="Amministrazione trasparente"><p class="at-menu-title">Amministrazione trasparente</p>${renderAtMenu(items, currentPath)}</nav>`;
+}
+
 function esc(value) {
   return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 }
@@ -69,6 +97,11 @@ const css = [...shell.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((match) =>
 const soci = JSON.parse(await readFile("data/source/soci.json", "utf8"));
 const bookings = JSON.parse(await readFile("src/data/booking.json", "utf8"));
 const today = romeToday();
+let atMenuItems = [];
+try { atMenuItems = JSON.parse(await readFile("data/archive/amministrazione-trasparente-menu.json", "utf8")).items || []; } catch { atMenuItems = []; }
+if (!atMenuItems.length) {
+  try { atMenuItems = JSON.parse(await readFile("src/data/at-menu.json", "utf8")).items || []; } catch { atMenuItems = []; }
+}
 let written = 0;
 
 for (const type of types) {
@@ -82,6 +115,7 @@ for (const type of types) {
       : status === "recent"
         ? "<p class=\"notice\">Evento appena concluso.</p>"
         : "";
+    const isAt = item.type === "amministrazione_trasparente" || isAtPath(item.path);
     const html = `<!doctype html>
 <html lang="it" data-season="winter" data-env="${domains.siteEnv}">
 <head>
@@ -121,21 +155,24 @@ for (const type of types) {
     </div>
   </header>
   <main id="contenuto" class="portal-main">
-    <article class="wrap detail">
-      <p class="kicker">${esc(item.territory || item.type)}</p>
+    ${isAt ? '<div class="wrap at-layout">' : ""}
+    <article class="${isAt ? "detail" : "wrap detail"}"${Number.isFinite(Number(item.geo?.lat)) && Number.isFinite(Number(item.geo?.lng)) ? ` data-lat="${esc(item.geo.lat)}" data-lng="${esc(item.geo.lng)}"` : ""}>
+      <p class="kicker">${esc(isAt ? "Amministrazione trasparente" : (item.territory || item.type))}</p>
       <h1>${esc(item.title)}</h1>
       ${item.type === "evento" && item.start ? `<p>${esc(item.start === item.end ? item.start : `${item.start} – ${item.end}`)}</p>` : ""}
       ${notice}
       ${item.image ? `<img class="detail-image" src="${esc(item.image)}" alt="${esc(item.imageAlt || item.title)}" width="1400" height="800">` : ""}
-      <div class="detail-actions">
-        <button class="heart" type="button" data-heart data-uuid="${esc(item.uuid)}" data-title="${esc(item.title)}" data-path="${esc(item.path)}" data-type="${esc(item.type)}" data-image="${esc(item.image)}">Salva nel mio viaggio</button>
+      ${isAt ? "" : `<div class="detail-actions">
+        <button class="heart" type="button" data-heart data-uuid="${esc(item.uuid)}" data-title="${esc(item.title)}" data-path="${esc(item.path)}" data-type="${esc(item.type)}" data-image="${esc(item.image)}"${Number.isFinite(Number(item.geo?.lat)) && Number.isFinite(Number(item.geo?.lng)) ? ` data-lat="${esc(item.geo.lat)}" data-lng="${esc(item.geo.lng)}"` : ""} aria-pressed="false"><svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <span data-heart-label>Salva nel mio viaggio</span></button>
         ${(() => { const href = String(item.website || "").replace(/^https?:\/\/(?:www\.)?distrettolaghi\.it(?=\/|$)/i, "") || ""; const local = href.startsWith("/") ? href : item.website; return local && local !== item.path ? directLink(local, item.type === "luogo" ? "Visita sito" : "Visita il sito", local.startsWith("/") ? undefined : socioForWebsite(item.website, soci)) : ""; })()}
         ${(() => { if (item.type === "struttura") return ""; const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value) && !/distrettolaghi\.it/i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
-      </div>
+      </div>`}
       ${item.comune ? `<p><strong>Comune:</strong> ${esc(item.comune)}</p>` : ""}
       ${item.organizer ? `<p><strong>Organizzatore:</strong> ${esc(item.organizer)}</p>` : ""}
       <div class="detail-body">${safeHtml(item.bodyHtml)}</div>
     </article>
+    ${isAt ? renderAtSidebar(item.path, atMenuItems) : ""}
+    ${isAt ? "</div>" : ""}
   </main>
   <footer class="site-footer">
     <div class="wrap">

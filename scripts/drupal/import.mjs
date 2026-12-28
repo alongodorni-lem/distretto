@@ -351,6 +351,12 @@ async function main() {
 
   await attachDrupalCategories();
 
+  if (!sample && (!onlyType || onlyType === "amministrazione_trasparente")) {
+    const { spawnSync } = await import("node:child_process");
+    const menuImport = spawnSync(process.execPath, ["scripts/drupal/import-at-menu.mjs"], { stdio: "inherit" });
+    if (menuImport.status) manifest.errors.push({ type: "amministrazione_trasparente_menu", message: "Import menu non riuscito" });
+  }
+
   const all = [];
   for (const type of CONTENT_TYPES) {
     const items = await readJson(path.join(root, `${type}.json`), []);

@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "drupal:audit": "node scripts/drupal/audit.mjs",
     "drupal:import": "node scripts/drupal/import.mjs",
+    "drupal:at-menu": "node scripts/drupal/import-at-menu.mjs",
     "drupal:sync": "node scripts/drupal/import.mjs --sync",
     "drupal:events": "node scripts/drupal/events.mjs",
     "drupal:report": "node scripts/drupal/report.mjs",
