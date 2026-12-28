@@ -3,10 +3,12 @@ import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
+import DirectLink from "../../components/DirectLink.astro";
 import ExploreMap from "../../components/ExploreMap.astro";
 import SeasonSwitch from "../../components/SeasonSwitch.astro";
 import { loadType } from "../../lib/archive";
 import { EXPLORE_AREAS, exploreHighlights, explorePlaces } from "../../lib/explore";
+import { professioni, professionProvinceCards } from "../../data/professioni";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
@@ -23,6 +25,36 @@ const highlights = exploreHighlights();
     </section>
     <section class="wrap">
       <ExploreMap />
+    </section>
+    <section class="wrap explore-professions" data-explore-professions>
+      <form class="explore-profession-field" data-profession-form>
+        <label>
+          Fatti accompagnare da un professionista:
+          <select name="professione" data-profession-select>
+            <option value="">Seleziona</option>
+            {professioni.map((item) => <option value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+      </form>
+      <div class="explore-profession-results" data-profession-results hidden>
+        {professioni.map((item) => (
+          <div data-profession-panel={item.id} hidden>
+            <h2>{item.label}</h2>
+            <div class="card-grid">
+              {item.links.map((link) => (
+                <article class="content-card profession-card">
+                  <div class="content-card-body">
+                    <span class="content-card-meta">Elenco ufficiale</span>
+                    <strong>{link.title}</strong>
+                    <span>{link.text}</span>
+                  </div>
+                  <DirectLink href={link.href} label={link.label} />
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
     <section class="wrap explore-highlights" data-explore-highlights>
       <div class="explore-highlights-head">
@@ -81,6 +113,19 @@ const highlights = exploreHighlights();
       </div>
       <button type="button" class="explore-more" data-explore-more hidden>Mostra gli altri</button>
       <button type="button" class="explore-more" data-explore-back>Torna agli highlights</button>
+    </section>
+    <section class="wrap explore-profession-provinces">
+      <div class="card-grid">
+        {professionProvinceCards.map((card) => (
+          <article class="content-card">
+            <img src={card.image} alt={card.imageAlt} width="580" height="180" />
+            <div class="content-card-body">
+              <strong>{card.title}</strong>
+            </div>
+            <DirectLink href={card.href} label="Visita il sito" />
+          </article>
+        ))}
+      </div>
     </section>
     <script type="application/json" id="explore-areas" set:html={JSON.stringify(EXPLORE_AREAS)} />
   </main>

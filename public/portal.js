@@ -495,6 +495,23 @@ function initExplore() {
   showHighlights();
 }
 
+function initExploreProfessions() {
+  const form = document.querySelector("[data-profession-form]");
+  const select = document.querySelector("[data-profession-select]");
+  const results = document.querySelector("[data-profession-results]");
+  if (!form || !select || !results) return;
+  const apply = () => {
+    const value = select.value;
+    results.hidden = !value;
+    results.querySelectorAll("[data-profession-panel]").forEach((panel) => {
+      panel.hidden = panel.getAttribute("data-profession-panel") !== value;
+    });
+  };
+  form.addEventListener("submit", (event) => event.preventDefault());
+  select.addEventListener("change", apply);
+  apply();
+}
+
 function initHospitalityFilters() {
   const form = document.querySelector("[data-hospitality-filters]");
   const results = document.querySelector("[data-hospitality-results]");
@@ -570,3 +587,4 @@ initExperienceFilters();
 initHospitalityFilters();
 initSearch();
 initExplore();
+initExploreProfessions();
