@@ -43,6 +43,7 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 1rem;
   min-height: 76px;
+  flex-wrap: wrap;
 }
 .logo { height: 34px; width: auto; }
 .nav {

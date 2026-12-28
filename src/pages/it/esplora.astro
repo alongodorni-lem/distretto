@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import { loadType } from "../../lib/archive";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const places = loadType("luogo");
+---
+<Base title="Esplora | Distretto dei Laghi" description="Luoghi e territori del Distretto Turistico dei Laghi." canonicalPath="/it/esplora">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Territorio</p>
+      <h1>Esplora</h1>
+      <p>Luoghi reali importati dal portale ufficiale.</p>
+    </section>
+    <section class="wrap card-grid">
+      {places.map((item) => <ContentCard item={item} />)}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

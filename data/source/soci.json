@@ -1,0 +1,1114 @@
+[
+  {
+    "id": 1,
+    "nome": "Regione Piemonte",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Ente",
+    "sito": null
+  },
+  {
+    "id": 2,
+    "nome": "Provincia di Novara",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Ente",
+    "sito": null
+  },
+  {
+    "id": 3,
+    "nome": "Provincia del VCO",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Ente",
+    "sito": null
+  },
+  {
+    "id": 4,
+    "nome": "Ente Parco Nazionale Val Grande",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Ente",
+    "sito": null
+  },
+  {
+    "id": 6,
+    "nome": "Comune di Lesa",
+    "pagina": 1,
+    "comune": "Lesa",
+    "tipo": "Comune",
+    "sito": "https://www.comune.lesa.no.it/"
+  },
+  {
+    "id": 7,
+    "nome": "Comune di Gravellona Toce",
+    "pagina": 1,
+    "comune": "Gravellona Toce",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 14,
+    "nome": "Aldebaran di Sena Piermario & C. sas",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 15,
+    "nome": "MALU' S.r.l.",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 21,
+    "nome": "Campeggio Lago delle Fate di Maffioli Adriano e Maffioli Maurizio Snc",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 22,
+    "nome": "Campeggio La Quiete di Bertinotti Edo",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 28,
+    "nome": "Campeggio Orchidea -Silanux Srl",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 31,
+    "nome": "Compagnia dei Campeggi Srl",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 32,
+    "nome": "Solcio Village Srl",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 33,
+    "nome": "Camping Village Isolino S.r.l.",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 34,
+    "nome": "Kaleon Spa",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 35,
+    "nome": "Albergo Belvedere Pallanza srl",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 43,
+    "nome": "Albergo Bar Elena - Eredi di Diverio Silvia snc di Daverio Emanuele & c.",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 69,
+    "nome": "Hotel Premeno di Barbini Simona & C. Sas",
+    "pagina": 1,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 70,
+    "nome": "S.I.A.L.M. S.p.a.",
+    "pagina": 2,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 73,
+    "nome": "AL.MI.S SRL",
+    "pagina": 2,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 76,
+    "nome": "Comune di Vogogna",
+    "pagina": 2,
+    "comune": "Vogogna",
+    "tipo": "Comune",
+    "sito": "https://www.comune.vogogna.vb.it/"
+  },
+  {
+    "id": 77,
+    "nome": "Comune di Bognanco",
+    "pagina": 2,
+    "comune": "Bognanco",
+    "tipo": "Comune",
+    "sito": "https://www.comune.bognanco.vb.it/"
+  },
+  {
+    "id": 79,
+    "nome": "Comune di Varzo",
+    "pagina": 2,
+    "comune": "Varzo",
+    "tipo": "Comune",
+    "sito": "https://www.comune.varzo.vb.it/"
+  },
+  {
+    "id": 83,
+    "nome": "Comune di Vanzone con San Carlo",
+    "pagina": 2,
+    "comune": "Vanzone con San Carlo",
+    "tipo": "Comune",
+    "sito": "https://www.comune.vanzoneconsancarlo.vb.it/"
+  },
+  {
+    "id": 84,
+    "nome": "Comune di Macugnaga",
+    "pagina": 2,
+    "comune": "Macugnaga",
+    "tipo": "Comune",
+    "sito": "https://www.comune.macugnaga.vb.it/"
+  },
+  {
+    "id": 86,
+    "nome": "Comune di Premia",
+    "pagina": 2,
+    "comune": "Premia",
+    "tipo": "Comune",
+    "sito": "https://www.comune.premia.vb.it/"
+  },
+  {
+    "id": 87,
+    "nome": "Comune di Baceno",
+    "pagina": 2,
+    "comune": "Baceno",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 88,
+    "nome": "Comune di Druogno",
+    "pagina": 2,
+    "comune": "Druogno",
+    "tipo": "Comune",
+    "sito": "https://www.comune.druogno.vb.it/"
+  },
+  {
+    "id": 89,
+    "nome": "Comune di Crodo",
+    "pagina": 2,
+    "comune": "Crodo",
+    "tipo": "Comune",
+    "sito": "https://www.comune.crodo.vb.it/"
+  },
+  {
+    "id": 92,
+    "nome": "Comune di Crevoladossola",
+    "pagina": 2,
+    "comune": "Crevoladossola",
+    "tipo": "Comune",
+    "sito": "https://www.comune.crevoladossola.vb.it/"
+  },
+  {
+    "id": 93,
+    "nome": "Comune di Malesco",
+    "pagina": 2,
+    "comune": "Malesco",
+    "tipo": "Comune",
+    "sito": "https://www.comune.malesco.vb.it/"
+  },
+  {
+    "id": 94,
+    "nome": "Comune di Domodossola",
+    "pagina": 2,
+    "comune": "Domodossola",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 95,
+    "nome": "Comune di Re",
+    "pagina": 2,
+    "comune": "Re",
+    "tipo": "Comune",
+    "sito": "https://www.comune.re.vb.it/"
+  },
+  {
+    "id": 96,
+    "nome": "Comune di Villette",
+    "pagina": 2,
+    "comune": "Villette",
+    "tipo": "Comune",
+    "sito": "https://www.comune.villette.vb.it/"
+  },
+  {
+    "id": 97,
+    "nome": "Comune di Santa Maria Maggiore",
+    "pagina": 2,
+    "comune": "Santa Maria Maggiore",
+    "tipo": "Comune",
+    "sito": "https://www.comune.santamariamaggiore.vb.it/"
+  },
+  {
+    "id": 99,
+    "nome": "Comune di Calasca Castiglione",
+    "pagina": 2,
+    "comune": "Calasca Castiglione",
+    "tipo": "Comune",
+    "sito": "https://www.comune.calascacastiglione.vb.it/"
+  },
+  {
+    "id": 100,
+    "nome": "Comune di Trontano",
+    "pagina": 3,
+    "comune": "Trontano",
+    "tipo": "Comune",
+    "sito": "https://www.comune.trontano.vb.it/"
+  },
+  {
+    "id": 101,
+    "nome": "Comune di Masera",
+    "pagina": 3,
+    "comune": "Masera",
+    "tipo": "Comune",
+    "sito": "https://www.comune.masera.vb.it/"
+  },
+  {
+    "id": 106,
+    "nome": "Associazione B&BCase Piemontesi NO e VCO",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 110,
+    "nome": "G.A.L. Laghi e Monti del VCO SCRL",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 121,
+    "nome": "BL Acoustics Srl",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 142,
+    "nome": "Associazione Turistica Pro Loco Malesco Finero Zornasco",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 154,
+    "nome": "Comune di Pella",
+    "pagina": 3,
+    "comune": "Pella",
+    "tipo": "Comune",
+    "sito": "https://www.comune.pella.no.it/"
+  },
+  {
+    "id": 155,
+    "nome": "Comune di Gozzano",
+    "pagina": 3,
+    "comune": "Gozzano",
+    "tipo": "Comune",
+    "sito": "https://www.comune.gozzano.no.it/"
+  },
+  {
+    "id": 157,
+    "nome": "Fondazione Museo Arti e Industria di Omegna",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 158,
+    "nome": "Comune di Pettenasco",
+    "pagina": 3,
+    "comune": "Pettenasco",
+    "tipo": "Comune",
+    "sito": "https://www.comune.pettenasco.no.it/"
+  },
+  {
+    "id": 159,
+    "nome": "Comune di Omegna",
+    "pagina": 3,
+    "comune": "Omegna",
+    "tipo": "Comune",
+    "sito": "https://www.comune.omegna.vb.it/"
+  },
+  {
+    "id": 161,
+    "nome": "Comune di Orta San Giulio",
+    "pagina": 3,
+    "comune": "Orta San Giulio",
+    "tipo": "Comune",
+    "sito": "https://www.comune.ortasangiulio.no.it/"
+  },
+  {
+    "id": 162,
+    "nome": "Comune di Valstrona",
+    "pagina": 3,
+    "comune": "Valstrona",
+    "tipo": "Comune",
+    "sito": "https://www.comune.valstrona.vb.it/"
+  },
+  {
+    "id": 163,
+    "nome": "Camping Cusio Srl",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 168,
+    "nome": "Associazione Turistica Pro loco Pettenasco Nostra",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 169,
+    "nome": "Associazione Ecomuseo del Lago d'Orta e del Mottarone",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 171,
+    "nome": "Camping Orta - Calea Group Srl",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 187,
+    "nome": "Associazione Turistica Pro Loco Stresa APS",
+    "pagina": 3,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 192,
+    "nome": "Associazione Turistica Pro Loco Massino Visconti",
+    "pagina": 4,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 193,
+    "nome": "Associazione Turistica Pro Loco Cannero Riviera",
+    "pagina": 4,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 196,
+    "nome": "Associazione Settimane Musicali Stresa",
+    "pagina": 4,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 200,
+    "nome": "Confartigianato Imprese Piemonte Orientale",
+    "pagina": 4,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 206,
+    "nome": "Viaggi Tomassucci",
+    "pagina": 4,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 210,
+    "nome": "Comune di Arona",
+    "pagina": 4,
+    "comune": "Arona",
+    "tipo": "Comune",
+    "sito": "https://www.comune.arona.no.it/"
+  },
+  {
+    "id": 211,
+    "nome": "Comune di Baveno",
+    "pagina": 4,
+    "comune": "Baveno",
+    "tipo": "Comune",
+    "sito": "https://www.comune.baveno.vb.it/"
+  },
+  {
+    "id": 212,
+    "nome": "Comune di Belgirate",
+    "pagina": 4,
+    "comune": "Belgirate",
+    "tipo": "Comune",
+    "sito": "https://www.comune.belgirate.vb.it/"
+  },
+  {
+    "id": 213,
+    "nome": "Comune di Cannero Riviera",
+    "pagina": 4,
+    "comune": "Cannero Riviera",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 214,
+    "nome": "Comune di Cannobio",
+    "pagina": 4,
+    "comune": "Cannobio",
+    "tipo": "Comune",
+    "sito": "https://www.comune.cannobio.vb.it/"
+  },
+  {
+    "id": 215,
+    "nome": "Comune di Ghiffa",
+    "pagina": 4,
+    "comune": "Ghiffa",
+    "tipo": "Comune",
+    "sito": "https://www.comune.ghiffa.vb.it/"
+  },
+  {
+    "id": 217,
+    "nome": "Comune di Massino Visconti",
+    "pagina": 4,
+    "comune": "Massino Visconti",
+    "tipo": "Comune",
+    "sito": "https://www.comune.massinovisconti.no.it/"
+  },
+  {
+    "id": 218,
+    "nome": "Comune di Meina",
+    "pagina": 4,
+    "comune": "Meina",
+    "tipo": "Comune",
+    "sito": "https://www.comune.meina.no.it/"
+  },
+  {
+    "id": 220,
+    "nome": "Comune di Nebbiuno",
+    "pagina": 4,
+    "comune": "Nebbiuno",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 221,
+    "nome": "Comune di Oggebbio",
+    "pagina": 4,
+    "comune": "Oggebbio",
+    "tipo": "Comune",
+    "sito": "https://www.comune.oggebbio.vb.it/"
+  },
+  {
+    "id": 222,
+    "nome": "Comune di Premeno",
+    "pagina": 4,
+    "comune": "Premeno",
+    "tipo": "Comune",
+    "sito": "https://www.comune.premeno.vb.it/"
+  },
+  {
+    "id": 223,
+    "nome": "Comune di Stresa",
+    "pagina": 4,
+    "comune": "Stresa",
+    "tipo": "Comune",
+    "sito": "https://www.comune.stresa.vb.it/"
+  },
+  {
+    "id": 224,
+    "nome": "Comune di Trarego Viggiona",
+    "pagina": 4,
+    "comune": "Trarego Viggiona",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 225,
+    "nome": "Comune di Verbania",
+    "pagina": 5,
+    "comune": "Verbania",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 229,
+    "nome": "Gestione Governativa Navigazione Laghi",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": "https://www.navigazionelaghi.it/"
+  },
+  {
+    "id": 233,
+    "nome": "Vacanze Case S.r.l.",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 245,
+    "nome": "Comune di Quarna Sopra",
+    "pagina": 5,
+    "comune": "Quarna Sopra",
+    "tipo": "Comune",
+    "sito": "https://www.comune.quarnasopra.vb.it/"
+  },
+  {
+    "id": 246,
+    "nome": "Comune di Quarna Sotto",
+    "pagina": 5,
+    "comune": "Quarna Sotto",
+    "tipo": "Comune",
+    "sito": "https://www.comune.quarnasotto.vb.it/"
+  },
+  {
+    "id": 247,
+    "nome": "Comune di Formazza",
+    "pagina": 5,
+    "comune": "Formazza",
+    "tipo": "Comune",
+    "sito": null
+  },
+  {
+    "id": 248,
+    "nome": "Comune di Anzola d' Ossola",
+    "pagina": 5,
+    "comune": "Anzola d' Ossola",
+    "tipo": "Comune",
+    "sito": "https://www.comune.anzoladossola.vb.it/"
+  },
+  {
+    "id": 250,
+    "nome": "Comune di Dormelletto",
+    "pagina": 5,
+    "comune": "Dormelletto",
+    "tipo": "Comune",
+    "sito": "https://www.comune.dormelletto.no.it/"
+  },
+  {
+    "id": 252,
+    "nome": "Comune di Trasquera",
+    "pagina": 5,
+    "comune": "Trasquera",
+    "tipo": "Comune",
+    "sito": "https://www.comune.trasquera.vb.it/"
+  },
+  {
+    "id": 254,
+    "nome": "Comune di Castelletto Sopra Ticino",
+    "pagina": 5,
+    "comune": "Castelletto Sopra Ticino",
+    "tipo": "Comune",
+    "sito": "https://www.comune.castellettosopraticino.no.it/"
+  },
+  {
+    "id": 255,
+    "nome": "Associazione Culturale La Finestra sul Lago",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 257,
+    "nome": "Associazione Turistica Pro Loco Formazza",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 258,
+    "nome": "Pellanda Paola",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 260,
+    "nome": "Comune di Miasino",
+    "pagina": 5,
+    "comune": "Miasino",
+    "tipo": "Comune",
+    "sito": "https://www.comune.miasino.no.it/"
+  },
+  {
+    "id": 266,
+    "nome": "Palazzo Penotti Ubertini di Ubertini Stefano",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 275,
+    "nome": "Hotel Primavera srl",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 284,
+    "nome": "Centro Internazionale di Documentazione Alpina Terre Alta Oscellana",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 295,
+    "nome": "Hotel Ristorante Miramonti di Balconi A.",
+    "pagina": 5,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 300,
+    "nome": "New Energy Srl - Hotel Approdo",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 303,
+    "nome": "Grand Hotel Majestic - S.A.V. SPA",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 307,
+    "nome": "Carillon Srl",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 308,
+    "nome": "Comune di San Maurizio d'Opaglio",
+    "pagina": 6,
+    "comune": "San Maurizio d'Opaglio",
+    "tipo": "Comune",
+    "sito": "https://www.comune.sanmauriziodopaglio.no.it/"
+  },
+  {
+    "id": 310,
+    "nome": "Comune di Ameno",
+    "pagina": 6,
+    "comune": "Ameno",
+    "tipo": "Comune",
+    "sito": "https://www.comune.ameno.no.it/"
+  },
+  {
+    "id": 316,
+    "nome": "Comune di Antrona Schieranco",
+    "pagina": 6,
+    "comune": "Antrona Schieranco",
+    "tipo": "Comune",
+    "sito": "https://www.comune.antronaschieranco.vb.it/"
+  },
+  {
+    "id": 317,
+    "nome": "Comune di Bolzano Novarese",
+    "pagina": 6,
+    "comune": "Bolzano Novarese",
+    "tipo": "Comune",
+    "sito": "https://www.comune.bolzanonovarese.no.it/"
+  },
+  {
+    "id": 322,
+    "nome": "Unione Montana della Valle Strona e delle Quarne",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Unione di Comuni",
+    "sito": null
+  },
+  {
+    "id": 323,
+    "nome": "Unione Montana del Cusio e del Mottarone",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Unione di Comuni",
+    "sito": null
+  },
+  {
+    "id": 324,
+    "nome": "Unione del Lago Maggiore",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Unione di Comuni",
+    "sito": null
+  },
+  {
+    "id": 328,
+    "nome": "Comitato Provinciale UNPLI del VCO",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 329,
+    "nome": "Unione Montana delle valli dell'Ossola",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Unione di Comuni",
+    "sito": null
+  },
+  {
+    "id": 330,
+    "nome": "Unione Montana Alta Ossola",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Unione di Comuni",
+    "sito": null
+  },
+  {
+    "id": 332,
+    "nome": "Unione Montana della Valle Vigezzo",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Unione di Comuni",
+    "sito": null
+  },
+  {
+    "id": 333,
+    "nome": "Comune di Borgomezzavalle",
+    "pagina": 6,
+    "comune": "Borgomezzavalle",
+    "tipo": "Comune",
+    "sito": "https://www.comune.borgomezzavalle.vb.it/"
+  },
+  {
+    "id": 334,
+    "nome": "Comune di Montecrestese",
+    "pagina": 6,
+    "comune": "Montecrestese",
+    "tipo": "Comune",
+    "sito": "https://www.comune.montecrestese.vb.it/"
+  },
+  {
+    "id": 335,
+    "nome": "Comune di Craveggia",
+    "pagina": 6,
+    "comune": "Craveggia",
+    "tipo": "Comune",
+    "sito": "https://www.comune.craveggia.vb.it/"
+  },
+  {
+    "id": 338,
+    "nome": "Consorzio Lago Maggiore Holidays",
+    "pagina": 6,
+    "comune": null,
+    "tipo": "Consorzio",
+    "sito": "https://www.campinglagomaggiore.com/"
+  },
+  {
+    "id": 340,
+    "nome": "Hotel Cortese - Riviere Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 341,
+    "nome": "Unione Industriale del Verbano Cusio Ossola",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 344,
+    "nome": "Veneranda Biblioteca Ambrosiana",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 346,
+    "nome": "San Domenico Ski Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 347,
+    "nome": "Comune di Ornavasso",
+    "pagina": 7,
+    "comune": "Ornavasso",
+    "tipo": "Comune",
+    "sito": "https://www.comune.ornavasso.vb.it/"
+  },
+  {
+    "id": 349,
+    "nome": "Associazione Turistica Pro Loco di Gignese",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 351,
+    "nome": "Culture d'Insieme nel VCO",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 352,
+    "nome": "P.L.P. SRL",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 353,
+    "nome": "Comune di Mergozzo",
+    "pagina": 7,
+    "comune": "Mergozzo",
+    "tipo": "Comune",
+    "sito": "https://www.comune.mergozzo.vb.it/"
+  },
+  {
+    "id": 354,
+    "nome": "Comune di Ceppo Morelli",
+    "pagina": 7,
+    "comune": "Ceppo Morelli",
+    "tipo": "Comune",
+    "sito": "https://www.comune.ceppomorelli.vb.it/"
+  },
+  {
+    "id": 356,
+    "nome": "BluLago Leisure Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 357,
+    "nome": "Terme di Premia",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 358,
+    "nome": "Navigazione Lago d'Orta Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 359,
+    "nome": "Ristorante Italia - Gillo Sas di Ruffoni Stefano & C.",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 360,
+    "nome": "V&F Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 361,
+    "nome": "Macugnaga Trasporti e Servizi società cooperativa",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 362,
+    "nome": "Accademia delle arti e del muro dipinto APS",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Associazione o istituzione",
+    "sito": null
+  },
+  {
+    "id": 364,
+    "nome": "Siav Srl Hotel la Palma",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 365,
+    "nome": "Divin Porcello di Sartoretti Massimo & C. sas",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 366,
+    "nome": "VCO Trasporti Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 367,
+    "nome": "Camera di Commercio Monte Rosa Laghi Alto Piemonte",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Ente",
+    "sito": null
+  },
+  {
+    "id": 368,
+    "nome": "Domobianca Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 369,
+    "nome": "Luigi Guffanti 1876 Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 370,
+    "nome": "Cantine Garrone Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 372,
+    "nome": "Halpe Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 374,
+    "nome": "FGV SRL - Hotel Internazionale",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 375,
+    "nome": "Tree Snc di Manzetti Giuditta - Lago d'Orta Adventure Park Le Pigne",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 376,
+    "nome": "La Casera Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 377,
+    "nome": "Associazione Turistica Pro Loco Domodossola",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Pro Loco",
+    "sito": null
+  },
+  {
+    "id": 378,
+    "nome": "M.R.C. Srls Albergo Panorama",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  },
+  {
+    "id": 379,
+    "nome": "Ca.Pri Srl",
+    "pagina": 7,
+    "comune": null,
+    "tipo": "Operatore o altro soggetto",
+    "sito": null
+  }
+]

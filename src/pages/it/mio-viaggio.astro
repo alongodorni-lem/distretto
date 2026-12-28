@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+---
+<Base title="Il mio viaggio | Distretto dei Laghi" description="Preferiti salvati su questo dispositivo, senza registrazione." canonicalPath="/it/mio-viaggio">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Senza registrazione</p>
+      <h1>Il mio viaggio</h1>
+      <p>I contenuti restano su questo dispositivo. Gli eventi scaduti vengono segnalati.</p>
+      <div class="card-grid" data-trip-list></div>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

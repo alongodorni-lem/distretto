@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import { loadType } from "../../lib/archive";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const items = loadType("webcam");
+---
+<Base title="Webcam | Distretto dei Laghi" description="Webcam del territorio." canonicalPath="/it/webcams">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">In diretta</p>
+      <h1>Webcam</h1>
+    </section>
+    <section class="wrap card-grid">
+      {items.map((item) => <ContentCard item={item} />)}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

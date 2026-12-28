@@ -1,0 +1,13 @@
+# Distretto dei Laghi | incarico per Cursor Agent
+Esegui il seguente progetto in locale per www.distrettolaghi.it. Drupal resta la fonte editoriale. Non modificare la produzione. Usa solo GET pubbliche, senza autenticazione. Lavora su un campione prima di ampliare il volume.
+
+## Riscontri del 28 dicembre 2026
+url.csv contiene 14.292 righe (12.333 URL distinti, deduplicare per URL esatto mantenendo la provenienza) dalle sitemap /{it,en,fr,de}/sitemap.xml dichiarate in /robots.txt. Il separatore è ; e la codifica UTF-8 con BOM. Sono URL dichiarati, da validare. tipi.json contiene i 19 tipi di nodo pubblicizzati da /it/jsonapi. La presenza nell'indice non garantisce leggibilità.
+La raccolta eventi completa, anche limitata a un elemento, ha restituito HTTP 500 per la route jsonapi.node--evento.field_impagina.relationship.get. Conserva il test ridotto in prova.mjs. Verifica prima il risultato, poi aggiungi singolarmente body, changed e i campi confermati dalla configurazione Drupal condivisa dal team. Segnala quelli che falliscono. Non pubblicare schede incomplete.
+## Primo ciclo
+1. Esegui node prova.mjs con Node 22. Confronta alias e lingua con url.csv. Il campione italiano ha alias /eventi/ornavasso-villaggio-delle-zucche-2023 senza /it. Verifica separatamente le altre lingue. Evita doppi prefissi e traduzioni automatiche degli slug.
+2. Crea un progetto Astro TypeScript SSR con adapter Node in frontend/. Separa DRUPAL_ORIGIN e PUBLIC_SITE_URL. In locale usa https://www.distrettolaghi.it per entrambe. In produzione usa un'origine Drupal dedicata per evitare richieste ricorsive.
+3. Implementa un client server con timeout, cache per lingua e percorso, controllo origine di links.next, massimo due GET simultanee e arresto su errori ripetuti. Crea indice URL pubblico → lingua, tipo, UUID. Registra separatamente URL senza corrispondenza, Views, pagine elenco e redirect. Nessuna deduzione dal titolo.
+4. Implementa src/pages/[...path].astro e un template Evento per una singola scheda locale. Se mancano dati, mostra la diagnostica solo in sviluppo. Conserva in Drupal ogni percorso non ancora validato. Distingui indisponibilità API da 404 reali.
+5. Confronta HTML Drupal e Astro per stato, catena redirect, title, H1, canonical, robots, hreflang, description, testo, immagini, link e JSON-LD. Salva report.csv con URL, campo, prima, dopo, esito. Verifica anche un evento storico e un elenco. Per lo staging usa accesso protetto. Nessun deploy automatico.
+6. Consegna README con comandi, test, differenze e dati mancanti. Prima di ampliare il campione verifica con il team Drupal la relazione field_impagina in staging. Prevedi passaggio al proxy per singoli URL approvati e ritorno a Drupal tramite rimozione della regola.

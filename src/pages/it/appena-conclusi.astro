@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import { eventBucket, loadType } from "../../lib/archive";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const recent = loadType("evento").filter((item) => eventBucket(item) === "recent");
+---
+<Base title="Eventi appena conclusi | Distretto dei Laghi" description="Eventi terminati da non più di 30 giorni." canonicalPath="/it/eventi">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Archivio recente</p>
+      <h1>Appena conclusi</h1>
+      <p>Queste schede restano consultabili per 30 giorni dalla data di fine.</p>
+    </section>
+    <section class="wrap card-grid">
+      {recent.map((item) => <ContentCard item={item} />)}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

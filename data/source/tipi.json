@@ -1,0 +1,21 @@
+{
+  "node--amministrazione_trasparente": "https://www.distrettolaghi.it/it/jsonapi/node/amministrazione_trasparente",
+  "node--article": "https://www.distrettolaghi.it/it/jsonapi/node/article",
+  "node--categoria": "https://www.distrettolaghi.it/it/jsonapi/node/categoria",
+  "node--ebook": "https://www.distrettolaghi.it/it/jsonapi/node/ebook",
+  "node--evento": "https://www.distrettolaghi.it/it/jsonapi/node/evento",
+  "node--foto_mediaroom": "https://www.distrettolaghi.it/it/jsonapi/node/foto_mediaroom",
+  "node--ispirazione": "https://www.distrettolaghi.it/it/jsonapi/node/ispirazione",
+  "node--luogo": "https://www.distrettolaghi.it/it/jsonapi/node/luogo",
+  "node--monti_e_laghi_today": "https://www.distrettolaghi.it/it/jsonapi/node/monti_e_laghi_today",
+  "node--news_media_room": "https://www.distrettolaghi.it/it/jsonapi/node/news_media_room",
+  "node--page": "https://www.distrettolaghi.it/it/jsonapi/node/page",
+  "node--percorso_outdoor": "https://www.distrettolaghi.it/it/jsonapi/node/percorso_outdoor",
+  "node--press_media_room": "https://www.distrettolaghi.it/it/jsonapi/node/press_media_room",
+  "node--prodotto_enogastronomico": "https://www.distrettolaghi.it/it/jsonapi/node/prodotto_enogastronomico",
+  "node--ricetta": "https://www.distrettolaghi.it/it/jsonapi/node/ricetta",
+  "node--sottocategoria": "https://www.distrettolaghi.it/it/jsonapi/node/sottocategoria",
+  "node--struttura": "https://www.distrettolaghi.it/it/jsonapi/node/struttura",
+  "node--video_mediaroom": "https://www.distrettolaghi.it/it/jsonapi/node/video_mediaroom",
+  "node--webcam": "https://www.distrettolaghi.it/it/jsonapi/node/webcam"
+}

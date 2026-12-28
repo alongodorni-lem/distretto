@@ -1,0 +1,79 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import { comuneSocioLabel, eventBucket, loadAll, listedEvents, socioComune, type ContentItem } from "../../lib/archive";
+import { safeHtml } from "../../lib/html";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  const reserved = new Set([
+    "/it",
+    "/it/eventi",
+    "/it/esplora",
+    "/it/esperienze",
+    "/it/ospitalita",
+    "/it/webcams",
+    "/it/scegli",
+    "/it/mio-viaggio",
+    "/it/cerca",
+    "/it/appena-conclusi",
+  ]);
+  return loadAll()
+    .filter((item) => item.path.startsWith("/it/") && !reserved.has(item.path))
+    .map((item) => ({
+      params: { slug: item.path.replace(/^\/it\//, "") },
+      props: { item },
+    }));
+}
+
+interface Props { item: ContentItem }
+const { item } = Astro.props;
+const bucket = eventBucket(item);
+const comuneSocio = socioComune(item.comune);
+const alternatives = bucket === "expired" || bucket === "recent"
+  ? listedEvents().filter((event) => event.uuid !== item.uuid).slice(0, 3)
+  : [];
+const official = item.path ? `https://www.distrettolaghi.it${item.path}` : "https://www.distrettolaghi.it/it";
+---
+<Base title={item.seoTitle || `${item.title} | Distretto dei Laghi`} description={item.seoDescription || item.summary || item.title} canonicalPath={item.path}>
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <article class="wrap detail">
+      <p class="kicker">{item.territory || item.type}</p>
+      <h1>{item.title}</h1>
+      {item.type === "evento" && item.start && (
+        <p class="detail-date">{item.start === item.end ? item.start : `${item.start} – ${item.end}`}</p>
+      )}
+      {bucket === "expired" && <p class="notice">Evento concluso. La scheda resta disponibile come riferimento storico.</p>}
+      {bucket === "recent" && <p class="notice">Evento appena concluso.</p>}
+      {bucket === "undated" && item.type === "evento" && <p class="notice">Date non disponibili nella fonte ufficiale.</p>}
+      {item.image && <img class="detail-image" src={item.image} alt={item.imageAlt || item.title} width="1400" height="800" />}
+      <div class="detail-actions">
+        <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} aria-pressed="false">Salva nel mio viaggio</button>
+        {item.website && <a class="btn btn-solid" href={item.website} rel="noopener noreferrer">Visita il sito ufficiale</a>}
+        {item.bookingUrl && <a class="btn" href={item.bookingUrl} rel="noopener noreferrer">Prenota direttamente</a>}
+        <a class="btn" href={official}>Apri la scheda ufficiale</a>
+      </div>
+      {item.place && <p><strong>Luogo:</strong> {item.place}</p>}
+      {item.comune && <p><strong>Comune:</strong> {item.comune}</p>}
+      {comuneSocio && <p class="socio-note">Nel territorio del Comune socio di {comuneSocioLabel(comuneSocio)}</p>}
+      {item.organizer && <p><strong>Organizzatore:</strong> {item.organizer}</p>}
+      {item.hours && <p><strong>Orari:</strong> {item.hours}</p>}
+      {item.phone && <p><strong>Telefono:</strong> {item.phone}</p>}
+      <div class="detail-body" set:html={safeHtml(item.bodyHtml)} />
+    </article>
+    {alternatives.length > 0 && (
+      <section class="wrap">
+        <h2>Esperienze attuali</h2>
+        <div class="card-grid">
+          {alternatives.map((event) => <ContentCard item={event} />)}
+        </div>
+      </section>
+    )}
+  </main>
+  <SiteFooter />
+</Base>

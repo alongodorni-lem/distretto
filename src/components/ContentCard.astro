@@ -1,0 +1,38 @@
+---
+import type { ContentItem } from "../lib/archive";
+import { comuneSocioLabel, socioComune } from "../lib/archive";
+
+interface Props {
+  item: ContentItem;
+}
+const { item } = Astro.props;
+const comuneSocio = socioComune(item.comune);
+const dateLabel = item.type === "evento" && item.start
+  ? item.start === item.end
+    ? item.start
+    : `${item.start} – ${item.end}`
+  : item.territory || item.comune;
+---
+<article
+  class="content-card"
+  data-card
+  data-uuid={item.uuid}
+  data-type={item.type}
+  data-start={item.start}
+  data-end={item.end}
+  data-territory={item.territory}
+  data-interests={item.interests.join(",")}
+  data-seasons={item.seasons.join(",")}
+  data-comune={item.comune}
+>
+  <a class="content-card-link" href={item.path || "#"}>
+    {item.image ? <img src={item.image} alt={item.imageAlt || item.title} width="720" height="480" loading="lazy" /> : <span class="content-card-fallback"></span>}
+    <span class="content-card-body">
+      <span class="content-card-meta">{dateLabel}</span>
+      <strong>{item.title}</strong>
+      {item.summary && <span>{item.summary}</span>}
+      {comuneSocio && <span class="socio-note">Nel territorio del Comune socio di {comuneSocioLabel(comuneSocio)}</span>}
+    </span>
+  </a>
+  <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} aria-pressed="false" aria-label={`Salva ${item.title} nel mio viaggio`}>♡</button>
+</article>

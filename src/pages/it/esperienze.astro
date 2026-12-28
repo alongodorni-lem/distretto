@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import { loadType } from "../../lib/archive";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const items = [...loadType("ispirazione"), ...loadType("percorso_outdoor"), ...loadType("ricetta"), ...loadType("prodotto_enogastronomico")];
+---
+<Base title="Esperienze | Distretto dei Laghi" description="Esperienze, percorsi e sapori del territorio." canonicalPath="/it/esperienze">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Ispirazioni</p>
+      <h1>Esperienze</h1>
+      <p><a href="/it/scegli">Scegli cosa fare</a> e filtra le proposte in base ai tuoi interessi.</p>
+    </section>
+    <section class="wrap card-grid" data-prefer-list>
+      {items.map((item) => <ContentCard item={item} />)}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

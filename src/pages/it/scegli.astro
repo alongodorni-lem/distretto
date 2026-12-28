@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const interests = [
+  ["camminare", "Camminare"],
+  ["navigare", "Navigare"],
+  ["borghi", "Scoprire borghi"],
+  ["bambini", "Divertirmi con i bambini"],
+  ["natura", "Vivere la natura"],
+  ["sapori", "Scoprire i sapori"],
+  ["relax", "Rilassarmi"],
+  ["sport", "Fare sport"],
+  ["eventi", "Partecipare a eventi"],
+  ["cultura", "Visitare luoghi culturali"],
+  ["panorami", "Ammirare panorami"],
+  ["neve", "Vivere la neve"],
+  ["ville", "Scoprire ville e giardini"],
+  ["acqua", "Fare esperienze sull'acqua"],
+];
+---
+<Base title="Scegli cosa fare | Distretto dei Laghi" description="Scegli interessi, periodo e territorio. Nessuna registrazione." canonicalPath="/it/scegli">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Il tuo viaggio, a modo tuo</p>
+      <h1>Scegli cosa fare</h1>
+      <p>Anche una sola preferenza basta. Puoi cambiare o azzerare tutto quando vuoi.</p>
+      <form class="chooser" data-chooser>
+        <fieldset>
+          <legend>Cosa ti piacerebbe fare?</legend>
+          <div class="choice-grid">
+            {interests.map(([value, label]) => (
+              <label class="choice"><input type="checkbox" name="interest" value={value} /> {label}</label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Quando?</legend>
+          <div class="choice-grid">
+            {["oggi", "domani", "weekend", "prossimo-weekend"].map((value) => (
+              <label class="choice"><input type="radio" name="when" value={value} /> {value.replace("-", " ")}</label>
+            ))}
+          </div>
+          <label>Periodo <input type="date" name="from" /> <input type="date" name="to" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Dove?</legend>
+          <div class="choice-grid">
+            {["", "Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli dell'Ossola"].map((value) => (
+              <label class="choice"><input type="radio" name="where" value={value} /> {value || "Ovunque"}</label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Con chi?</legend>
+          <div class="choice-grid">
+            {["coppia", "famiglia", "amici", "solo"].map((value) => (
+              <label class="choice"><input type="radio" name="who" value={value} /> {value}</label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="hero-actions">
+          <button class="btn btn-solid" type="submit">Scopri le esperienze per te</button>
+          <button class="btn" type="reset" data-clear-prefs>Azzera</button>
+        </div>
+        <p data-chooser-count></p>
+      </form>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

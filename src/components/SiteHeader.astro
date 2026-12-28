@@ -1,0 +1,30 @@
+---
+const links = [
+  { label: "Esplora", href: "/it/esplora" },
+  { label: "Esperienze", href: "/it/esperienze" },
+  { label: "Ospitalità", href: "/it/ospitalita" },
+  { label: "Eventi", href: "/it/eventi" },
+  { label: "Webcam", href: "/it/webcams" },
+];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/it" aria-label="Distretto Turistico dei Laghi">
+      <img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32" />
+    </a>
+    <div class="header-tools">
+      <div class="season-switch" role="group" aria-label="Stagione">
+        <button type="button" data-season-set="winter">Autunno-Inverno</button>
+        <button type="button" data-season-set="summer">Primavera-Estate</button>
+        <button type="button" data-season-auto class="season-auto">Auto</button>
+      </div>
+      <a class="trip-link" href="/it/mio-viaggio">Il mio viaggio <span data-trip-count>0</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+    <nav class="nav" id="menu" aria-label="Sezioni del portale">
+      {links.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="/it/scegli">Scegli cosa fare</a>
+      <a href="/it/cerca">Cerca</a>
+    </nav>
+  </div>
+</header>

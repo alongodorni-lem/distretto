@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import { loadType } from "../../lib/archive";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const items = loadType("struttura");
+---
+<Base title="Ospitalità | Distretto dei Laghi" description="Strutture ricettive del Distretto Turistico dei Laghi." canonicalPath="/it/ospitalita">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Dove stare</p>
+      <h1>Ospitalità</h1>
+    </section>
+    <section class="wrap card-grid">
+      {items.map((item) => <ContentCard item={item} />)}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

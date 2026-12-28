@@ -1,0 +1,138 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+export interface ContentItem {
+  uuid: string;
+  nid: number | null;
+  type: string;
+  lang: string;
+  title: string;
+  alias: string;
+  path: string;
+  status: boolean;
+  changed: string;
+  summary: string;
+  bodyHtml: string;
+  image: string;
+  imageAlt: string;
+  start: string;
+  end: string;
+  eventStatus: string;
+  place: string;
+  comuni: string[];
+  comune: string;
+  localita: string[];
+  territory: string;
+  categories: string[];
+  organizer: string;
+  hours: string;
+  links: string[];
+  bookingUrl: string;
+  website: string;
+  phone: string;
+  email: string;
+  seoTitle: string;
+  seoDescription: string;
+  interests: string[];
+  seasons: string[];
+  classificationSource: string;
+}
+
+export interface Socio {
+  id: number;
+  nome: string;
+  comune: string | null;
+  tipo: string;
+  sito: string | null;
+}
+
+const root = path.resolve("data/archive");
+
+const cache = new Map<string, unknown>();
+
+function readJson<T>(file: string, fallback: T): T {
+  if (cache.has(file)) return cache.get(file) as T;
+  if (!existsSync(file)) return fallback;
+  const value = JSON.parse(readFileSync(file, "utf8")) as T;
+  cache.set(file, value);
+  return value;
+}
+
+export function loadType(type: string): ContentItem[] {
+  return readJson<ContentItem[]>(path.join(root, `${type}.json`), []);
+}
+
+const CONTENT_TYPES = [
+  "evento",
+  "luogo",
+  "percorso_outdoor",
+  "struttura",
+  "ispirazione",
+  "prodotto_enogastronomico",
+  "ricetta",
+  "webcam",
+  "ebook",
+  "article",
+  "page",
+  "categoria",
+  "sottocategoria",
+  "news_media_room",
+  "foto_mediaroom",
+  "video_mediaroom",
+  "press_media_room",
+  "monti_e_laghi_today",
+  "amministrazione_trasparente",
+];
+
+export function loadAll(): ContentItem[] {
+  return CONTENT_TYPES.flatMap((type) => loadType(type));
+}
+
+export function loadByPath(publicPath: string): ContentItem | undefined {
+  return loadAll().find((item) => item.path === publicPath);
+}
+
+export function loadSoci(): Socio[] {
+  return readJson<Socio[]>(path.resolve("data/source/soci.json"), []);
+}
+
+export function socioComune(comune: string, soci = loadSoci()) {
+  const needle = comune.trim().toLowerCase();
+  if (!needle) return undefined;
+  return soci.find((socio) => socio.tipo === "Comune" && (socio.comune || "").toLowerCase() === needle);
+}
+
+export function comuneSocioLabel(socio?: Socio) {
+  if (!socio) return "";
+  return socio.nome.replace(/^Comune di\s+/i, "");
+}
+
+export function romeToday() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Rome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+export function eventBucket(item: ContentItem, today = romeToday()) {
+  if (item.type !== "evento") return "";
+  if (!item.start || !item.end) return "undated";
+  if (item.start <= today && today <= item.end) return "ongoing";
+  if (item.start > today) return "future";
+  const limit = new Date(`${today}T00:00:00Z`);
+  limit.setUTCDate(limit.getUTCDate() - 30);
+  const cutoff = limit.toISOString().slice(0, 10);
+  if (item.end >= cutoff) return "recent";
+  return "expired";
+}
+
+export function listedEvents(items = loadType("evento")) {
+  return items
+    .filter((item) => {
+      const bucket = eventBucket(item);
+      return bucket === "ongoing" || bucket === "future";
+    })
+    .sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, "it"));
+}

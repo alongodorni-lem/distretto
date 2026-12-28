@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+import "../styles/portal.css";
+---
+<Base title="Pagina non trovata | Distretto dei Laghi" description="La pagina richiesta non è disponibile nel clone." canonicalPath="/it">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <h1>Pagina non trovata</h1>
+      <p>Questo percorso non è ancora nel clone, oppure non corrisponde a un contenuto pubblicato.</p>
+      <p><a class="btn btn-solid" href="/it">Torna alla homepage</a></p>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

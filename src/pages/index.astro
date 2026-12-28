@@ -1,25 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
 import Rail from "../components/Rail.astro";
-import { christmas, inspirations, intents, nav, newyear, official, partners, snowtreks, stations } from "../data/home";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ContentCard from "../components/ContentCard.astro";
+import { listedEvents, socioComune } from "../lib/archive";
+import { christmas, inspirations, intents, newyear, official, partners, snowtreks, stations } from "../data/home";
 import "../styles/global.css";
+import "../styles/portal.css";
+
+const featured = listedEvents().filter((item) => socioComune(item.comune)).slice(0, 6);
 
 const title = "Lago Maggiore, Orta e Ossola d'inverno | Distretto dei Laghi";
 const description =
   "Anteprima turistica: Isole di Luce, neve, ciaspole, mercatini, terme ed eventi tra i laghi e le valli dell'Ossola.";
 ---
 <Base title={title} description={description}>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href={official + "/it"} aria-label="Distretto Turistico dei Laghi">
-        <img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32" />
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      <nav class="nav" id="menu" aria-label="Sezioni del sito ufficiale">
-        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      </nav>
-    </div>
-  </header>
+  <SiteHeader />
 
   <main id="contenuto">
     <section class="hero">
@@ -39,7 +36,7 @@ const description =
         <p>Dal 4 dicembre, ogni sera, il Golfo Borromeo e il Lago d'Orta. Poi neve, presepi, terme e feste di fine anno.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href={official + "/it/isolediluce2026"}>Scopri Isole di Luce</a>
-          <a class="btn btn-ghost" href="#ispirazioni">Scegli cosa fare</a>
+          <a class="btn btn-ghost" href="/it/scegli">Scegli cosa fare</a>
         </div>
       </div>
     </section>
@@ -107,7 +104,7 @@ const description =
         <h2>Appuntamenti natalizi tra laghi e valli</h2>
         <Rail id="rail-natale" items={christmas} variant="poster" />
         <div class="section-actions">
-          <a class="btn btn-solid" href={official + "/it/eventi"}>Tutti gli eventi</a>
+          <a class="btn btn-solid" href="/it/eventi">Tutti gli eventi</a>
         </div>
       </div>
     </section>
@@ -118,7 +115,7 @@ const description =
         <h2>Eventi di Capodanno</h2>
         <Rail id="rail-capodanno" items={newyear} variant="poster" />
         <div class="section-actions">
-          <a class="btn btn-solid" href={official + "/it/eventi"}>Tutti gli eventi</a>
+          <a class="btn btn-solid" href="/it/eventi">Tutti gli eventi</a>
         </div>
       </div>
     </section>
@@ -145,6 +142,19 @@ const description =
       <a class="btn btn-solid" href={official + "/it"}>Iscriviti alla newsletter</a>
     </section>
 
+    {featured.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <p class="kicker">In primo piano dal territorio</p>
+          <h2>Esperienze e iniziative nei Comuni soci</h2>
+          <p class="lead">La presenza nel territorio di un Comune socio non attribuisce al Comune l'organizzazione dell'evento.</p>
+          <div class="card-grid">
+            {featured.map((item) => <ContentCard item={item} />)}
+          </div>
+        </div>
+      </section>
+    )}
+
     <section class="section partners">
       <div class="wrap">
         <h2>Partner e progetti</h2>
@@ -159,20 +169,7 @@ const description =
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <img class="logo" src="/logo.svg" alt="" width="136" height="32" />
-      <p>Distretto Turistico dei Laghi · Corso Italia 26, 28838 Stresa (VB)</p>
-      <p><a href="tel:+39032330416">+39 0323 30416</a> · <a href="mailto:infoturismo@distrettolaghi.it">infoturismo@distrettolaghi.it</a></p>
-      <div class="footer-links">
-        <a href={official + "/it/chi-siamo"}>Chi siamo</a>
-        <a href={official + "/it/contatti"}>Contatti</a>
-        <a href={official + "/it/privacy"}>Privacy</a>
-        <a href={official + "/it"}>Sito ufficiale</a>
-      </div>
-      <p>Anteprima non indicizzata. Schede, eventi e prenotazioni restano su distrettolaghi.it.</p>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <script>
     const header = document.querySelector(".site-header");

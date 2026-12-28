@@ -31,7 +31,7 @@ export const intents = [
   },
   {
     label: "Dormire",
-    href: `${official}/it/ospitalita`,
+    href: "/it/ospitalita",
     hint: "Dove stare",
     image:
       "https://www.distrettolaghi.it/sites/default/files/luoghi/verbania_aerea_archiviodistrettoturisticodeilaghi_7.jpg",

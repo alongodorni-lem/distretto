@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { loadAll, eventBucket } from "../../lib/archive";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const items = loadAll()
+  .filter((item) => item.lang === "it" && item.path)
+  .filter((item) => item.type !== "evento" || ["ongoing", "future"].includes(eventBucket(item)))
+  .map((item) => ({ title: item.title, path: item.path, type: item.type, territory: item.territory, summary: item.summary }));
+---
+<Base title="Cerca | Distretto dei Laghi" description="Cerca luoghi, eventi ed esperienze." canonicalPath="/it/cerca">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Ricerca</p>
+      <h1>Cerca</h1>
+      <label>Cosa cerchi <input type="search" data-search-input /></label>
+      <div class="search-results" data-search-results></div>
+    </section>
+  </main>
+  <SiteFooter />
+  <script type="application/json" id="search-index" set:html={JSON.stringify(items)} />
+</Base>

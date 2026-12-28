@@ -1,0 +1,61 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import ContentCard from "../../components/ContentCard.astro";
+import { eventBucket, loadType, romeToday } from "../../lib/archive";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const today = romeToday();
+const events = loadType("evento");
+const listed = events.filter((item) => {
+  const bucket = eventBucket(item, today);
+  return bucket === "ongoing" || bucket === "future";
+});
+const recent = events.filter((item) => eventBucket(item, today) === "recent");
+---
+<Base title="Eventi | Distretto dei Laghi" description="Eventi in corso e in programma tra laghi e valli." canonicalPath="/it/eventi">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Calendario</p>
+      <h1>Eventi</h1>
+      <p>Sono visibili gli eventi in corso e futuri. Quelli conclusi da oltre 30 giorni restano fuori dalla navigazione.</p>
+      <form class="filters" data-event-filters>
+        <label>Quando
+          <select name="when">
+            <option value="all">Tutti</option>
+            <option value="today">Oggi</option>
+            <option value="tomorrow">Domani</option>
+            <option value="weekend">Questo weekend</option>
+            <option value="7">Prossimi 7 giorni</option>
+            <option value="30">Prossimi 30 giorni</option>
+          </select>
+        </label>
+        <label>Dal <input type="date" name="from" /></label>
+        <label>Al <input type="date" name="to" /></label>
+        <label>Territorio
+          <select name="territory">
+            <option value="">Ovunque</option>
+            <option>Lago Maggiore</option>
+            <option>Lago d'Orta</option>
+            <option>Lago di Mergozzo</option>
+            <option>Valli dell'Ossola</option>
+          </select>
+        </label>
+        <label>Cerca <input type="search" name="q" placeholder="Titolo o comune" /></label>
+      </form>
+      <p data-event-count>{listed.length} eventi in programma</p>
+    </section>
+    <section class="wrap card-grid" data-event-list>
+      {listed.map((item) => <ContentCard item={item} />)}
+    </section>
+    <section class="wrap portal-hero">
+      <h2>Appena conclusi</h2>
+      <p>Eventi terminati da non più di 30 giorni.</p>
+      <p><a href="/it/appena-conclusi">Vedi gli eventi appena conclusi</a> · {recent.length} schede</p>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

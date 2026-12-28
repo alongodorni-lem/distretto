@@ -5,8 +5,16 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "astro build && node scripts/build-details.mjs",
+    "preview": "astro preview",
+    "drupal:audit": "node scripts/drupal/audit.mjs",
+    "drupal:import": "node scripts/drupal/import.mjs",
+    "drupal:sync": "node scripts/drupal/import.mjs --sync",
+    "drupal:events": "node scripts/drupal/events.mjs",
+    "drupal:report": "node scripts/drupal/report.mjs",
+    "test:events": "node scripts/test-events.mjs",
+    "test:soci": "node data/source/verifica.mjs",
+    "admin": "node scripts/admin-server.mjs"
   },
   "dependencies": {
     "astro": "^5.16.6"

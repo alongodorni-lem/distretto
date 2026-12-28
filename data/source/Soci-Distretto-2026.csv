@@ -1,0 +1,140 @@
+﻿id;nome;pagina;comune;tipo;sito
+1;Regione Piemonte;1;;Ente;
+2;Provincia di Novara;1;;Ente;
+3;Provincia del VCO;1;;Ente;
+4;Ente Parco Nazionale Val Grande;1;;Ente;
+6;Comune di Lesa;1;Lesa;Comune;https://www.comune.lesa.no.it/
+7;Comune di Gravellona Toce;1;Gravellona Toce;Comune;
+14;Aldebaran di Sena Piermario & C. sas;1;;Operatore o altro soggetto;
+15;MALU' S.r.l.;1;;Operatore o altro soggetto;
+21;Campeggio Lago delle Fate di Maffioli Adriano e Maffioli Maurizio Snc;1;;Operatore o altro soggetto;
+22;Campeggio La Quiete di Bertinotti Edo;1;;Operatore o altro soggetto;
+28;Campeggio Orchidea -Silanux Srl;1;;Operatore o altro soggetto;
+31;Compagnia dei Campeggi Srl;1;;Operatore o altro soggetto;
+32;Solcio Village Srl;1;;Operatore o altro soggetto;
+33;Camping Village Isolino S.r.l.;1;;Operatore o altro soggetto;
+34;Kaleon Spa;1;;Operatore o altro soggetto;
+35;Albergo Belvedere Pallanza srl;1;;Operatore o altro soggetto;
+43;Albergo Bar Elena - Eredi di Diverio Silvia snc di Daverio Emanuele & c.;1;;Operatore o altro soggetto;
+69;Hotel Premeno di Barbini Simona & C. Sas;1;;Operatore o altro soggetto;
+70;S.I.A.L.M. S.p.a.;2;;Operatore o altro soggetto;
+73;AL.MI.S SRL;2;;Operatore o altro soggetto;
+76;Comune di Vogogna;2;Vogogna;Comune;https://www.comune.vogogna.vb.it/
+77;Comune di Bognanco;2;Bognanco;Comune;https://www.comune.bognanco.vb.it/
+79;Comune di Varzo;2;Varzo;Comune;https://www.comune.varzo.vb.it/
+83;Comune di Vanzone con San Carlo;2;Vanzone con San Carlo;Comune;https://www.comune.vanzoneconsancarlo.vb.it/
+84;Comune di Macugnaga;2;Macugnaga;Comune;https://www.comune.macugnaga.vb.it/
+86;Comune di Premia;2;Premia;Comune;https://www.comune.premia.vb.it/
+87;Comune di Baceno;2;Baceno;Comune;
+88;Comune di Druogno;2;Druogno;Comune;https://www.comune.druogno.vb.it/
+89;Comune di Crodo;2;Crodo;Comune;https://www.comune.crodo.vb.it/
+92;Comune di Crevoladossola;2;Crevoladossola;Comune;https://www.comune.crevoladossola.vb.it/
+93;Comune di Malesco;2;Malesco;Comune;https://www.comune.malesco.vb.it/
+94;Comune di Domodossola;2;Domodossola;Comune;
+95;Comune di Re;2;Re;Comune;https://www.comune.re.vb.it/
+96;Comune di Villette;2;Villette;Comune;https://www.comune.villette.vb.it/
+97;Comune di Santa Maria Maggiore;2;Santa Maria Maggiore;Comune;https://www.comune.santamariamaggiore.vb.it/
+99;Comune di Calasca Castiglione;2;Calasca Castiglione;Comune;https://www.comune.calascacastiglione.vb.it/
+100;Comune di Trontano;3;Trontano;Comune;https://www.comune.trontano.vb.it/
+101;Comune di Masera;3;Masera;Comune;https://www.comune.masera.vb.it/
+106;Associazione B&BCase Piemontesi NO e VCO;3;;Associazione o istituzione;
+110;G.A.L. Laghi e Monti del VCO SCRL;3;;Operatore o altro soggetto;
+121;BL Acoustics Srl;3;;Operatore o altro soggetto;
+142;Associazione Turistica Pro Loco Malesco Finero Zornasco;3;;Pro Loco;
+154;Comune di Pella;3;Pella;Comune;https://www.comune.pella.no.it/
+155;Comune di Gozzano;3;Gozzano;Comune;https://www.comune.gozzano.no.it/
+157;Fondazione Museo Arti e Industria di Omegna;3;;Associazione o istituzione;
+158;Comune di Pettenasco;3;Pettenasco;Comune;https://www.comune.pettenasco.no.it/
+159;Comune di Omegna;3;Omegna;Comune;https://www.comune.omegna.vb.it/
+161;Comune di Orta San Giulio;3;Orta San Giulio;Comune;https://www.comune.ortasangiulio.no.it/
+162;Comune di Valstrona;3;Valstrona;Comune;https://www.comune.valstrona.vb.it/
+163;Camping Cusio Srl;3;;Operatore o altro soggetto;
+168;Associazione Turistica Pro loco Pettenasco Nostra;3;;Pro Loco;
+169;Associazione Ecomuseo del Lago d'Orta e del Mottarone;3;;Associazione o istituzione;
+171;Camping Orta - Calea Group Srl;3;;Operatore o altro soggetto;
+187;Associazione Turistica Pro Loco Stresa APS;3;;Pro Loco;
+192;Associazione Turistica Pro Loco Massino Visconti;4;;Pro Loco;
+193;Associazione Turistica Pro Loco Cannero Riviera;4;;Pro Loco;
+196;Associazione Settimane Musicali Stresa;4;;Associazione o istituzione;
+200;Confartigianato Imprese Piemonte Orientale;4;;Associazione o istituzione;
+206;Viaggi Tomassucci;4;;Operatore o altro soggetto;
+210;Comune di Arona;4;Arona;Comune;https://www.comune.arona.no.it/
+211;Comune di Baveno;4;Baveno;Comune;https://www.comune.baveno.vb.it/
+212;Comune di Belgirate;4;Belgirate;Comune;https://www.comune.belgirate.vb.it/
+213;Comune di Cannero Riviera;4;Cannero Riviera;Comune;
+214;Comune di Cannobio;4;Cannobio;Comune;https://www.comune.cannobio.vb.it/
+215;Comune di Ghiffa;4;Ghiffa;Comune;https://www.comune.ghiffa.vb.it/
+217;Comune di Massino Visconti;4;Massino Visconti;Comune;https://www.comune.massinovisconti.no.it/
+218;Comune di Meina;4;Meina;Comune;https://www.comune.meina.no.it/
+220;Comune di Nebbiuno;4;Nebbiuno;Comune;
+221;Comune di Oggebbio;4;Oggebbio;Comune;https://www.comune.oggebbio.vb.it/
+222;Comune di Premeno;4;Premeno;Comune;https://www.comune.premeno.vb.it/
+223;Comune di Stresa;4;Stresa;Comune;https://www.comune.stresa.vb.it/
+224;Comune di Trarego Viggiona;4;Trarego Viggiona;Comune;
+225;Comune di Verbania;5;Verbania;Comune;
+229;Gestione Governativa Navigazione Laghi;5;;Operatore o altro soggetto;https://www.navigazionelaghi.it/
+233;Vacanze Case S.r.l.;5;;Operatore o altro soggetto;
+245;Comune di Quarna Sopra;5;Quarna Sopra;Comune;https://www.comune.quarnasopra.vb.it/
+246;Comune di Quarna Sotto;5;Quarna Sotto;Comune;https://www.comune.quarnasotto.vb.it/
+247;Comune di Formazza;5;Formazza;Comune;
+248;Comune di Anzola d' Ossola;5;Anzola d' Ossola;Comune;https://www.comune.anzoladossola.vb.it/
+250;Comune di Dormelletto;5;Dormelletto;Comune;https://www.comune.dormelletto.no.it/
+252;Comune di Trasquera;5;Trasquera;Comune;https://www.comune.trasquera.vb.it/
+254;Comune di Castelletto Sopra Ticino;5;Castelletto Sopra Ticino;Comune;https://www.comune.castellettosopraticino.no.it/
+255;Associazione Culturale La Finestra sul Lago;5;;Associazione o istituzione;
+257;Associazione Turistica Pro Loco Formazza;5;;Pro Loco;
+258;Pellanda Paola;5;;Operatore o altro soggetto;
+260;Comune di Miasino;5;Miasino;Comune;https://www.comune.miasino.no.it/
+266;Palazzo Penotti Ubertini di Ubertini Stefano;5;;Operatore o altro soggetto;
+275;Hotel Primavera srl;5;;Operatore o altro soggetto;
+284;Centro Internazionale di Documentazione Alpina Terre Alta Oscellana;5;;Associazione o istituzione;
+295;Hotel Ristorante Miramonti di Balconi A.;5;;Operatore o altro soggetto;
+300;New Energy Srl - Hotel Approdo;6;;Operatore o altro soggetto;
+303;Grand Hotel Majestic - S.A.V. SPA;6;;Operatore o altro soggetto;
+307;Carillon Srl;6;;Operatore o altro soggetto;
+308;Comune di San Maurizio d'Opaglio;6;San Maurizio d'Opaglio;Comune;https://www.comune.sanmauriziodopaglio.no.it/
+310;Comune di Ameno;6;Ameno;Comune;https://www.comune.ameno.no.it/
+316;Comune di Antrona Schieranco;6;Antrona Schieranco;Comune;https://www.comune.antronaschieranco.vb.it/
+317;Comune di Bolzano Novarese;6;Bolzano Novarese;Comune;https://www.comune.bolzanonovarese.no.it/
+322;Unione Montana della Valle Strona e delle Quarne;6;;Unione di Comuni;
+323;Unione Montana del Cusio e del Mottarone;6;;Unione di Comuni;
+324;Unione del Lago Maggiore;6;;Unione di Comuni;
+328;Comitato Provinciale UNPLI del VCO;6;;Associazione o istituzione;
+329;Unione Montana delle valli dell'Ossola;6;;Unione di Comuni;
+330;Unione Montana Alta Ossola;6;;Unione di Comuni;
+332;Unione Montana della Valle Vigezzo;6;;Unione di Comuni;
+333;Comune di Borgomezzavalle;6;Borgomezzavalle;Comune;https://www.comune.borgomezzavalle.vb.it/
+334;Comune di Montecrestese;6;Montecrestese;Comune;https://www.comune.montecrestese.vb.it/
+335;Comune di Craveggia;6;Craveggia;Comune;https://www.comune.craveggia.vb.it/
+338;Consorzio Lago Maggiore Holidays;6;;Consorzio;https://www.campinglagomaggiore.com/
+340;Hotel Cortese - Riviere Srl;7;;Operatore o altro soggetto;
+341;Unione Industriale del Verbano Cusio Ossola;7;;Associazione o istituzione;
+344;Veneranda Biblioteca Ambrosiana;7;;Associazione o istituzione;
+346;San Domenico Ski Srl;7;;Operatore o altro soggetto;
+347;Comune di Ornavasso;7;Ornavasso;Comune;https://www.comune.ornavasso.vb.it/
+349;Associazione Turistica Pro Loco di Gignese;7;;Pro Loco;
+351;Culture d'Insieme nel VCO;7;;Operatore o altro soggetto;
+352;P.L.P. SRL;7;;Operatore o altro soggetto;
+353;Comune di Mergozzo;7;Mergozzo;Comune;https://www.comune.mergozzo.vb.it/
+354;Comune di Ceppo Morelli;7;Ceppo Morelli;Comune;https://www.comune.ceppomorelli.vb.it/
+356;BluLago Leisure Srl;7;;Operatore o altro soggetto;
+357;Terme di Premia;7;;Operatore o altro soggetto;
+358;Navigazione Lago d'Orta Srl;7;;Operatore o altro soggetto;
+359;Ristorante Italia - Gillo Sas di Ruffoni Stefano & C.;7;;Operatore o altro soggetto;
+360;V&F Srl;7;;Operatore o altro soggetto;
+361;Macugnaga Trasporti e Servizi società cooperativa;7;;Operatore o altro soggetto;
+362;Accademia delle arti e del muro dipinto APS;7;;Associazione o istituzione;
+364;Siav Srl Hotel la Palma;7;;Operatore o altro soggetto;
+365;Divin Porcello di Sartoretti Massimo & C. sas;7;;Operatore o altro soggetto;
+366;VCO Trasporti Srl;7;;Operatore o altro soggetto;
+367;Camera di Commercio Monte Rosa Laghi Alto Piemonte;7;;Ente;
+368;Domobianca Srl;7;;Operatore o altro soggetto;
+369;Luigi Guffanti 1876 Srl;7;;Operatore o altro soggetto;
+370;Cantine Garrone Srl;7;;Operatore o altro soggetto;
+372;Halpe Srl;7;;Operatore o altro soggetto;
+374;FGV SRL - Hotel Internazionale;7;;Operatore o altro soggetto;
+375;Tree Snc di Manzetti Giuditta - Lago d'Orta Adventure Park Le Pigne;7;;Operatore o altro soggetto;
+376;La Casera Srl;7;;Operatore o altro soggetto;
+377;Associazione Turistica Pro Loco Domodossola;7;;Pro Loco;
+378;M.R.C. Srls Albergo Panorama;7;;Operatore o altro soggetto;
+379;Ca.Pri Srl;7;;Operatore o altro soggetto;
