@@ -10,14 +10,15 @@ interface Props {
   id: string;
   items: Item[];
   cta?: string;
+  variant?: "photo" | "poster";
 }
-const { id, items, cta = "Scopri" } = Astro.props;
+const { id, items, cta = "Scopri", variant = "photo" } = Astro.props;
 ---
 <div class="rail-wrap">
   <button class="rail-btn prev" type="button" data-rail={id} data-dir="-1" aria-label="Scorri indietro">‹</button>
   <div class="rail" id={id}>
     {items.map((item) => (
-      <a class="card" href={item.href}>
+      <a class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]} href={item.href}>
         <span class="card-media">
           <img src={item.image} alt={item.title} width="720" height="480" loading="lazy" />
         </span>

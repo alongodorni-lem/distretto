@@ -9,10 +9,33 @@ export const nav = [
 ];
 
 export const intents = [
-  { label: "Neve", href: "#neve", hint: "Piste e ciaspole" },
-  { label: "Feste", href: "#feste", hint: "Mercatini e luci" },
-  { label: "Terme", href: `${official}/it/esperienze/benessere/acqua-terme`, hint: "Acqua calda" },
-  { label: "Dormire", href: `${official}/it/ospitalita`, hint: "Dove stare" },
+  {
+    label: "Neve",
+    href: "#neve",
+    hint: "Piste e ciaspole",
+    image:
+      "https://www.distrettolaghi.it/sites/default/files/styles/card_tall/public/ispirazioni/ciaspolata_formazza_riale_maria_luisa_archivio_fotografico_distretto_turisico_dei_laghi_foto_di_marco_benedetto_cerini_84.jpg",
+  },
+  {
+    label: "Feste",
+    href: "#feste",
+    hint: "Mercatini e luci",
+    image:
+      "https://www.distrettolaghi.it/sites/default/files/styles/card_tall/public/ispirazioni/Mercatini%20di%20Natale%20a%20SMM_Archivio%20Fotografico%20DTL_ph%20Susy%20Mezzanotte%20%281%29.jpg",
+  },
+  {
+    label: "Terme",
+    href: `${official}/it/esperienze/benessere/acqua-terme`,
+    hint: "Acqua calda",
+    image: "https://www.distrettolaghi.it/sites/default/files/termepremiainverno.jpg",
+  },
+  {
+    label: "Dormire",
+    href: `${official}/it/ospitalita`,
+    hint: "Dove stare",
+    image:
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/verbania_aerea_archiviodistrettoturisticodeilaghi_7.jpg",
+  },
 ];
 
 export const inspirations = [

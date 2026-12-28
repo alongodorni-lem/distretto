@@ -24,107 +24,129 @@ const description =
   <main id="contenuto">
     <section class="hero">
       <img
-        src="https://www.distrettolaghi.it/sites/default/files/styles/full_width_image/public/slides/generica2_0.jpg?itok=KBxysyZ1"
-        alt="Isole di Luce sul Lago Maggiore"
+        src="/hero-isole-di-luce.jpg"
+        alt="Isole di Luce sul Lago Maggiore: Isola dei Pescatori e Isola Bella"
         width="1920"
         height="900"
       />
+      <p class="hero-badge">Isole di Luce · fino al 10 gennaio 2027</p>
     </section>
 
-    <div class="wrap">
-      <div class="hero-intro">
-        <p class="kicker">Isole di Luce · fino al 10 gennaio 2027</p>
-        <h1>L'inverno si accende tra lago e montagna</h1>
+    <section class="intro">
+      <div class="wrap">
+        <p class="kicker">Lago Maggiore, Orta e Ossola</p>
+        <h1>L'inverno si accende <strong>tra lago e montagna</strong></h1>
         <p>Dal 4 dicembre, ogni sera, il Golfo Borromeo e il Lago d'Orta. Poi neve, presepi, terme e feste di fine anno.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href={official + "/it/isolediluce2026"}>Scopri Isole di Luce</a>
-          <a class="btn" href="#ispirazioni">Scegli cosa fare</a>
+          <a class="btn btn-ghost" href="#ispirazioni">Scegli cosa fare</a>
         </div>
       </div>
+    </section>
 
-      <nav class="intents" aria-label="Scelte rapide">
-        {intents.map((item) => (
-          <a class="intent" href={item.href}>
+    <nav class="intents wrap" aria-label="Scelte rapide">
+      {intents.map((item) => (
+        <a class="intent" href={item.href}>
+          <img src={item.image} alt="" width="640" height="420" />
+          <span>
             <strong>{item.label}</strong>
-            <span>{item.hint}</span>
-          </a>
-        ))}
-      </nav>
+            <em>{item.hint}</em>
+          </span>
+        </a>
+      ))}
+    </nav>
 
-      <section class="section" id="ispirazioni">
+    <section class="section" id="ispirazioni">
+      <div class="wrap">
+        <p class="kicker">Tre idee per partire</p>
         <h2>Lasciati ispirare</h2>
-        <p class="lead">Tre modi semplici per iniziare: neve, feste, benessere.</p>
+        <p class="lead">Neve, feste e benessere: scegli l'atmosfera e apri la scheda ufficiale.</p>
         <div class="inspire">
           {inspirations.map((item) => (
             <a class="inspire-card" href={item.href}>
               <img src={item.image} alt={item.alt} width="720" height="900" />
               <div>
+                <p class="place">{item.place}</p>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <p class="place">{item.place}</p>
                 <span class="more">Scopri</span>
               </div>
             </a>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="neve">
+    <section class="section section-dark" id="neve">
+      <div class="wrap">
+        <p class="kicker">Neveazzurra</p>
         <h2>Il Paradiso degli sport invernali</h2>
         <p class="lead">Le webcam mostrano la neve di oggi. Il pulsante apre il sito della stazione.</p>
         <Rail id="rail-neve" items={stations} cta="Sito della stazione" />
         <div class="section-actions">
           <a class="btn btn-solid" href={official + "/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra"}>Scopri Neveazzurra</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section">
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Ciaspole</p>
         <h2>Percorsi snow-trek</h2>
         <p class="lead">Ciaspolate scelte tra i percorsi Neveazzurra, tra laghi e valli.</p>
         <Rail id="rail-trek" items={snowtreks} />
         <div class="section-actions">
           <a class="btn" href={official + "/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra"}>Vedi tutti</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="feste">
+    <section class="section section-festive" id="feste">
+      <div class="wrap">
+        <p class="kicker">Fino all'Epifania</p>
         <h2>Appuntamenti natalizi tra laghi e valli</h2>
-        <Rail id="rail-natale" items={christmas} />
+        <Rail id="rail-natale" items={christmas} variant="poster" />
         <div class="section-actions">
           <a class="btn btn-solid" href={official + "/it/eventi"}>Tutti gli eventi</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section">
+    <section class="section section-festive">
+      <div class="wrap">
+        <p class="kicker">31 dicembre</p>
         <h2>Eventi di Capodanno</h2>
-        <Rail id="rail-capodanno" items={newyear} />
+        <Rail id="rail-capodanno" items={newyear} variant="poster" />
         <div class="section-actions">
           <a class="btn btn-solid" href={official + "/it/eventi"}>Tutti gli eventi</a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="weather" data-weather>
-        <img class="weather-bg" data-weather-bg alt="" width="800" height="433" />
-        <div class="weather-copy">
-          <p class="kicker" data-weather-kicker>Meteo tra laghi e monti</p>
-          <h2 data-weather-condition>Aggiornamento in corso</h2>
-          <a class="btn" href={official + "/it/webcams"}>Guarda le webcam</a>
-        </div>
-        <div class="weather-now">
-          <p class="weather-temp" data-weather-temp>—</p>
-          <p class="weather-date" data-weather-date></p>
-        </div>
-      </section>
+    <section class="weather wrap" data-weather>
+      <img class="weather-bg" data-weather-bg alt="" width="800" height="433" />
+      <div class="weather-copy">
+        <p class="kicker" data-weather-kicker>Meteo tra laghi e monti</p>
+        <h2 data-weather-condition>Aggiornamento in corso</h2>
+        <a class="btn" href={official + "/it/webcams"}>Guarda le webcam</a>
+      </div>
+      <div class="weather-now">
+        <p class="weather-temp" data-weather-temp>—</p>
+        <p class="weather-date" data-weather-date></p>
+      </div>
+    </section>
 
-      <section class="newsletter">
-        <div>
-          <h2>Resta aggiornato</h2>
-          <p>Iscriviti alla newsletter sul sito ufficiale: riceverai informazioni di viaggio, novità e suggerimenti.</p>
-        </div>
-        <a class="btn btn-solid" href={official + "/it"}>Iscriviti alla newsletter</a>
-      </section>
+    <section class="newsletter wrap">
+      <div>
+        <p class="kicker">Dal Distretto</p>
+        <h2>Resta aggiornato</h2>
+        <p>Iscriviti alla newsletter sul sito ufficiale: riceverai informazioni di viaggio, novità e suggerimenti.</p>
+      </div>
+      <a class="btn btn-solid" href={official + "/it"}>Iscriviti alla newsletter</a>
+    </section>
 
-      <section class="section partners">
+    <section class="section partners">
+      <div class="wrap">
         <h2>Partner e progetti</h2>
         <div class="partner-grid">
           {partners.map((item) => (
@@ -133,12 +155,13 @@ const description =
             </a>
           ))}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
+      <img class="logo" src="/logo.svg" alt="" width="136" height="32" />
       <p>Distretto Turistico dei Laghi · Corso Italia 26, 28838 Stresa (VB)</p>
       <p><a href="tel:+39032330416">+39 0323 30416</a> · <a href="mailto:infoturismo@distrettolaghi.it">infoturismo@distrettolaghi.it</a></p>
       <div class="footer-links">
@@ -152,8 +175,12 @@ const description =
   </footer>
 
   <script>
+    const header = document.querySelector(".site-header");
     const toggle = document.querySelector(".menu-toggle");
     const menu = document.querySelector("#menu");
+    const syncHeader = () => header?.classList.toggle("is-solid", window.scrollY > 24);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
     toggle?.addEventListener("click", () => {
       const open = menu?.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
