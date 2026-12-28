@@ -7,7 +7,7 @@ interface Props {
 const { title, description, canonicalPath = "/it" } = Astro.props;
 const env = import.meta.env.PUBLIC_SITE_ENV || "staging";
 const allowIndex = env === "production" && import.meta.env.PUBLIC_ALLOW_INDEX === "true";
-const canonical = `https://www.distrettolaghi.it${canonicalPath}`;
+const canonical = new URL(canonicalPath, Astro.site || "https://distretto.onrender.com").href;
 ---
 <!doctype html>
 <html lang="it" data-season="winter" data-env={env}>

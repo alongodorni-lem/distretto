@@ -121,7 +121,7 @@ export function bookingFor(uuid: string): BookingInfo | undefined {
 export function bookingPageUrl(...candidates: Array<string | undefined>) {
   for (const value of candidates) {
     const href = String(value || "").trim();
-    if (/^https?:\/\//i.test(href)) return href;
+    if (/^https?:\/\//i.test(href) && !/distrettolaghi\.it/i.test(href)) return href;
   }
   return "";
 }

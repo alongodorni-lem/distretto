@@ -6,7 +6,7 @@ import ContentCard from "../../components/ContentCard.astro";
 import DirectLink from "../../components/DirectLink.astro";
 import EventGroups from "../../components/EventGroups.astro";
 import { bookingFor, bookingPageUrl, comuneSocioLabel, eventBucket, loadAll, listedEvents, socioComune, socioForWebsite, type ContentItem } from "../../lib/archive";
-import { safeHtml } from "../../lib/html";
+import { portalHref, safeHtml } from "../../lib/html";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
@@ -42,8 +42,8 @@ const comuneSocio = socioComune(item.comune);
 const alternatives = bucket === "expired" || bucket === "recent"
   ? listedEvents().filter((event) => event.uuid !== item.uuid).slice(0, 8)
   : [];
-const official = item.path ? `https://www.distrettolaghi.it${item.path}` : "https://www.distrettolaghi.it/it";
-const websiteSocio = item.website ? socioForWebsite(item.website) : undefined;
+const websiteHref = portalHref(item.website);
+const websiteSocio = websiteHref && !websiteHref.startsWith("/") ? socioForWebsite(websiteHref) : undefined;
 const foundBooking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
 ---
@@ -62,9 +62,8 @@ const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
       {item.image && <img class="detail-image" src={item.image} alt={item.imageAlt || item.title} width="1400" height="800" />}
       <div class="detail-actions">
         <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} data-start={item.start} data-end={item.end} aria-pressed="false">Salva nel mio viaggio</button>
-        {item.website && <DirectLink href={item.website} label={item.type === "luogo" ? "Visita sito" : "Visita il sito ufficiale"} socio={websiteSocio?.nome} />}
+        {websiteHref && websiteHref !== item.path && <DirectLink href={websiteHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}
         {bookHref && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
-        <a class="btn" href={official}>Apri la scheda ufficiale</a>
       </div>
       {item.place && <p><strong>Luogo:</strong> {item.place}</p>}
       {item.comune && <p><strong>Comune:</strong> {item.comune}</p>}

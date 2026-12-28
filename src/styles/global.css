@@ -513,7 +513,29 @@ a { color: inherit; }
   padding: 1.4rem 1.4rem 1.5rem;
   box-shadow: 0 14px 34px rgba(17, 30, 41, 0.08);
 }
-.snow-report h2, .arpa-report h2 { margin: 0 0 0.4rem; }
+.snow-report > summary, .arpa-report > summary {
+  display: grid;
+  gap: 0.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.snow-report > summary::-webkit-details-marker,
+.arpa-report > summary::-webkit-details-marker { display: none; }
+.snow-report > summary::after,
+.arpa-report > summary::after {
+  content: "Apri";
+  justify-self: start;
+  margin-top: 0.7rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  min-height: 42px;
+  padding: 0.45rem 1rem;
+  font-weight: 650;
+}
+.snow-report[open] > summary::after,
+.arpa-report[open] > summary::after { content: "Chiudi"; }
+.bulletin-title { display: block; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 650; line-height: 1.1; }
 .snow-grid, .arpa-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

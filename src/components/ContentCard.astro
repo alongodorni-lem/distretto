@@ -2,6 +2,7 @@
 import type { ContentItem } from "../lib/archive";
 import { bookingFor, bookingPageUrl, comuneSocioLabel, socioComune, socioForWebsite } from "../lib/archive";
 import DirectLink from "./DirectLink.astro";
+import { portalHref } from "../lib/html";
 
 interface Props {
   item: ContentItem;
@@ -16,8 +17,8 @@ interface Props {
 const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false } = Astro.props;
 const comuneSocio = socioComune(item.comune);
 const booking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
-const visitHref = item.website || booking?.bookingUrl || "";
-const websiteSocio = visitHref ? socioForWebsite(visitHref) : undefined;
+const visitHref = portalHref(item.website || booking?.bookingUrl || "");
+const websiteSocio = visitHref && !visitHref.startsWith("/") ? socioForWebsite(visitHref) : undefined;
 const attractorSocio = Boolean(item.website && socioForWebsite(item.website));
 const bookHref = bookingPageUrl(item.bookingUrl, booking?.bookingUrl);
 const dateLabel = item.type === "evento" && item.start
@@ -25,7 +26,7 @@ const dateLabel = item.type === "evento" && item.start
     ? item.start
     : `${item.start} – ${item.end}`
   : item.territory || item.comune;
-const showVisit = item.type === "luogo" ? Boolean(visitHref) : !hideVisit && Boolean(item.website);
+const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type === "luogo" || !hideVisit);
 ---
 <article
   class:list={["content-card", attractorSocio && "is-socio"]}

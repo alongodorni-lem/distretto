@@ -6,7 +6,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import EventGroups from "../components/EventGroups.astro";
 import { listedEvents, loadType, socioComune } from "../lib/archive";
 import { homeEventCards, splitHomeEvents } from "../lib/home-events";
-import { christmas, inspirations, intents, isoleOffers, newyear, official, partners, snowtreks, stations, summerEvents, summerInspirations, summerIntents, walks, wheels, winterTickets } from "../data/home";
+import { christmas, inspirations, intents, isoleOffers, newyear, partners, snowtreks, stations, summerEvents, summerInspirations, summerIntents, walks, wheels, winterTickets } from "../data/home";
 import "../styles/global.css";
 import "../styles/portal.css";
 
@@ -61,7 +61,7 @@ const description =
         <h1>L'inverno si accende <strong>tra lago e montagna</strong></h1>
         <p>Dal 4 dicembre, ogni sera, il Golfo Borromeo e il Lago d'Orta. Poi neve, presepi, terme e feste di fine anno.</p>
         <div class="hero-actions">
-          <a class="btn btn-solid" href={official + "/it/isolediluce2026"}>Scopri Isole di Luce</a>
+          <a class="btn btn-solid" href="/it/isolediluce2026">Scopri Isole di Luce</a>
           <a class="btn btn-ghost" href="/it/scegli">Scegli cosa fare</a>
         </div>
       </div>
@@ -96,7 +96,7 @@ const description =
       <div class="wrap">
         <p class="kicker">Tre idee per partire</p>
         <h2>Lasciati ispirare</h2>
-        <p class="lead">Neve, feste e benessere: scegli l'atmosfera e apri la scheda ufficiale.</p>
+        <p class="lead">Neve, feste e benessere: scegli l'atmosfera e apri la scheda.</p>
         <div class="inspire">
           {inspirations.map((item) => (
             <a class="inspire-card" href={item.href}>
@@ -120,21 +120,23 @@ const description =
         <p class="lead">Le webcam mostrano la neve di oggi. Il pulsante apre il sito della stazione.</p>
         <Rail id="rail-neve" items={stations} cta="Sito della stazione" />
         <div class="section-actions">
-          <a class="btn btn-solid" href={official + "/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra"}>Scopri Neveazzurra</a>
+          <a class="btn btn-solid" href="/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra">Scopri Neveazzurra</a>
         </div>
       </div>
     </section>
 
-    <section class="section snow-report wrap" id="bollettino-neve" data-snow-report>
-      <p class="kicker">Condizioni sulle piste</p>
-      <h2>Bollettino neve</h2>
-      <p class="lead">Sintesi aggiornata da Neveitalia per le stazioni del territorio.</p>
+    <details class="snow-report wrap" id="bollettino-neve" data-snow-report>
+      <summary>
+        <span class="kicker">Condizioni sulle piste</span>
+        <span class="bulletin-title">Bollettino neve</span>
+        <span class="lead">Sintesi aggiornata da Neveitalia per le stazioni del territorio.</span>
+      </summary>
       <div class="snow-grid" data-snow-grid>
         <p>Aggiornamento in corso</p>
       </div>
       <p class="snow-meta" data-snow-meta></p>
       <a class="btn" href="https://www.neveitalia.it/bollettino-neve/" rel="noopener noreferrer">Apri il bollettino Neveitalia</a>
-    </section>
+    </details>
 
     <section class="section">
       <div class="wrap">
@@ -299,7 +301,7 @@ const description =
       <div class="weather-copy">
         <p class="kicker" data-weather-kicker>Meteo tra laghi e monti</p>
         <h2 data-weather-condition>Aggiornamento in corso</h2>
-        <a class="btn" href={official + "/it/webcams"}>Guarda le webcam</a>
+        <a class="btn" href="/it/webcams">Guarda le webcam</a>
       </div>
       <div class="weather-now">
         <p class="weather-temp" data-weather-temp>—</p>
@@ -307,10 +309,12 @@ const description =
       </div>
     </section>
 
-    <section class="arpa-report wrap" data-arpa-report>
-      <p class="kicker">Arpa Piemonte</p>
-      <h2>Bollettino meteo</h2>
-      <p class="lead">Province di Novara e Verbania, con le eventuali allerte.</p>
+    <details class="arpa-report wrap" data-arpa-report>
+      <summary>
+        <span class="kicker">Arpa Piemonte</span>
+        <span class="bulletin-title">Bollettino meteo</span>
+        <span class="lead">Province di Novara e Verbania, con le eventuali allerte.</span>
+      </summary>
       <div class="arpa-grid" data-arpa-grid>
         <p>Aggiornamento in corso</p>
       </div>
@@ -320,15 +324,15 @@ const description =
       <div class="section-actions">
         <a class="btn" href="https://www.arpa.piemonte.it/bollettini/" rel="noopener noreferrer">Bollettini Arpa Piemonte</a>
       </div>
-    </section>
+    </details>
 
     <section class="newsletter wrap">
       <div>
         <p class="kicker">Dal Distretto</p>
         <h2>Resta aggiornato</h2>
-        <p>Iscriviti alla newsletter sul sito ufficiale: riceverai informazioni di viaggio, novità e suggerimenti.</p>
+        <p>Iscriviti alla newsletter: riceverai informazioni di viaggio, novità e suggerimenti.</p>
       </div>
-      <a class="btn btn-solid" href={official + "/it"}>Iscriviti alla newsletter</a>
+      <a class="btn btn-solid" href="/it/newsletter">Iscriviti alla newsletter</a>
     </section>
 
     {featured.length > 0 && (
@@ -359,16 +363,6 @@ const description =
   <SiteFooter />
 
   <script>
-    const header = document.querySelector(".site-header");
-    const toggle = document.querySelector(".menu-toggle");
-    const menu = document.querySelector("#menu");
-    const syncHeader = () => header?.classList.toggle("is-solid", window.scrollY > 24);
-    syncHeader();
-    window.addEventListener("scroll", syncHeader, { passive: true });
-    toggle?.addEventListener("click", () => {
-      const open = menu?.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
     const winterTitle = "Lago Maggiore, Orta e Ossola d'inverno | Distretto dei Laghi";
     const summerTitle = "Lago Maggiore, Orta e Ossola in primavera-estate | Distretto dei Laghi";
     const winterDescription = "Anteprima turistica: Isole di Luce, neve, ciaspole, mercatini, terme ed eventi tra i laghi e le valli dell'Ossola.";

@@ -17,7 +17,11 @@ function safeHtml(html) {
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/javascript:/gi, "")
-    .replace(/\s(href|src)=("|')\/(?!\/)/gi, ' $1=$2https://www.distrettolaghi.it/');
+    .replace(/\shref=(["'])https?:\/\/(?:www\.)?distrettolaghi\.it([^"'#]*)/gi, (_match, quote, rest) => {
+      const path = String(rest || "").split("?")[0];
+      return ` href=${quote}${path.startsWith("/") ? path || "/it" : "/it"}`;
+    })
+    .replace(/\ssrc=(["'])\/(?!\/)/gi, ' src=$1https://www.distrettolaghi.it/');
 }
 
 function romeToday() {
@@ -81,7 +85,7 @@ for (const type of types) {
   <title>${esc(item.seoTitle || item.title)}</title>
   <meta name="description" content="${esc(item.seoDescription || item.summary || item.title)}">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="https://www.distrettolaghi.it${esc(item.path)}">
+  <link rel="canonical" href="https://distretto.onrender.com${esc(item.path)}">
   <link rel="icon" href="/logo.svg">
   ${css.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n  ")}
 </head>
@@ -104,9 +108,8 @@ for (const type of types) {
       ${item.image ? `<img class="detail-image" src="${esc(item.image)}" alt="${esc(item.imageAlt || item.title)}" width="1400" height="800">` : ""}
       <div class="detail-actions">
         <button class="heart" type="button" data-heart data-uuid="${esc(item.uuid)}" data-title="${esc(item.title)}" data-path="${esc(item.path)}" data-type="${esc(item.type)}" data-image="${esc(item.image)}">Salva nel mio viaggio</button>
-        ${item.website ? directLink(item.website, item.type === "luogo" ? "Visita sito" : "Visita il sito ufficiale", socioForWebsite(item.website, soci)) : ""}
-        ${(() => { const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
-        <a class="btn" href="https://www.distrettolaghi.it${esc(item.path)}">Apri la scheda ufficiale</a>
+        ${(() => { const href = String(item.website || "").replace(/^https?:\/\/(?:www\.)?distrettolaghi\.it(?=\/|$)/i, "") || ""; const local = href.startsWith("/") ? href : item.website; return local && local !== item.path ? directLink(local, item.type === "luogo" ? "Visita sito" : "Visita il sito", local.startsWith("/") ? undefined : socioForWebsite(item.website, soci)) : ""; })()}
+        ${(() => { const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value) && !/distrettolaghi\.it/i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
       </div>
       ${item.comune ? `<p><strong>Comune:</strong> ${esc(item.comune)}</p>` : ""}
       ${comune ? `<p class="socio-note">Nel territorio del comune di ${esc(comune.nome.replace(/^Comune di\s+/i, ""))}</p>` : ""}
@@ -122,12 +125,11 @@ for (const type of types) {
       <div class="footer-links">
         <a href="/it/mio-viaggio">Il mio viaggio</a>
         <a href="/it/scegli">Scegli cosa fare</a>
-        <a href="https://www.distrettolaghi.it/it/privacy">Privacy</a>
-        <a href="https://www.distrettolaghi.it/it/cookie-policy">Cookie Policy</a>
-        <a href="https://www.distrettolaghi.it/it/amministrazione-trasparente">Amministrazione trasparente</a>
-        <a href="https://www.distrettolaghi.it/it">Sito ufficiale</a>
+        <a href="/it/privacy">Privacy</a>
+        <a href="/it/cookie-policy">Cookie Policy</a>
+        <a href="/it/amministrazione-trasparente">Amministrazione trasparente</a>
       </div>
-      <p>Anteprima locale non indicizzata. Prenotazioni e schede ufficiali restano collegate a distrettolaghi.it.</p>
+      <p>Anteprima locale non indicizzata.</p>
     </div>
   </footer>
   <script src="/portal.js" defer></script>
