@@ -248,6 +248,23 @@ async function main() {
   await writeFile(path.join(root, "manifest.json"), JSON.stringify(manifest, null, 2));
   await writeFile(path.resolve("data/logs/last-import.json"), JSON.stringify(manifest, null, 2));
   console.log(`Totale archivio: ${all.length}`);
+
+  if (!sample && !onlyType && !onlyUuid && !limit) {
+    const required = {
+      evento: 100,
+      luogo: 50,
+      percorso_outdoor: 10,
+      struttura: 50,
+      ispirazione: 1,
+      ricetta: 1,
+      prodotto_enogastronomico: 1,
+    };
+    const missing = Object.entries(required).filter(([type, min]) => (manifest.types[type]?.count || 0) < min);
+    if (missing.length) {
+      console.error(`Import incompleto: ${missing.map(([type]) => `${type}=${manifest.types[type]?.count || 0}`).join(", ")}`);
+      process.exit(1);
+    }
+  }
 }
 
 main().catch((error) => {

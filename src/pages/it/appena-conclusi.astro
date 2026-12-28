@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import ContentCard from "../../components/ContentCard.astro";
+import EventGroups from "../../components/EventGroups.astro";
 import { eventBucket, loadType } from "../../lib/archive";
 import "../../styles/global.css";
 import "../../styles/portal.css";
@@ -17,9 +17,7 @@ const recent = loadType("evento").filter((item) => eventBucket(item) === "recent
       <h1>Appena conclusi</h1>
       <p>Queste schede restano consultabili per 30 giorni dalla data di fine.</p>
     </section>
-    <section class="wrap card-grid">
-      {recent.map((item) => <ContentCard item={item} />)}
-    </section>
+    <EventGroups items={recent} shortTitle="Eventi appena conclusi" />
   </main>
   <SiteFooter />
 </Base>

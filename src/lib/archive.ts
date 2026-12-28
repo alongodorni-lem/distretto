@@ -170,11 +170,35 @@ export function eventBucket(item: ContentItem, today = romeToday()) {
   return "expired";
 }
 
+export function eventDurationDays(item: Pick<ContentItem, "start" | "end">) {
+  if (!item.start || !item.end) return 0;
+  const start = Date.parse(`${item.start}T00:00:00Z`);
+  const end = Date.parse(`${item.end}T00:00:00Z`);
+  if (Number.isNaN(start) || Number.isNaN(end) || end < start) return 0;
+  return Math.round((end - start) / 86400000) + 1;
+}
+
+export function isLongEvent(item: Pick<ContentItem, "type" | "start" | "end">) {
+  return item.type === "evento" && eventDurationDays(item) > 10;
+}
+
+export function sortEventsByDate<T extends Pick<ContentItem, "start" | "end" | "title">>(items: T[]) {
+  return [...items].sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end) || a.title.localeCompare(b.title, "it"));
+}
+
+export function splitEvents<T extends Pick<ContentItem, "type" | "start" | "end" | "title">>(items: T[]) {
+  const sorted = sortEventsByDate(items);
+  return {
+    short: sorted.filter((item) => !isLongEvent(item)),
+    long: sorted.filter((item) => isLongEvent(item)),
+  };
+}
+
 export function listedEvents(items = loadType("evento")) {
-  return items
-    .filter((item) => {
+  return sortEventsByDate(
+    items.filter((item) => {
       const bucket = eventBucket(item);
       return bucket === "ongoing" || bucket === "future";
-    })
-    .sort((a, b) => a.start.localeCompare(b.start) || a.title.localeCompare(b.title, "it"));
+    }),
+  );
 }

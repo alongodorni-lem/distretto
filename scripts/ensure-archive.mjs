@@ -1,0 +1,52 @@
+import { existsSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+
+const root = path.resolve("data/archive");
+const required = {
+  evento: 100,
+  luogo: 50,
+  percorso_outdoor: 10,
+  struttura: 50,
+  ispirazione: 1,
+  ricetta: 1,
+  prodotto_enogastronomico: 1,
+};
+
+function count(type) {
+  const file = path.join(root, `${type}.json`);
+  if (!existsSync(file)) return 0;
+  try {
+    const items = JSON.parse(readFileSync(file, "utf8"));
+    return Array.isArray(items) ? items.length : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function archiveReady() {
+  return Object.entries(required).every(([type, min]) => count(type) >= min);
+}
+
+function run(script) {
+  const result = spawnSync(process.execPath, [script], { stdio: "inherit" });
+  if (result.status) process.exit(result.status || 1);
+}
+
+if (!archiveReady()) {
+  console.log("Archivio Drupal assente o incompleto: importo i contenuti.");
+  run("scripts/drupal/import.mjs");
+}
+
+if (!archiveReady()) {
+  const summary = Object.keys(required).map((type) => `${type}=${count(type)}`).join(", ");
+  console.error(`Archivio Drupal incompleto dopo l'import: ${summary}`);
+  process.exit(1);
+}
+
+if (process.env.RENDER) {
+  const bollettini = spawnSync(process.execPath, ["scripts/refresh-bollettini.mjs"], { stdio: "inherit" });
+  if (bollettini.status) console.warn("Bollettini non aggiornati; resta lo snapshot in public/bollettini.json.");
+}
+
+console.log(`Archivio pronto: ${Object.keys(required).map((type) => `${type}=${count(type)}`).join(", ")}`);

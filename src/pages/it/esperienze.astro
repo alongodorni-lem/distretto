@@ -5,10 +5,11 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
 import SeasonSwitch from "../../components/SeasonSwitch.astro";
 import { loadType } from "../../lib/archive";
+import { experienceHighlightRank, isExperienceHighlight, sortExperienceItems } from "../../lib/experience-highlights";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
-const items = [...loadType("ispirazione"), ...loadType("percorso_outdoor"), ...loadType("ricetta"), ...loadType("prodotto_enogastronomico")];
+const items = sortExperienceItems([...loadType("ispirazione"), ...loadType("percorso_outdoor"), ...loadType("ricetta"), ...loadType("prodotto_enogastronomico")]);
 const interests = [
   ["camminare", "Camminare"],
   ["navigare", "Navigare"],
@@ -33,7 +34,7 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
     <section class="wrap portal-hero">
       <p class="kicker">Ispirazioni</p>
       <h1>Esperienze</h1>
-      <p>Le proposte seguono la stagione scelta. Puoi aggiungere altri filtri quando vuoi.</p>
+      <p>In evidenza ci sono gli highlights della stagione. Puoi espandere l'elenco e aggiungere altri filtri.</p>
     </section>
     <section class="wrap experience-filters" data-experience-filters>
       <div class="filter-primary">
@@ -64,8 +65,15 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
       </div>
       <p data-experience-count></p>
     </section>
-    <section class="wrap card-grid" data-season-list data-experience-list>
-      {items.map((item) => <ContentCard item={item} />)}
+    <section class="wrap">
+      <div class="card-grid" data-season-list data-experience-list>
+        {items.map((item) => {
+          const rank = experienceHighlightRank(item);
+          return <ContentCard item={item} highlightWinter={rank.winter} highlightSummer={rank.summer} hidden={!isExperienceHighlight(item)} />;
+        })}
+      </div>
+      <button type="button" class="explore-more" data-experience-more hidden>Mostra gli altri</button>
+      <button type="button" class="explore-more" data-experience-all hidden>Mostra tutte le esperienze</button>
     </section>
   </main>
   <SiteFooter />

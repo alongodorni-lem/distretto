@@ -74,12 +74,25 @@ export function exploreArea(item: ContentItem): ExploreAreaId | "" {
   return "";
 }
 
+export function exploreHighlightPaths() {
+  const highlights = exploreHighlights();
+  return new Set(
+    [...highlights.winter, ...highlights.summer, ...highlights.blue, ...highlights.orange].map((entry) => entry.item.path),
+  );
+}
+
 export function explorePlaces(items: ContentItem[]) {
+  const featured = exploreHighlightPaths();
   return items
     .filter((item) => item.path && !isTerritoryOverview(item))
-    .map((item) => ({ item, area: exploreArea(item), socio: Boolean(socioComune(item.comune)) }))
+    .map((item) => ({
+      item,
+      area: exploreArea(item),
+      socio: Boolean(socioComune(item.comune)),
+      featured: featured.has(item.path),
+    }))
     .filter((entry) => entry.area)
-    .sort((a, b) => Number(b.socio) - Number(a.socio) || a.item.title.localeCompare(b.item.title, "it"));
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || Number(b.socio) - Number(a.socio) || a.item.title.localeCompare(b.item.title, "it"));
 }
 
 function byPath(items: ContentItem[], path: string) {
@@ -103,21 +116,21 @@ export function exploreHighlights() {
   const eventi = loadType("evento");
   const all = [...luoghi, ...percorsi, ...eventi];
   const winter = [
+    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/ville-e-giardini/isola-bella-palazzo-e-giardini"), "Isola Bella", "Isole di luce"),
+    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/isola-dei-pescatori-borgo-deccellenza"), "Isola dei Pescatori", "Isola di luce"),
+    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/orta-san-giulio-borgo-deccellenza"), "Orta San Giulio", "Isole di luce"),
+    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/fede/basilica-di-san-giulio"), "Isola di San Giulio", "Basilica sull'isola"),
+    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/macugnaga-borgo-deccellenza"), "Macugnaga", "Impianti e borgo walser sotto il Monte Rosa"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-riale/rifugio-maria-luisa/lago-toggia"), "Valle Formazza", "Sci di fondo, ciaspole e cammini"),
+    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-parco-naturale-veglia-devero-alpe-devero"), "Alpe Devero", "Piste e ciaspole nel parco"),
+    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-alpe-lusentino/alpe-casalavera"), "Domobianca", "Impianti e ciaspole"),
+    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-conca-di-nembro"), "San Domenico", "Ciaspole e cammini"),
+    highlight(latestCrodoPresepi(eventi), "Crodo", "Presepi sull'acqua"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-san-michele/fondovalle"), "Formazza San Michele", "Piste di fondo e cammini"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-parco-naturale-alta-valle-antrona"), "Valle Antrona", "Ciaspole e cammini nel parco"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/trekking/percorso-slow-trek-lago-di-antrona"), "Lago di Antrona", "Cammini in Valle Antrona"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-alpe-campra"), "Valle Vigezzo", "Ciaspole ad Alpe Campra"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-anello-panoramico-della-piana-di-vigezzo"), "Piana di Vigezzo", "Ciaspole e cammini"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/macugnaga-borgo-deccellenza"), "Macugnaga", "Impianti e borgo walser sotto il Monte Rosa"),
-    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-alpe-lusentino/alpe-casalavera"), "Domobianca", "Impianti e ciaspole"),
-    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-conca-di-nembro"), "San Domenico", "Ciaspole e cammini"),
-    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-parco-naturale-veglia-devero-alpe-devero"), "Alpe Devero", "Piste e ciaspole nel parco"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/ville-e-giardini/isola-bella-palazzo-e-giardini"), "Isola Bella", "Isole di luce"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/isola-dei-pescatori-borgo-deccellenza"), "Isola dei Pescatori", "Isola di luce"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/orta-san-giulio-borgo-deccellenza"), "Orta San Giulio", "Isole di luce"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/fede/basilica-di-san-giulio"), "Isola di San Giulio", "Basilica sull'isola"),
-    highlight(latestCrodoPresepi(eventi), "Crodo", "Presepi sull'acqua"),
   ].filter((entry): entry is ExploreHighlight => Boolean(entry));
 
   const summer = [

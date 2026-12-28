@@ -9,7 +9,7 @@ import "../../styles/portal.css";
 const items = loadAll()
   .filter((item) => item.lang === "it" && item.path)
   .filter((item) => item.type !== "evento" || ["ongoing", "future"].includes(eventBucket(item)))
-  .map((item) => ({ title: item.title, path: item.path, type: item.type, territory: item.territory, summary: item.summary }));
+  .map((item) => ({ title: item.title, path: item.path, type: item.type, territory: item.territory, summary: item.summary, start: item.start, end: item.end }));
 ---
 <Base title="Cerca | Distretto dei Laghi" description="Cerca luoghi, eventi ed esperienze." canonicalPath="/it/cerca">
   <SiteHeader />

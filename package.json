@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-details.mjs",
+    "build": "node scripts/ensure-archive.mjs && astro build && node scripts/build-details.mjs",
     "preview": "astro preview",
     "drupal:audit": "node scripts/drupal/audit.mjs",
     "drupal:import": "node scripts/drupal/import.mjs",

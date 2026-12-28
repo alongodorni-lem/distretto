@@ -1,0 +1,31 @@
+---
+import ContentCard from "./ContentCard.astro";
+import { splitEvents, type ContentItem } from "../lib/archive";
+
+interface Props {
+  items: ContentItem[];
+  shortTitle?: string;
+}
+const { items, shortTitle = "Eventi" } = Astro.props;
+const { short, long } = splitEvents(items);
+---
+<div class="event-groups" data-event-groups>
+  {short.length > 0 && (
+    <section class="wrap event-block" data-event-block="short" data-event-list>
+      <h2>{shortTitle}</h2>
+      <div class="card-grid">
+        {short.map((item) => <ContentCard item={item} />)}
+      </div>
+    </section>
+  )}
+  {long.length > 0 && (
+    <section class="event-rassegne" data-event-block="long" data-event-list>
+      <div class="wrap">
+        <h2>Rassegne e mostre</h2>
+        <div class="card-grid">
+          {long.map((item) => <ContentCard item={item} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</div>

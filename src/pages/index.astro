@@ -3,13 +3,17 @@ import Base from "../layouts/Base.astro";
 import Rail from "../components/Rail.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import ContentCard from "../components/ContentCard.astro";
+import EventGroups from "../components/EventGroups.astro";
 import { listedEvents, loadType, socioComune } from "../lib/archive";
+import { homeEventCards, splitHomeEvents } from "../lib/home-events";
 import { christmas, inspirations, intents, isoleOffers, newyear, official, partners, snowtreks, stations, summerEvents, summerInspirations, summerIntents, walks, wheels, winterTickets } from "../data/home";
 import "../styles/global.css";
 import "../styles/portal.css";
 
-const featured = listedEvents().filter((item) => socioComune(item.comune)).slice(0, 6);
+const featured = listedEvents().filter((item) => socioComune(item.comune));
+const christmasEvents = splitHomeEvents(homeEventCards(christmas));
+const newyearEvents = splitHomeEvents(homeEventCards(newyear));
+const summerEventGroups = splitHomeEvents(homeEventCards(summerEvents));
 const foodCards = [...loadType("prodotto_enogastronomico"), ...loadType("ricetta").slice(0, 4)].map((item) => ({
   title: item.title,
   text: item.type === "ricetta" ? "Ricetta del territorio" : "Prodotto tipico",
@@ -148,7 +152,13 @@ const description =
       <div class="wrap">
         <p class="kicker">Fino all'Epifania</p>
         <h2>Appuntamenti natalizi tra laghi e valli</h2>
-        <Rail id="rail-natale" items={christmas} variant="poster" />
+        {christmasEvents.short.length > 0 && <Rail id="rail-natale" items={christmasEvents.short} variant="poster" />}
+        {christmasEvents.long.length > 0 && (
+          <div class="event-rassegne event-rassegne-festive">
+            <h3>Rassegne e mostre</h3>
+            <Rail id="rail-natale-rassegne" items={christmasEvents.long} variant="poster" />
+          </div>
+        )}
         <div class="section-actions">
           <a class="btn btn-solid" href="/it/eventi">Tutti gli eventi</a>
         </div>
@@ -159,7 +169,13 @@ const description =
       <div class="wrap">
         <p class="kicker">31 dicembre</p>
         <h2>Eventi di Capodanno</h2>
-        <Rail id="rail-capodanno" items={newyear} variant="poster" />
+        {newyearEvents.short.length > 0 && <Rail id="rail-capodanno" items={newyearEvents.short} variant="poster" />}
+        {newyearEvents.long.length > 0 && (
+          <div class="event-rassegne event-rassegne-festive">
+            <h3>Rassegne e mostre</h3>
+            <Rail id="rail-capodanno-rassegne" items={newyearEvents.long} variant="poster" />
+          </div>
+        )}
         <div class="section-actions">
           <a class="btn btn-solid" href="/it/eventi">Tutti gli eventi</a>
         </div>
@@ -252,7 +268,13 @@ const description =
         <p class="kicker">Dopo il 19 marzo</p>
         <h2>Grandi eventi primavera-estate</h2>
         <p class="lead">Appuntamenti in programma dal 20 marzo 2027, e rassegne ancora in corso dopo quella data.</p>
-        <Rail id="rail-estate" items={summerEvents} variant="poster" />
+        {summerEventGroups.short.length > 0 && <Rail id="rail-estate" items={summerEventGroups.short} variant="poster" />}
+        {summerEventGroups.long.length > 0 && (
+          <div class="event-rassegne event-rassegne-festive">
+            <h3>Rassegne e mostre</h3>
+            <Rail id="rail-estate-rassegne" items={summerEventGroups.long} variant="poster" />
+          </div>
+        )}
         <div class="section-actions">
           <a class="btn btn-solid" href="/it/eventi">Tutti gli eventi</a>
         </div>
@@ -315,10 +337,8 @@ const description =
           <p class="kicker">In primo piano dal territorio</p>
           <h2>Esperienze e iniziative nei Comuni soci</h2>
           <p class="lead">La presenza nel territorio di un Comune socio non attribuisce al Comune l'organizzazione dell'evento.</p>
-          <div class="card-grid">
-            {featured.map((item) => <ContentCard item={item} />)}
-          </div>
         </div>
+        <EventGroups items={featured} shortTitle="Eventi" />
       </section>
     )}
 

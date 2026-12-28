@@ -35,6 +35,11 @@ function applySeason(season, manual) {
   });
   if (manual) localStorage.setItem(SEASON_KEY, season);
   filterSeasonLists();
+  const experienceList = document.querySelector("[data-experience-list]");
+  if (experienceList) {
+    experienceList.setAttribute("data-expanded", "false");
+    experienceList.setAttribute("data-show-all", "false");
+  }
   applyExperienceFilters();
   if (document.querySelector("[data-explore-results]:not([hidden])")) refreshExploreLists(document.querySelector("[data-explore-results]"));
 }
@@ -80,11 +85,33 @@ function initHearts() {
         path: button.getAttribute("data-path"),
         type: button.getAttribute("data-type"),
         image: button.getAttribute("data-image"),
+        start: button.getAttribute("data-start") || "",
+        end: button.getAttribute("data-end") || "",
       }];
       writeTrip(next);
       button.setAttribute("aria-pressed", exists ? "false" : "true");
     });
   });
+}
+
+function eventDays(item) {
+  if (!item.start || !item.end) return 0;
+  const start = Date.parse(`${item.start}T00:00:00Z`);
+  const end = Date.parse(`${item.end}T00:00:00Z`);
+  if (Number.isNaN(start) || Number.isNaN(end) || end < start) return 0;
+  return Math.round((end - start) / 86400000) + 1;
+}
+
+function isLongSavedEvent(item) {
+  return item.type === "evento" && eventDays(item) > 10;
+}
+
+function sortByDate(items) {
+  return [...items].sort((a, b) => String(a.start || "").localeCompare(String(b.start || "")) || String(a.title || "").localeCompare(String(b.title || ""), "it"));
+}
+
+function tripCard(item) {
+  return `<article class="content-card"><a class="content-card-link" href="${item.path}"><span class="content-card-body"><strong>${item.title}</strong><span>${item.type}</span></span></a></article>`;
 }
 
 function initTripPage() {
@@ -95,7 +122,15 @@ function initTripPage() {
     list.innerHTML = "<p>Non hai ancora salvato nulla.</p>";
     return;
   }
-  list.innerHTML = trip.map((item) => `<article class="content-card"><a class="content-card-link" href="${item.path}"><span class="content-card-body"><strong>${item.title}</strong><span>${item.type}</span></span></a></article>`).join("");
+  const others = trip.filter((item) => item.type !== "evento");
+  const events = trip.filter((item) => item.type === "evento");
+  const short = sortByDate(events.filter((item) => !isLongSavedEvent(item)));
+  const long = sortByDate(events.filter((item) => isLongSavedEvent(item)));
+  list.innerHTML = [
+    others.length ? `<div class="card-grid">${others.map(tripCard).join("")}</div>` : "",
+    short.length ? `<section class="event-block"><h2>Eventi</h2><div class="card-grid">${short.map(tripCard).join("")}</div></section>` : "",
+    long.length ? `<section class="event-rassegne"><h2>Rassegne e mostre</h2><div class="card-grid">${long.map(tripCard).join("")}</div></section>` : "",
+  ].join("") || "<p>Non hai ancora salvato nulla.</p>";
 }
 
 function eventVisible(card, filters) {
@@ -128,8 +163,8 @@ function eventVisible(card, filters) {
 
 function initEvents() {
   const form = document.querySelector("[data-event-filters]");
-  const list = document.querySelector("[data-event-list]");
-  if (!form || !list) return;
+  const groups = document.querySelector("[data-event-groups]");
+  if (!form || !groups) return;
   const apply = () => {
     const data = new FormData(form);
     const filters = {
@@ -140,10 +175,13 @@ function initEvents() {
       q: String(data.get("q") || "").toLowerCase(),
     };
     let visible = 0;
-    list.querySelectorAll("[data-card]").forEach((card) => {
+    groups.querySelectorAll("[data-card]").forEach((card) => {
       const show = eventVisible(card, filters);
       card.hidden = !show;
       if (show) visible += 1;
+    });
+    groups.querySelectorAll("[data-event-block]").forEach((block) => {
+      block.hidden = ![...block.querySelectorAll("[data-card]")].some((card) => !card.hidden);
     });
     const count = document.querySelector("[data-event-count]");
     if (count) count.textContent = `${visible} eventi in programma`;
@@ -233,6 +271,13 @@ function filterSeasonLists() {
   });
 }
 
+const EXPERIENCE_PREVIEW = 6;
+
+function experienceHighlightRank(card) {
+  const season = document.documentElement.dataset.season || "winter";
+  return Number(card.getAttribute(season === "summer" ? "data-highlight-summer" : "data-highlight-winter") || 0);
+}
+
 function applyExperienceFilters() {
   const panel = document.querySelector("[data-experience-filters]");
   const list = document.querySelector("[data-experience-list]");
@@ -240,19 +285,42 @@ function applyExperienceFilters() {
   const extraOpen = panel.querySelector("[data-extra-filters]")?.hidden === false;
   const interests = extraOpen ? [...panel.querySelectorAll('input[name="interest"]:checked')].map((input) => input.value) : [];
   const where = extraOpen ? (panel.querySelector('input[name="where"]:checked')?.value || "") : "";
-  let visible = 0;
-  list.querySelectorAll(":scope > [data-card]").forEach((card) => {
+  const showAll = list.getAttribute("data-show-all") === "true" || extraOpen;
+  const expanded = list.getAttribute("data-expanded") === "true" || extraOpen;
+  const season = document.documentElement.dataset.season || "winter";
+  const cards = [...list.querySelectorAll(":scope > [data-card]")];
+  const matched = cards.filter((card) => {
     const cardInterests = (card.getAttribute("data-interests") || "").split(",");
     const seasonOk = cardMatchesSeason(card);
     const interestOk = !interests.length || interests.some((interest) => cardInterests.includes(interest));
     const territoryOk = !where || card.getAttribute("data-territory") === where;
-    const show = seasonOk && interestOk && territoryOk;
-    card.hidden = !show;
-    if (show) visible += 1;
+    const rank = experienceHighlightRank(card);
+    const highlightOk = showAll || (rank > 0 && rank < 100);
+    return seasonOk && interestOk && territoryOk && highlightOk;
+  }).sort((a, b) => {
+    const rankA = experienceHighlightRank(a) || 999;
+    const rankB = experienceHighlightRank(b) || 999;
+    return rankA - rankB;
   });
+  cards.forEach((card) => { card.hidden = true; });
+  matched.forEach((card, index) => {
+    card.hidden = !expanded && index >= EXPERIENCE_PREVIEW;
+    list.appendChild(card);
+  });
+  const more = document.querySelector("[data-experience-more]");
+  const all = document.querySelector("[data-experience-all]");
+  if (more) {
+    more.hidden = expanded || matched.length <= EXPERIENCE_PREVIEW;
+    more.textContent = "Mostra gli altri";
+  }
+  if (all) all.hidden = extraOpen || showAll || (!expanded && matched.length > EXPERIENCE_PREVIEW);
   const count = panel.querySelector("[data-experience-count]");
-  const seasonLabel = document.documentElement.dataset.season === "summer" ? "Primavera-Estate" : "Autunno-Inverno";
-  if (count) count.textContent = `${visible} esperienze per ${seasonLabel}`;
+  const seasonLabel = season === "summer" ? "Primavera-Estate" : "Autunno-Inverno";
+  if (count) {
+    count.textContent = showAll
+      ? `${matched.length} esperienze per ${seasonLabel}`
+      : `${matched.length} highlights per ${seasonLabel}`;
+  }
 }
 
 function initExperienceFilters() {
@@ -274,6 +342,19 @@ function initExperienceFilters() {
     if (anywhere) anywhere.checked = true;
     applyExperienceFilters();
   });
+  document.querySelector("[data-experience-more]")?.addEventListener("click", () => {
+    const list = document.querySelector("[data-experience-list]");
+    if (!list) return;
+    list.setAttribute("data-expanded", "true");
+    applyExperienceFilters();
+  });
+  document.querySelector("[data-experience-all]")?.addEventListener("click", () => {
+    const list = document.querySelector("[data-experience-list]");
+    if (!list) return;
+    list.setAttribute("data-show-all", "true");
+    list.setAttribute("data-expanded", "true");
+    applyExperienceFilters();
+  });
   applyExperienceFilters();
 }
 
@@ -281,10 +362,11 @@ const EXPLORE_PREVIEW = 6;
 
 function limitExploreList(list, expanded) {
   const area = list.closest("[data-explore-results]")?.getAttribute("data-selected-area") || "";
+  const curated = Boolean(list.closest("[data-explore-highlights]"));
   const cards = [...list.querySelectorAll(":scope > [data-card]")];
-  const matched = cards.filter((card) => (!area || card.getAttribute("data-area") === area) && cardMatchesSeason(card));
+  const matched = cards.filter((card) => (!area || card.getAttribute("data-area") === area) && (curated || cardMatchesSeason(card)));
   cards.forEach((card) => {
-    if ((area && card.getAttribute("data-area") !== area) || !cardMatchesSeason(card)) card.hidden = true;
+    if ((area && card.getAttribute("data-area") !== area) || (!curated && !cardMatchesSeason(card))) card.hidden = true;
   });
   matched.forEach((card, index) => {
     card.hidden = !expanded && index >= EXPLORE_PREVIEW;
@@ -416,7 +498,15 @@ function initSearch() {
   input.addEventListener("input", () => {
     const q = input.value.trim().toLowerCase();
     const hits = !q ? [] : index.filter((item) => `${item.title} ${item.summary} ${item.territory}`.toLowerCase().includes(q)).slice(0, 30);
-    results.innerHTML = hits.map((item) => `<p><a href="${item.path}">${item.title}</a> <span>${item.type}</span></p>`).join("") || (q ? "<p>Nessun risultato.</p>" : "");
+    const others = hits.filter((item) => item.type !== "evento");
+    const events = sortByDate(hits.filter((item) => item.type === "evento" && eventDays(item) <= 10));
+    const long = sortByDate(hits.filter((item) => item.type === "evento" && eventDays(item) > 10));
+    const line = (item) => `<p><a href="${item.path}">${item.title}</a> <span>${item.type}</span></p>`;
+    results.innerHTML = [
+      others.map(line).join(""),
+      events.length ? `<h2>Eventi</h2>${events.map(line).join("")}` : "",
+      long.length ? `<section class="event-rassegne"><h2>Rassegne e mostre</h2>${long.map(line).join("")}</section>` : "",
+    ].join("") || (q ? "<p>Nessun risultato.</p>" : "");
   });
 }
 

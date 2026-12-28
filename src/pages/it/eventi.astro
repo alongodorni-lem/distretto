@@ -2,17 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import ContentCard from "../../components/ContentCard.astro";
-import { eventBucket, loadType, romeToday } from "../../lib/archive";
+import EventGroups from "../../components/EventGroups.astro";
+import { eventBucket, listedEvents, loadType, romeToday } from "../../lib/archive";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
 const today = romeToday();
 const events = loadType("evento");
-const listed = events.filter((item) => {
-  const bucket = eventBucket(item, today);
-  return bucket === "ongoing" || bucket === "future";
-});
+const listed = listedEvents(events);
 const recent = events.filter((item) => eventBucket(item, today) === "recent");
 ---
 <Base title="Eventi | Distretto dei Laghi" description="Eventi in corso e in programma tra laghi e valli." canonicalPath="/it/eventi">
@@ -48,9 +45,7 @@ const recent = events.filter((item) => eventBucket(item, today) === "recent");
       </form>
       <p data-event-count>{listed.length} eventi in programma</p>
     </section>
-    <section class="wrap card-grid" data-event-list>
-      {listed.map((item) => <ContentCard item={item} />)}
-    </section>
+    <EventGroups items={listed} shortTitle="Eventi in programma" />
     <section class="wrap portal-hero">
       <h2>Appena conclusi</h2>
       <p>Eventi terminati da non più di 30 giorni.</p>

@@ -9,8 +9,11 @@ interface Props {
   area?: string;
   heading?: string;
   reason?: string;
+  highlightWinter?: number;
+  highlightSummer?: number;
+  hidden?: boolean;
 }
-const { item, hideVisit = false, area = "", heading = "", reason = "" } = Astro.props;
+const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false } = Astro.props;
 const comuneSocio = socioComune(item.comune);
 const booking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const visitHref = item.website || booking?.bookingUrl || "";
@@ -38,6 +41,9 @@ const showVisit = item.type === "luogo" ? Boolean(visitHref) : !hideVisit && Boo
   data-comune={item.comune}
   data-area={area || undefined}
   data-socio={socioComune(item.comune) ? "true" : undefined}
+  data-highlight-winter={highlightWinter || undefined}
+  data-highlight-summer={highlightSummer || undefined}
+  hidden={hidden || undefined}
 >
   <a class="content-card-link" href={item.path || "#"}>
     {item.image ? <img src={item.image} alt={item.imageAlt || item.title} width="720" height="480" loading="lazy" /> : <span class="content-card-fallback"></span>}
@@ -50,5 +56,5 @@ const showVisit = item.type === "luogo" ? Boolean(visitHref) : !hideVisit && Boo
   </a>
   {showVisit && visitHref && <DirectLink href={visitHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}
   {bookHref && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
-  <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} aria-pressed="false" aria-label={`Salva ${item.title} nel mio viaggio`}>♡</button>
+  <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} data-start={item.start} data-end={item.end} aria-pressed="false" aria-label={`Salva ${item.title} nel mio viaggio`}>♡</button>
 </article>

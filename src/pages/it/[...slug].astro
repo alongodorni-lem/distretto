@@ -4,6 +4,7 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
 import DirectLink from "../../components/DirectLink.astro";
+import EventGroups from "../../components/EventGroups.astro";
 import { bookingFor, bookingPageUrl, comuneSocioLabel, eventBucket, loadAll, listedEvents, socioComune, socioForWebsite, type ContentItem } from "../../lib/archive";
 import { safeHtml } from "../../lib/html";
 import "../../styles/global.css";
@@ -39,7 +40,7 @@ const { item } = Astro.props;
 const bucket = eventBucket(item);
 const comuneSocio = socioComune(item.comune);
 const alternatives = bucket === "expired" || bucket === "recent"
-  ? listedEvents().filter((event) => event.uuid !== item.uuid).slice(0, 3)
+  ? listedEvents().filter((event) => event.uuid !== item.uuid).slice(0, 8)
   : [];
 const official = item.path ? `https://www.distrettolaghi.it${item.path}` : "https://www.distrettolaghi.it/it";
 const websiteSocio = item.website ? socioForWebsite(item.website) : undefined;
@@ -60,7 +61,7 @@ const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
       {bucket === "undated" && item.type === "evento" && <p class="notice">Date non disponibili nella fonte ufficiale.</p>}
       {item.image && <img class="detail-image" src={item.image} alt={item.imageAlt || item.title} width="1400" height="800" />}
       <div class="detail-actions">
-        <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} aria-pressed="false">Salva nel mio viaggio</button>
+        <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} data-start={item.start} data-end={item.end} aria-pressed="false">Salva nel mio viaggio</button>
         {item.website && <DirectLink href={item.website} label={item.type === "luogo" ? "Visita sito" : "Visita il sito ufficiale"} socio={websiteSocio?.nome} />}
         {bookHref && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
         <a class="btn" href={official}>Apri la scheda ufficiale</a>
@@ -74,11 +75,11 @@ const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
       <div class="detail-body" set:html={safeHtml(item.bodyHtml)} />
     </article>
     {alternatives.length > 0 && (
-      <section class="wrap">
-        <h2>Esperienze attuali</h2>
-        <div class="card-grid">
-          {alternatives.map((event) => <ContentCard item={event} />)}
+      <section>
+        <div class="wrap">
+          <h2>Esperienze attuali</h2>
         </div>
+        <EventGroups items={alternatives} shortTitle="Eventi" />
       </section>
     )}
   </main>
