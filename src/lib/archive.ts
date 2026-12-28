@@ -31,6 +31,11 @@ export interface ContentItem {
   localita: string[];
   territory: string;
   categories: string[];
+  drupalCategory?: string;
+  drupalSubcategory?: string;
+  drupalSubcategories?: string[];
+  drupalCategories?: string[];
+  experienceIds?: string[];
   typology?: string;
   quality?: string;
   services?: string[];
@@ -43,9 +48,9 @@ export interface ContentItem {
   email: string;
   seoTitle: string;
   seoDescription: string;
-  interests: string[];
+  interests?: string[];
   seasons: string[];
-  classificationSource: string;
+  classificationSource?: string;
 }
 
 export interface Socio {

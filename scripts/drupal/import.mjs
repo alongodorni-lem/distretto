@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { classifyText, territoryFromNames } from "../lib/classify.mjs";
+import { seasonsFromDrupal, territoryFromNames } from "../lib/classify.mjs";
 import { eventStatus, normalizeRange, romeToday } from "../lib/event-rules.mjs";
 import { drupalOrigin, paginate } from "./client.mjs";
 import { CONTENT_TYPES, queryFor } from "./fields.mjs";
@@ -67,6 +67,23 @@ function relatedNames(rel, included) {
     .filter(Boolean);
 }
 
+function relatedLabels(rel, included) {
+  const data = rel?.data;
+  const list = Array.isArray(data) ? data : data ? [data] : [];
+  return list
+    .map((ref) => {
+      const attrs = included.get(ref.id)?.attributes || {};
+      return attrs.name || attrs.title || "";
+    })
+    .filter(Boolean);
+}
+
+function relatedIds(rel) {
+  const data = rel?.data;
+  const list = Array.isArray(data) ? data : data ? [data] : [];
+  return list.map((ref) => ref.id).filter(Boolean);
+}
+
 function relatedFiles(rel, included) {
   const data = rel?.data;
   const list = Array.isArray(data) ? data : data ? [data] : [];
@@ -92,13 +109,16 @@ function normalize(type, node, included) {
   const langcode = attrs.langcode || lang;
   const comuni = relatedNames(rels.field_comuni, included);
   const localita = relatedNames(rels.field_localita, included);
+  const drupalCategory = relatedLabels(rels.field_categoria, included)[0] || "";
+  const drupalSubcategory = relatedLabels(rels.field_sottocategoria, included)[0] || "";
+  const seasonNames = relatedNames(rels.field_stagione, included);
   const categories = [
-    ...relatedNames(rels.field_categoria, included),
-    ...relatedNames(rels.field_sottocategoria, included),
+    drupalCategory,
+    drupalSubcategory,
     ...relatedNames(rels.field_tipologia_luogo, included),
     ...relatedNames(rels.field_tipologia_struttura, included),
-    ...relatedNames(rels.field_stagione, included),
-  ];
+    ...seasonNames,
+  ].filter(Boolean);
   const typology = relatedNames(rels.field_tipologia_struttura, included)[0] || "";
   const quality = relatedNames(rels.field_qualita_struttura, included)[0] || "";
   const services = [
@@ -113,13 +133,11 @@ function normalize(type, node, included) {
   const gallery = [...relatedFiles(rels.field_foto, included), ...relatedFiles(rels.field_allegati, included)];
   const remoteImage = absoluteUrl(attrs.field_remote_image || "");
   const bodyHtml = attrs.body?.processed || attrs.body?.value || "";
-  const text = `${attrs.title || ""} ${stripHtml(bodyHtml)} ${comuni.join(" ")} ${localita.join(" ")} ${categories.join(" ")} ${attrs.field_luogo || ""}`;
   const range = type === "evento" ? normalizeRange(attrs.field_data_evento) : null;
   const links = [
     linkValue(attrs.field_sito_web),
     linkValue(attrs.field_link_prenota),
   ].filter(Boolean);
-  const classified = classifyText(text, type);
   return {
     uuid: node.id,
     nid: attrs.drupal_internal__nid || null,
@@ -144,6 +162,10 @@ function normalize(type, node, included) {
     localita,
     territory: territoryFromNames([...localita, ...comuni]),
     categories,
+    drupalCategory,
+    drupalSubcategory,
+    drupalSubcategories: drupalSubcategory ? [drupalSubcategory] : [],
+    experienceIds: relatedIds(rels.field_esperienze),
     typology,
     quality,
     services: [...new Set(services)],
@@ -160,10 +182,88 @@ function normalize(type, node, included) {
     email: Array.isArray(attrs.field_email) ? attrs.field_email[0] || "" : attrs.field_email || "",
     seoTitle: metaContent(attrs.metatag, "title") || attrs.title || "",
     seoDescription: metaContent(attrs.metatag, "description") || stripHtml(bodyHtml).slice(0, 160),
-    interests: classified.interests,
-    seasons: classified.seasons,
-    classificationSource: classified.source,
+    interests: [],
+    seasons: seasonsFromDrupal(seasonNames),
+    classificationSource: "drupal",
   };
+}
+
+function aliasOf(item) {
+  return item.alias || String(item.path || "").replace(/^\/it/, "") || "";
+}
+
+function categoryFromAlias(alias, categories, subcategories) {
+  const subcategory = [...subcategories]
+    .sort((a, b) => aliasOf(b).length - aliasOf(a).length)
+    .find((item) => alias === aliasOf(item) || alias.startsWith(`${aliasOf(item)}/`));
+  const category = [...categories]
+    .sort((a, b) => aliasOf(b).length - aliasOf(a).length)
+    .find((item) => alias === aliasOf(item) || alias.startsWith(`${aliasOf(item)}/`));
+  return {
+    drupalCategory: category?.title || "",
+    drupalSubcategory: subcategory?.title || "",
+  };
+}
+
+async function attachDrupalCategories() {
+  const categories = await readJson(path.join(root, "categoria.json"), []);
+  const subcategories = await readJson(path.join(root, "sottocategoria.json"), []);
+  const categorizedTypes = ["luogo", "percorso_outdoor", "ricetta", "prodotto_enogastronomico"];
+  const byId = new Map();
+
+  for (const type of categorizedTypes) {
+    const file = path.join(root, `${type}.json`);
+    const items = await readJson(file, []);
+    let changed = false;
+    for (const item of items) {
+      if (!item.drupalCategory || !item.drupalSubcategory) {
+        const fromAlias = categoryFromAlias(aliasOf(item), categories, subcategories);
+        item.drupalCategory = item.drupalCategory || fromAlias.drupalCategory;
+        item.drupalSubcategory = item.drupalSubcategory || fromAlias.drupalSubcategory;
+        changed = true;
+      }
+      item.drupalSubcategories = item.drupalSubcategory ? [item.drupalSubcategory] : [];
+      item.interests = [];
+      item.classificationSource = "drupal";
+      byId.set(item.uuid, item);
+      changed = true;
+    }
+    if (changed) await writeFile(file, JSON.stringify(items));
+  }
+
+  const ispirazioniFile = path.join(root, "ispirazione.json");
+  const ispirazioni = await readJson(ispirazioniFile, []);
+  for (const item of ispirazioni) {
+    const linked = (item.experienceIds || []).map((id) => byId.get(id)).filter(Boolean);
+    const cats = [...new Set(linked.map((entry) => entry.drupalCategory).filter(Boolean))];
+    const counts = new Map();
+    let categorized = 0;
+    for (const entry of linked) {
+      const sub = entry.drupalSubcategory;
+      if (!sub) continue;
+      categorized += 1;
+      counts.set(sub, (counts.get(sub) || 0) + 1);
+    }
+    const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const top = ranked[0];
+    const second = ranked[1]?.[1] || 0;
+    const subs = top && top[1] > second && top[1] / categorized >= 0.5 ? [top[0]] : [];
+    const seasonNames = linked.flatMap((entry) => {
+      if ((entry.seasons || []).includes("all")) return ["Primavera", "Estate", "Autunno", "Inverno"];
+      if ((entry.seasons || []).includes("winter") && (entry.seasons || []).includes("summer")) return ["Primavera", "Inverno"];
+      if ((entry.seasons || []).includes("winter")) return ["Inverno"];
+      if ((entry.seasons || []).includes("summer")) return ["Estate"];
+      return [];
+    });
+    item.drupalCategory = cats.length === 1 ? cats[0] : "";
+    item.drupalSubcategory = subs.length === 1 ? subs[0] : "";
+    item.drupalSubcategories = subs;
+    item.drupalCategories = cats;
+    item.seasons = seasonNames.length ? seasonsFromDrupal(seasonNames) : ["all"];
+    item.interests = [];
+    item.classificationSource = "drupal";
+  }
+  if (ispirazioni.length) await writeFile(ispirazioniFile, JSON.stringify(ispirazioni));
 }
 
 async function readJson(file, fallback) {
@@ -248,6 +348,8 @@ async function main() {
     manifest.errors.push(...result.errors);
     process.stdout.write(`  ${result.items.length} contenuti${result.errors.length ? `, errori ${result.errors.length}` : ""}\n`);
   }
+
+  await attachDrupalCategories();
 
   const all = [];
   for (const type of CONTENT_TYPES) {

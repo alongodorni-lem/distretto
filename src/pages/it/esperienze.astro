@@ -5,27 +5,14 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
 import SeasonSwitch from "../../components/SeasonSwitch.astro";
 import { loadType } from "../../lib/archive";
+import { loadDrupalCategoryGroups } from "../../lib/drupal-categories";
 import { experienceHighlightRank, isExperienceHighlight, sortExperienceItems } from "../../lib/experience-highlights";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
 const items = sortExperienceItems([...loadType("ispirazione"), ...loadType("percorso_outdoor"), ...loadType("ricetta"), ...loadType("prodotto_enogastronomico")]);
-const interests = [
-  ["camminare", "Camminare"],
-  ["navigare", "Navigare"],
-  ["borghi", "Scoprire borghi"],
-  ["bambini", "Divertirmi con i bambini"],
-  ["natura", "Vivere la natura"],
-  ["sapori", "Scoprire i sapori"],
-  ["relax", "Rilassarmi"],
-  ["sport", "Fare sport"],
-  ["eventi", "Partecipare a eventi"],
-  ["cultura", "Visitare luoghi culturali"],
-  ["panorami", "Ammirare panorami"],
-  ["neve", "Vivere la neve"],
-  ["ville", "Scoprire ville e giardini"],
-  ["acqua", "Fare esperienze sull'acqua"],
-];
+const luoghi = sortExperienceItems(loadType("luogo"));
+const categories = loadDrupalCategoryGroups();
 const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli dell'Ossola"];
 ---
 <Base title="Esperienze | Distretto dei Laghi" description="Esperienze, percorsi e sapori del territorio." canonicalPath="/it/esperienze">
@@ -34,7 +21,7 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
     <section class="wrap portal-hero">
       <p class="kicker">Ispirazioni</p>
       <h1>Esperienze</h1>
-      <p>In evidenza ci sono gli highlights della stagione. Puoi scegliere cosa ti piace, espandere l'elenco e aggiungere altri filtri.</p>
+      <p>In evidenza ci sono gli highlights della stagione. Puoi filtrare per categoria, espandere l'elenco e aggiungere altri filtri.</p>
     </section>
     <section class="wrap experience-filters" data-experience-filters>
       <div class="filter-primary">
@@ -43,10 +30,17 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
         <SeasonSwitch label="Stagione delle esperienze" />
       </div>
       <fieldset class="filter-interests">
-        <legend>Cosa ti piacerebbe fare?</legend>
-        <div class="choice-grid">
-          {interests.map(([value, label]) => (
-            <label class="choice"><input type="checkbox" name="interest" value={value} /> {label}</label>
+        <legend>Categoria</legend>
+        <div class="filter-category-groups">
+          {categories.map((group) => (
+            <div class="filter-category-group">
+              <p>{group.title}</p>
+              <div class="choice-grid">
+                {group.subcategories.map((item) => (
+                  <label class="choice"><input type="checkbox" name="category" value={item.title} /> {item.title}</label>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </fieldset>
@@ -71,6 +65,7 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
           const rank = experienceHighlightRank(item);
           return <ContentCard item={item} highlightWinter={rank.winter} highlightSummer={rank.summer} hidden={!isExperienceHighlight(item)} />;
         })}
+        {luoghi.map((item) => <ContentCard item={item} hidden />)}
       </div>
       <button type="button" class="explore-more" data-experience-more hidden>Mostra gli altri</button>
       <button type="button" class="explore-more" data-experience-all hidden>Mostra tutte le esperienze</button>

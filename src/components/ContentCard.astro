@@ -37,8 +37,9 @@ const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type ==
   data-start={item.start}
   data-end={item.end}
   data-territory={item.territory}
-  data-interests={item.interests.join(",")}
-  data-seasons={item.seasons.join(",")}
+  data-category={item.drupalCategory || undefined}
+  data-subcategories={(item.drupalSubcategories?.length ? item.drupalSubcategories : item.drupalSubcategory ? [item.drupalSubcategory] : []).join("|") || undefined}
+  data-seasons={(item.seasons || []).join(",")}
   data-path={item.path}
   data-comune={item.comune}
   data-quality={item.quality || undefined}

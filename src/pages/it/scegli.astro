@@ -2,25 +2,11 @@
 import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
+import { loadDrupalCategoryGroups } from "../../lib/drupal-categories";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
-const interests = [
-  ["camminare", "Camminare"],
-  ["navigare", "Navigare"],
-  ["borghi", "Scoprire borghi"],
-  ["bambini", "Divertirmi con i bambini"],
-  ["natura", "Vivere la natura"],
-  ["sapori", "Scoprire i sapori"],
-  ["relax", "Rilassarmi"],
-  ["sport", "Fare sport"],
-  ["eventi", "Partecipare a eventi"],
-  ["cultura", "Visitare luoghi culturali"],
-  ["panorami", "Ammirare panorami"],
-  ["neve", "Vivere la neve"],
-  ["ville", "Scoprire ville e giardini"],
-  ["acqua", "Fare esperienze sull'acqua"],
-];
+const categories = loadDrupalCategoryGroups();
 ---
 <Base title="Scegli cosa fare | Distretto dei Laghi" description="Scegli interessi, periodo e territorio. Nessuna registrazione." canonicalPath="/it/scegli">
   <SiteHeader />
@@ -31,10 +17,17 @@ const interests = [
       <p>Anche una sola preferenza basta. Puoi cambiare o azzerare tutto quando vuoi.</p>
       <form class="chooser" data-chooser>
         <fieldset>
-          <legend>Cosa ti piacerebbe fare?</legend>
-          <div class="choice-grid">
-            {interests.map(([value, label]) => (
-              <label class="choice"><input type="checkbox" name="interest" value={value} /> {label}</label>
+          <legend>Categoria</legend>
+          <div class="filter-category-groups">
+            {categories.map((group) => (
+              <div class="filter-category-group">
+                <p>{group.title}</p>
+                <div class="choice-grid">
+                  {group.subcategories.map((item) => (
+                    <label class="choice"><input type="checkbox" name="category" value={item.title} /> {item.title}</label>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </fieldset>

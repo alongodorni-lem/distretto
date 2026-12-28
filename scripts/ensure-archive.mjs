@@ -28,6 +28,20 @@ function archiveReady() {
   return Object.entries(required).every(([type, min]) => count(type) >= min);
 }
 
+function categoriesReady() {
+  const types = ["luogo", "percorso_outdoor", "ricetta", "prodotto_enogastronomico"];
+  return types.every((type) => {
+    const file = path.join(root, `${type}.json`);
+    if (!existsSync(file)) return false;
+    try {
+      const items = JSON.parse(readFileSync(file, "utf8"));
+      return Array.isArray(items) && items.length > 0 && items.every((item) => Object.prototype.hasOwnProperty.call(item, "drupalSubcategory"));
+    } catch {
+      return false;
+    }
+  });
+}
+
 function run(script) {
   const result = spawnSync(process.execPath, [script], { stdio: "inherit" });
   if (result.status) process.exit(result.status || 1);
@@ -36,6 +50,12 @@ function run(script) {
 if (!archiveReady()) {
   console.log("Archivio Drupal assente o incompleto: importo i contenuti.");
   run("scripts/drupal/import.mjs");
+} else if (!categoriesReady()) {
+  console.log("Categorie Drupal assenti: riallineo luoghi, percorsi e sapori.");
+  for (const type of ["categoria", "sottocategoria", "luogo", "percorso_outdoor", "ricetta", "prodotto_enogastronomico", "ispirazione"]) {
+    const result = spawnSync(process.execPath, ["scripts/drupal/import.mjs", `--type=${type}`], { stdio: "inherit" });
+    if (result.status) process.exit(result.status || 1);
+  }
 }
 
 if (!archiveReady()) {

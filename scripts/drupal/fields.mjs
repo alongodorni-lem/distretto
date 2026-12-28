@@ -20,8 +20,16 @@ export const TYPE_QUERY = {
     include: "field_preview,field_foto,field_comuni,field_localita,field_tipologia_struttura,field_qualita_struttura,field_servizi_struttura",
   },
   ispirazione: {
-    fields: "title,path,langcode,changed,status,created,body,metatag,field_preview,field_localita",
+    fields: "title,path,langcode,changed,status,created,body,metatag,field_preview,field_localita,field_esperienze",
     include: "field_preview,field_localita",
+  },
+  ricetta: {
+    fields: "title,path,langcode,changed,status,created,body,metatag,field_preview,field_categoria,field_sottocategoria",
+    include: "field_preview,field_categoria,field_sottocategoria",
+  },
+  prodotto_enogastronomico: {
+    fields: "title,path,langcode,changed,status,created,body,metatag,field_preview,field_categoria,field_sottocategoria",
+    include: "field_preview,field_categoria,field_sottocategoria",
   },
   webcam: {
     fields: "title,path,langcode,changed,status,created,body,field_geolocation,field_remote_image,metatag,field_localita",

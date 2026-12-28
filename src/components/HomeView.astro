@@ -3,14 +3,12 @@ import Base from "../layouts/Base.astro";
 import Rail from "./Rail.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
-import EventGroups from "./EventGroups.astro";
-import { listedEvents, loadType } from "../lib/archive";
+import { loadType } from "../lib/archive";
 import { homeEventCards, splitHomeEvents } from "../lib/home-events";
 import { christmas, inspirations, intents, isoleOffers, newyear, partners, snowtreks, stations, summerEvents, summerInspirations, summerIntents, walks, wheels, winterTickets } from "../data/home";
 import "../styles/global.css";
 import "../styles/portal.css";
 
-const featured = listedEvents();
 const christmasEvents = splitHomeEvents(homeEventCards(christmas));
 const newyearEvents = splitHomeEvents(homeEventCards(newyear));
 const summerEventGroups = splitHomeEvents(homeEventCards(summerEvents));
@@ -347,16 +345,6 @@ const description =
       </div>
       <a class="btn btn-solid" href="/it/newsletter">Iscriviti alla newsletter</a>
     </section>
-
-    {featured.length > 0 && (
-      <section class="section">
-        <div class="wrap">
-          <p class="kicker">In primo piano dal territorio</p>
-          <h2>Eventi in programma</h2>
-        </div>
-        <EventGroups items={featured} shortTitle="Eventi" />
-      </section>
-    )}
 
     <section class="section partners">
       <div class="wrap">

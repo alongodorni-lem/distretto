@@ -8,18 +8,17 @@ import { loadType } from "../../../lib/archive";
 import "../../../styles/global.css";
 import "../../../styles/portal.css";
 
-const bikes = loadType("percorso_outdoor").filter((item) => /bike|mtb|ciclo/i.test(`${item.title} ${item.path}`));
-const moto = loadType("article").filter((item) => /moto/i.test(`${item.title} ${item.path}`) && !/motoscaf/i.test(item.title));
-const items = [...moto, ...bikes];
+const bikes = loadType("percorso_outdoor").filter((item) => item.drupalSubcategory === "Bike");
+const items = bikes;
 ---
-<Base title="Escursioni a due ruote | Distretto dei Laghi" description="Cicloturismo, MTB e mototurismo tra laghi e monti." canonicalPath="/it/esperienze/escursioni-a-due-ruote">
+<Base title="Escursioni a due ruote | Distretto dei Laghi" description="Percorsi bike del Distretto Turistico dei Laghi." canonicalPath="/it/esperienze/escursioni-a-due-ruote">
   <SiteHeader />
   <main id="contenuto" class="portal-main">
     <section class="wrap portal-hero listing-head">
       <div>
-        <p class="kicker">Bici e moto</p>
+        <p class="kicker">Bike</p>
         <h1>Escursioni a due ruote</h1>
-        <p>Tutti i percorsi in bici e le proposte in moto della stagione scelta.</p>
+        <p>Tutti i percorsi bike della stagione scelta.</p>
       </div>
       <SeasonSwitch label="Stagione delle escursioni a due ruote" />
     </section>
