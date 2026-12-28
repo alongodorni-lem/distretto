@@ -18,11 +18,13 @@ const { id, items, cta = "Scopri" } = Astro.props;
   <div class="rail" id={id}>
     {items.map((item) => (
       <a class="card" href={item.href}>
-        <img src={item.image} alt={item.title} width="560" height="352" loading="lazy" />
+        <span class="card-media">
+          <img src={item.image} alt={item.title} width="720" height="480" loading="lazy" />
+        </span>
         <div class="card-body">
           <h3>{item.title}</h3>
           <p>{item.text}</p>
-          <span class="btn">{item.cta ?? cta}</span>
+          <span class="more">{item.cta ?? cta}</span>
         </div>
       </a>
     ))}

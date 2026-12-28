@@ -22,22 +22,26 @@ const description =
   </header>
 
   <main id="contenuto">
-    <section
-      class="hero"
-      style="background-image:url('https://www.distrettolaghi.it/sites/default/files/styles/full_width_image/public/slides/generica2_0.jpg?itok=KBxysyZ1')"
-    >
-      <div class="hero-copy">
+    <section class="hero">
+      <img
+        src="https://www.distrettolaghi.it/sites/default/files/styles/full_width_image/public/slides/generica2_0.jpg?itok=KBxysyZ1"
+        alt="Isole di Luce sul Lago Maggiore"
+        width="1920"
+        height="900"
+      />
+    </section>
+
+    <div class="wrap">
+      <div class="hero-intro">
         <p class="kicker">Isole di Luce · fino al 10 gennaio 2027</p>
         <h1>L'inverno si accende tra lago e montagna</h1>
         <p>Dal 4 dicembre, ogni sera, il Golfo Borromeo e il Lago d'Orta. Poi neve, presepi, terme e feste di fine anno.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href={official + "/it/isolediluce2026"}>Scopri Isole di Luce</a>
-          <a class="btn btn-dark" href="#ispirazioni">Scegli cosa fare</a>
+          <a class="btn btn-solid" href={official + "/it/isolediluce2026"}>Scopri Isole di Luce</a>
+          <a class="btn" href="#ispirazioni">Scegli cosa fare</a>
         </div>
       </div>
-    </section>
 
-    <div class="wrap">
       <nav class="intents" aria-label="Scelte rapide">
         {intents.map((item) => (
           <a class="intent" href={item.href}>
@@ -52,11 +56,13 @@ const description =
         <p class="lead">Tre modi semplici per iniziare: neve, feste, benessere.</p>
         <div class="inspire">
           {inspirations.map((item) => (
-            <a href={item.href} style={`background-image:url('${item.image}')`}>
+            <a class="inspire-card" href={item.href}>
+              <img src={item.image} alt={item.alt} width="720" height="900" />
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-                <p>{item.place}</p>
+                <p class="place">{item.place}</p>
+                <span class="more">Scopri</span>
               </div>
             </a>
           ))}
