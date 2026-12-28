@@ -8,7 +8,7 @@ import ExploreMap from "../../components/ExploreMap.astro";
 import SeasonSwitch from "../../components/SeasonSwitch.astro";
 import { loadType } from "../../lib/archive";
 import { EXPLORE_AREAS, exploreHighlights, explorePlaces } from "../../lib/explore";
-import { professioni, professionProvinceCards } from "../../data/professioni";
+import { professioni } from "../../data/professioni";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
@@ -113,19 +113,6 @@ const highlights = exploreHighlights();
       </div>
       <button type="button" class="explore-more" data-explore-more hidden>Mostra gli altri</button>
       <button type="button" class="explore-more" data-explore-back>Torna agli highlights</button>
-    </section>
-    <section class="wrap explore-profession-provinces">
-      <div class="card-grid">
-        {professionProvinceCards.map((card) => (
-          <article class="content-card">
-            <img src={card.image} alt={card.imageAlt} width="580" height="180" />
-            <div class="content-card-body">
-              <strong>{card.title}</strong>
-            </div>
-            <DirectLink href={card.href} label="Visita il sito" />
-          </article>
-        ))}
-      </div>
     </section>
     <script type="application/json" id="explore-areas" set:html={JSON.stringify(EXPLORE_AREAS)} />
   </main>

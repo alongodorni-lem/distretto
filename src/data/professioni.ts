@@ -37,6 +37,24 @@ export const professioni: Profession[] = [
     ],
   },
   {
+    id: "guida-alpina",
+    label: "Guida alpina",
+    links: [
+      {
+        title: "Guide alpine - VCO",
+        text: "Elenco delle Sezioni CAI Est Monte Rosa.",
+        href: "https://www.estmonterosa.it/guide-alpine-vco.html",
+        label: "Apri l'elenco",
+      },
+      {
+        title: "Albo delle Guide Alpine del Piemonte",
+        text: "Consultazione ufficiale del Collegio Regionale. Include le guide alpine residenti nel VCO e in provincia di Novara.",
+        href: "https://www.guidealpinepiemonte.it/tipi-guida/guida-alpina/",
+        label: "Apri l'elenco",
+      },
+    ],
+  },
+  {
     id: "accompagnatore-turistico",
     label: "Accompagnatore Turistico",
     links: [
@@ -107,20 +125,5 @@ export const professioni: Profession[] = [
         label: "Apri l'elenco",
       },
     ],
-  },
-];
-
-export const professionProvinceCards = [
-  {
-    title: "Guide e accompagnatori - VCO",
-    href: "https://www.provincia.verbano-cusio-ossola.it/servizio/professioni-turistiche/",
-    image: "https://www.distrettolaghi.it/sites/default/files/styles/teaser_box/public/teaser-box/banner_1_580px.jpg?itok=kTZXVONd",
-    imageAlt: "Guide turistiche e accompagnatori - VCO",
-  },
-  {
-    title: "Guide e accompagnatori - NOVARA",
-    href: "https://www.provincia.novara.it/it/page/professioni-turistiche",
-    image: "https://www.distrettolaghi.it/sites/default/files/styles/teaser_box/public/teaser-box/banner_2_580px.jpg?itok=pXO7C4AW",
-    imageAlt: "Guide turistiche e accompagnatori - NOVARA",
   },
 ];

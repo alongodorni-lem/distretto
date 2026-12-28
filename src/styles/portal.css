@@ -146,8 +146,6 @@ body:not(:has(.hero)) .site-header { background: var(--ink); }
 .explore-profession-results { margin-top: 1.1rem; }
 .explore-profession-results h2 { margin: 0 0 0.9rem; font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
 .profession-card .content-card-body { padding-bottom: 0.4rem; }
-.explore-profession-provinces { margin: 1.8rem auto 2.4rem; }
-.explore-profession-provinces img { height: 180px; object-fit: cover; }
 .explore-highlights { margin-top: 1.6rem; }
 .explore-highlights-head { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; }
 .explore-highlights h2, .explore-highlights h3 { margin: 0; }
@@ -254,6 +252,12 @@ html[data-season="summer"] .hero img { object-position: center 42%; }
   .menu-toggle { margin-left: auto; }
   .site-header .logo { max-width: 108px; height: auto; }
   .hero { margin-top: 0; }
+  .hero:not(.hospitality-hero) img {
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+  }
   .site-header { background: var(--ink); }
   .card-grid, .filters, .hospitality-filters { grid-template-columns: 1fr; }
   .explore-profession-field { padding: 0.85rem 0.9rem 1rem; }

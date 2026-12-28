@@ -64,8 +64,12 @@ a { color: inherit; }
   margin-top: -76px;
   background: #0d1720;
 }
+.hero picture,
 .hero img {
   width: 100%;
+  display: block;
+}
+.hero img {
   height: min(86vh, 820px);
   object-fit: cover;
   object-position: center 38%;
@@ -676,7 +680,7 @@ a { color: inherit; }
   .crodo-band { grid-template-columns: 1fr; }
   .crodo-band img { min-height: 200px; max-height: 240px; }
   .intents, .inspire, .isole-offer-grid { grid-template-columns: 1fr; }
-  .hero img {
+  .hero:not(.hospitality-hero) img {
     height: auto;
     max-height: none;
     object-fit: contain;

@@ -29,12 +29,15 @@ const description =
   <main id="contenuto">
     <div data-season-panel="winter">
     <section class="hero">
-      <img
-        src="/hero-isole-di-luce.jpg"
-        alt="Isole di Luce sul Lago Maggiore: Isola dei Pescatori e Isola Bella"
-        width="1920"
-        height="900"
-      />
+      <picture>
+        <source media="(max-width: 899px)" srcset="/hero-isole-di-luce-mobile.jpg" width="1920" height="1180" />
+        <img
+          src="/hero-isole-di-luce.jpg"
+          alt="Isole di Luce sul Lago Maggiore: Isola dei Pescatori e Isola Bella"
+          width="1920"
+          height="1180"
+        />
+      </picture>
       <p class="hero-badge">Isole di Luce · fino al 10 gennaio 2027</p>
     </section>
 
