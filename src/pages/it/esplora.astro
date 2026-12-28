@@ -64,7 +64,7 @@ const highlights = exploreHighlights();
       <div data-season-panel="winter">
         <div class="card-grid" data-explore-list>
           {highlights.winter.map((entry) => (
-            <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit={entry.item.type !== "luogo"} />
+            <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit />
           ))}
         </div>
         <button type="button" class="explore-more" data-explore-more hidden>Mostra gli altri</button>
@@ -72,7 +72,7 @@ const highlights = exploreHighlights();
       <div data-season-panel="summer" hidden>
         <div class="card-grid" data-explore-list>
           {highlights.summer.map((entry) => (
-            <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit={entry.item.type !== "luogo"} />
+            <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit />
           ))}
         </div>
         <button type="button" class="explore-more" data-explore-more hidden>Mostra gli altri</button>
@@ -84,7 +84,7 @@ const highlights = exploreHighlights();
           <h3>Bandiere blu</h3>
           <div class="card-grid" data-explore-list>
             {highlights.blue.map((entry) => (
-              <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit={entry.item.type !== "luogo"} />
+              <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit />
             ))}
           </div>
           <button type="button" class="explore-more" data-explore-more hidden>Mostra gli altri</button>
@@ -93,7 +93,7 @@ const highlights = exploreHighlights();
           <h3>Bandiere arancioni</h3>
           <div class="card-grid" data-explore-list>
             {highlights.orange.map((entry) => (
-              <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit={entry.item.type !== "luogo"} />
+              <ContentCard item={entry.item} heading={entry.title} reason={entry.reason} hideVisit />
             ))}
           </div>
           <button type="button" class="explore-more" data-explore-more hidden>Mostra gli altri</button>
@@ -108,7 +108,7 @@ const highlights = exploreHighlights();
       <p data-explore-empty></p>
       <div class="card-grid" data-explore-list>
         {places.map(({ item, area }) => (
-          <ContentCard item={item} area={area} />
+          <ContentCard item={item} area={area} hideVisit />
         ))}
       </div>
       <button type="button" class="explore-more" data-explore-more hidden>Mostra gli altri</button>

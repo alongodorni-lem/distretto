@@ -113,23 +113,21 @@ export function exploreHighlights() {
   const luoghi = loadType("luogo");
   const percorsi = loadType("percorso_outdoor");
   const eventi = loadType("evento");
+  const ispirazioni = loadType("ispirazione");
   const all = [...luoghi, ...percorsi, ...eventi];
   const winter = [
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/ville-e-giardini/isola-bella-palazzo-e-giardini"), "Isola Bella", "Isole di luce"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/isola-dei-pescatori-borgo-deccellenza"), "Isola dei Pescatori", "Isola di luce"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/orta-san-giulio-borgo-deccellenza"), "Orta San Giulio", "Isole di luce"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/fede/basilica-di-san-giulio"), "Isola di San Giulio", "Basilica sull'isola"),
-    highlight(byPath(luoghi, "/it/esperienze/arte-cultura-fede/borghi-deccellenza/macugnaga-borgo-deccellenza"), "Macugnaga", "Impianti e borgo walser sotto il Monte Rosa"),
+    highlight(byPath(eventi, "/it/isolediluce2026"), "Isole di Luce", "Fino al 10 gennaio 2027"),
+    highlight(byPath(ispirazioni, "/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra"), "Neveazzurra", "Piste, fondo e ciaspole tra laghi e valli"),
+    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-lago-delle-fate"), "Macugnaga", "Ciaspole sotto il Monte Rosa"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-riale/rifugio-maria-luisa/lago-toggia"), "Valle Formazza", "Sci di fondo, ciaspole e cammini"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-parco-naturale-veglia-devero-alpe-devero"), "Alpe Devero", "Piste e ciaspole nel parco"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-alpe-lusentino/alpe-casalavera"), "Domobianca", "Impianti e ciaspole"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-conca-di-nembro"), "San Domenico", "Ciaspole e cammini"),
-    highlight(latestCrodoPresepi(eventi), "Crodo", "Presepi sull'acqua"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-san-michele/fondovalle"), "Formazza San Michele", "Piste di fondo e cammini"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-parco-naturale-alta-valle-antrona"), "Valle Antrona", "Ciaspole e cammini nel parco"),
-    highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/trekking/percorso-slow-trek-lago-di-antrona"), "Lago di Antrona", "Cammini in Valle Antrona"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-alpe-campra"), "Valle Vigezzo", "Ciaspole ad Alpe Campra"),
     highlight(byPath(percorsi, "/it/esperienze/outdoor-natura/ciaspolate/percorso-snow-trek-anello-panoramico-della-piana-di-vigezzo"), "Piana di Vigezzo", "Ciaspole e cammini"),
+    highlight(latestCrodoPresepi(eventi), "Crodo", "Presepi sull'acqua"),
   ].filter((entry): entry is ExploreHighlight => Boolean(entry));
 
   const summer = [

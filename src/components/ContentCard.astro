@@ -15,8 +15,9 @@ interface Props {
   hidden?: boolean;
   hideBook?: boolean;
   meta?: string;
+  loading?: "lazy" | "eager";
 }
-const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false, hideBook = false, meta = "" } = Astro.props;
+const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false, hideBook = false, meta = "", loading = "lazy" } = Astro.props;
 const booking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const visitHref = portalHref(item.website || booking?.bookingUrl || "");
 const websiteSocio = visitHref && !visitHref.startsWith("/") ? operatorSocio(socioForWebsite(visitHref)) : undefined;
@@ -27,7 +28,7 @@ const dateLabel = meta || (item.type === "evento" && item.start
     ? item.start
     : `${item.start} – ${item.end}`
   : item.territory || item.comune);
-const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type === "luogo" || !hideVisit);
+const showVisit = Boolean(visitHref) && visitHref !== item.path && !hideVisit;
 ---
 <article
   class:list={["content-card", attractorSocio && "is-socio"]}
@@ -52,7 +53,7 @@ const showVisit = Boolean(visitHref) && visitHref !== item.path && (item.type ==
   hidden={hidden || undefined}
 >
   <a class="content-card-link" href={item.path || "#"}>
-    {item.image ? <img src={item.image} alt={item.imageAlt || item.title} width="720" height="480" loading="lazy" /> : <span class="content-card-fallback"></span>}
+    {item.image ? <img src={item.image} alt={item.imageAlt || item.title} width="720" height="480" loading={loading} /> : <span class="content-card-fallback"></span>}
     <span class="content-card-body">
       <span class="content-card-meta">{dateLabel}</span>
       <strong>{heading || item.title}</strong>

@@ -7,7 +7,7 @@ import { loadType } from "../../lib/archive";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
-const items = loadType("webcam");
+const items = loadType("webcam").filter((item) => item.image);
 ---
 <Base title="Webcam | Distretto dei Laghi" description="Webcam del territorio." canonicalPath="/it/webcams">
   <SiteHeader />
@@ -16,8 +16,8 @@ const items = loadType("webcam");
       <p class="kicker">In diretta</p>
       <h1>Webcam</h1>
     </section>
-    <section class="wrap card-grid">
-      {items.map((item) => <ContentCard item={item} />)}
+    <section class="wrap card-grid" data-webcam-grid>
+      {items.map((item) => <ContentCard item={item} loading="eager" />)}
     </section>
   </main>
   <SiteFooter />

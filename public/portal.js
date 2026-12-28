@@ -559,6 +559,27 @@ function initHospitalityFilters() {
   apply();
 }
 
+function initWebcams() {
+  const grid = document.querySelector("[data-webcam-grid]");
+  if (!grid) return;
+  grid.querySelectorAll("[data-card]").forEach((card) => {
+    const img = card.querySelector("img");
+    const hide = () => {
+      card.hidden = true;
+    };
+    if (!img || !img.getAttribute("src")) {
+      hide();
+      return;
+    }
+    const verify = () => {
+      if (!img.naturalWidth || !img.naturalHeight) hide();
+    };
+    img.addEventListener("error", hide);
+    img.addEventListener("load", verify);
+    if (img.complete) verify();
+  });
+}
+
 function initSearch() {
   const input = document.querySelector("[data-search-input]");
   const results = document.querySelector("[data-search-results]");
@@ -591,5 +612,6 @@ filterSeasonLists();
 initExperienceFilters();
 initHospitalityFilters();
 initSearch();
+initWebcams();
 initExplore();
 initExploreProfessions();
