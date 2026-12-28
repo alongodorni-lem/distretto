@@ -1,0 +1,292 @@
+{
+  "refreshedAt": "2026-12-28T21:06:14.330Z",
+  "snow": {
+    "source": "https://www.neveitalia.it/bollettino-neve/",
+    "fetchedAt": "2026-12-28T21:06:14.332Z",
+    "resorts": [
+      {
+        "name": "Alpe Devero",
+        "status": "aperto",
+        "snowMin": "0",
+        "snowMax": "0",
+        "lifts": "1/4",
+        "slopes": "2/11",
+        "updated": "26/12/26"
+      },
+      {
+        "name": "Formazza",
+        "status": "aperto",
+        "snowMin": "20",
+        "snowMax": "50",
+        "lifts": "2/4",
+        "slopes": "4/4",
+        "updated": "27/12/26"
+      },
+      {
+        "name": "Lusentino",
+        "status": "aperto",
+        "snowMin": "20",
+        "snowMax": "75",
+        "lifts": "8/8",
+        "slopes": "20/21",
+        "updated": "27/12/26"
+      },
+      {
+        "name": "Macugnaga",
+        "status": "aperto",
+        "snowMin": "40",
+        "snowMax": "90",
+        "lifts": "3/4",
+        "slopes": "3/22",
+        "updated": "27/12/26"
+      },
+      {
+        "name": "Mottarone",
+        "status": "chiuso",
+        "snowMin": "20",
+        "snowMax": "30",
+        "lifts": "0/4",
+        "slopes": "0/15",
+        "updated": "27/12/26"
+      },
+      {
+        "name": "San Domenico di Varzo",
+        "status": "aperto",
+        "snowMin": "20",
+        "snowMax": "80",
+        "lifts": "6/7",
+        "slopes": "10/36",
+        "updated": "27/12/26"
+      }
+    ]
+  },
+  "meteo": {
+    "source": "https://www.arpa.piemonte.it/export/meteoxml/meteo.xml",
+    "identifier": "413/2026",
+    "sent": "2026-12-28T13:00:28+01:00",
+    "updated": "2026-12-28T14:00:00+01:00",
+    "nextUpdate": "2026-12-29T14:00:00+01:00",
+    "summary": "L'alta pressione sull'Atlantico si espande interessando l'Italia, riportando anche sul Piemonte condizioni di tempo stabile e soleggiato per oggi e domani. La stabilità atmosferica favorirà però la formazione di nebbie sulle zone di pianura e collina nelle ore più fredde di domani; sulle zone orientali della pianura, invece, le nebbie potrebbero persistere anche nelle ore centrali, accompagnate da temperature che potranno rimanere sotto i 5-6 gradi anche nei valori massimi. Mercoledì l'avvicinamento di una saccatura atlantica causerà l'afflusso di correnti più umide da sud nei bassi strati, che porteranno qualche debole pioggia sulla zona orientale. Con l'arrivo del fronte freddo, dalla sera di mercoledì, si avrà anche qualche debole nevicata sulle Alpi, fino a circa 700-1000 metri nella notte tra mercoledì e giovedì. Per giovedì pomeriggio e in serata sono previste ampie schiarite.",
+    "forecasts": [
+      {
+        "from": "2026-12-28T12:00:00+01:00",
+        "to": "2026-12-28T23:59:00+01:00",
+        "districts": [
+          {
+            "id": "NO",
+            "name": "Novara",
+            "sky": "Cielo sereno",
+            "min": "-1",
+            "max": "5"
+          },
+          {
+            "id": "VB",
+            "name": "Verbania",
+            "sky": "Cielo sereno",
+            "min": "4",
+            "max": "10"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-29T00:00:00+01:00",
+        "to": "2026-12-29T11:59:00+01:00",
+        "districts": [
+          {
+            "id": "NO",
+            "name": "Novara",
+            "sky": "Nebbia",
+            "min": "-1",
+            "max": "5"
+          },
+          {
+            "id": "VB",
+            "name": "Verbania",
+            "sky": "Cielo sereno",
+            "min": "1",
+            "max": "9"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-29T12:00:00+01:00",
+        "to": "2026-12-29T23:59:00+01:00",
+        "districts": [
+          {
+            "id": "NO",
+            "name": "Novara",
+            "sky": "Foschia",
+            "min": "-1",
+            "max": "5"
+          },
+          {
+            "id": "VB",
+            "name": "Verbania",
+            "sky": "Cielo sereno",
+            "min": "1",
+            "max": "9"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-30T00:00:00+01:00",
+        "to": "2026-12-30T11:59:00+01:00",
+        "districts": [
+          {
+            "id": "NO",
+            "name": "Novara",
+            "sky": "Nebbia",
+            "min": "3",
+            "max": "6"
+          },
+          {
+            "id": "VB",
+            "name": "Verbania",
+            "sky": "Nuvoloso",
+            "min": "3",
+            "max": "8"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-30T12:00:00+01:00",
+        "to": "2026-12-30T23:59:00+01:00",
+        "districts": [
+          {
+            "id": "NO",
+            "name": "Novara",
+            "sky": "Pioggia debole",
+            "min": "3",
+            "max": "6"
+          },
+          {
+            "id": "VB",
+            "name": "Verbania",
+            "sky": "Pioggia debole",
+            "min": "3",
+            "max": "8"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-31T00:00:00+01:00",
+        "to": "2026-12-31T11:59:00+01:00",
+        "districts": [
+          {
+            "id": "NO",
+            "name": "Novara",
+            "sky": "Molto nuvoloso",
+            "min": "3",
+            "max": "7"
+          },
+          {
+            "id": "VB",
+            "name": "Verbania",
+            "sky": "Pioggia debole",
+            "min": "3",
+            "max": "8"
+          }
+        ]
+      },
+      {
+        "from": "2026-12-31T12:00:00+01:00",
+        "to": "2026-12-31T23:59:00+01:00",
+        "districts": [
+          {
+            "id": "NO",
+            "name": "Novara",
+            "sky": "Parzialmente nuvoloso",
+            "min": "3",
+            "max": "7"
+          },
+          {
+            "id": "VB",
+            "name": "Verbania",
+            "sky": "Parzialmente nuvoloso",
+            "min": "3",
+            "max": "8"
+          }
+        ]
+      }
+    ]
+  },
+  "alerts": {
+    "source": "https://www.arpa.piemonte.it/export/xmlcap/allerta.xml",
+    "identifier": "376/2026",
+    "sent": "2026-12-28T10:49:36+00:00",
+    "onset": "2026-12-28T12:00:00+00:00",
+    "expires": "2026-12-29T23:00:00+00:00",
+    "zones": [
+      {
+        "id": "Piem-A",
+        "label": "Zona A · Toce",
+        "area": "Novara e Verbano-Cusio-Ossola",
+        "event": "VERDE",
+        "effects": "-",
+        "highest": "VERDE",
+        "risks": [
+          {
+            "risk": "IDROGEOLOGICO",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "IDRAULICO",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "TEMPORALI",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "NEVE",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "VALANGHE",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          }
+        ]
+      },
+      {
+        "id": "Piem-I",
+        "label": "Zona I · Pianura settentrionale",
+        "area": "Novara",
+        "event": "VERDE",
+        "effects": "-",
+        "highest": "VERDE",
+        "risks": [
+          {
+            "risk": "IDROGEOLOGICO",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "IDRAULICO",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "TEMPORALI",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "NEVE",
+            "today": "VERDE",
+            "tomorrow": "VERDE"
+          },
+          {
+            "risk": "VALANGHE",
+            "today": "BIANCO",
+            "tomorrow": "BIANCO"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -3,7 +3,8 @@ import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
-import { comuneSocioLabel, eventBucket, loadAll, listedEvents, socioComune, type ContentItem } from "../../lib/archive";
+import DirectLink from "../../components/DirectLink.astro";
+import { bookingFor, bookingPageUrl, comuneSocioLabel, eventBucket, loadAll, listedEvents, socioComune, socioForWebsite, type ContentItem } from "../../lib/archive";
 import { safeHtml } from "../../lib/html";
 import "../../styles/global.css";
 import "../../styles/portal.css";
@@ -15,6 +16,9 @@ export function getStaticPaths() {
     "/it/eventi",
     "/it/esplora",
     "/it/esperienze",
+    "/it/esperienze/enogastronomia",
+    "/it/esperienze/escursioni-a-piedi",
+    "/it/esperienze/escursioni-a-due-ruote",
     "/it/ospitalita",
     "/it/webcams",
     "/it/scegli",
@@ -38,6 +42,9 @@ const alternatives = bucket === "expired" || bucket === "recent"
   ? listedEvents().filter((event) => event.uuid !== item.uuid).slice(0, 3)
   : [];
 const official = item.path ? `https://www.distrettolaghi.it${item.path}` : "https://www.distrettolaghi.it/it";
+const websiteSocio = item.website ? socioForWebsite(item.website) : undefined;
+const foundBooking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
+const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
 ---
 <Base title={item.seoTitle || `${item.title} | Distretto dei Laghi`} description={item.seoDescription || item.summary || item.title} canonicalPath={item.path}>
   <SiteHeader />
@@ -54,13 +61,13 @@ const official = item.path ? `https://www.distrettolaghi.it${item.path}` : "http
       {item.image && <img class="detail-image" src={item.image} alt={item.imageAlt || item.title} width="1400" height="800" />}
       <div class="detail-actions">
         <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} aria-pressed="false">Salva nel mio viaggio</button>
-        {item.website && <a class="btn btn-solid" href={item.website} rel="noopener noreferrer">Visita il sito ufficiale</a>}
-        {item.bookingUrl && <a class="btn" href={item.bookingUrl} rel="noopener noreferrer">Prenota direttamente</a>}
+        {item.website && <DirectLink href={item.website} label={item.type === "luogo" ? "Visita sito" : "Visita il sito ufficiale"} socio={websiteSocio?.nome} />}
+        {bookHref && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
         <a class="btn" href={official}>Apri la scheda ufficiale</a>
       </div>
       {item.place && <p><strong>Luogo:</strong> {item.place}</p>}
       {item.comune && <p><strong>Comune:</strong> {item.comune}</p>}
-      {comuneSocio && <p class="socio-note">Nel territorio del Comune socio di {comuneSocioLabel(comuneSocio)}</p>}
+      {comuneSocio && <p class="socio-note">Nel territorio del comune di {comuneSocioLabel(comuneSocio)}</p>}
       {item.organizer && <p><strong>Organizzatore:</strong> {item.organizer}</p>}
       {item.hours && <p><strong>Orari:</strong> {item.hours}</p>}
       {item.phone && <p><strong>Telefono:</strong> {item.phone}</p>}

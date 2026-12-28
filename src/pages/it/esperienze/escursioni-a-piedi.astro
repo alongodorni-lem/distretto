@@ -1,0 +1,29 @@
+---
+import Base from "../../../layouts/Base.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import ContentCard from "../../../components/ContentCard.astro";
+import SeasonSwitch from "../../../components/SeasonSwitch.astro";
+import { loadType } from "../../../lib/archive";
+import "../../../styles/global.css";
+import "../../../styles/portal.css";
+
+const items = loadType("percorso_outdoor").filter((item) => !/bike|mtb|ciclo/i.test(`${item.title} ${item.path}`));
+---
+<Base title="Escursioni a piedi | Distretto dei Laghi" description="Percorsi a piedi, ciaspole e cammini tra laghi e valli." canonicalPath="/it/esperienze/escursioni-a-piedi">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero listing-head">
+      <div>
+        <p class="kicker">A piedi</p>
+        <h1>Escursioni a piedi</h1>
+        <p>Tutti i percorsi della stagione scelta, tra cammini, slow trek e ciaspole.</p>
+      </div>
+      <SeasonSwitch label="Stagione delle escursioni a piedi" />
+    </section>
+    <section class="wrap card-grid" data-season-list>
+      {items.map((item) => <ContentCard item={item} />)}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

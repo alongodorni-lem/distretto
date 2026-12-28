@@ -34,6 +34,9 @@ function applySeason(season, manual) {
     panel.hidden = panel.getAttribute("data-season-panel") !== season;
   });
   if (manual) localStorage.setItem(SEASON_KEY, season);
+  filterSeasonLists();
+  applyExperienceFilters();
+  if (document.querySelector("[data-explore-results]:not([hidden])")) refreshExploreLists(document.querySelector("[data-explore-results]"));
 }
 
 function initSeason() {
@@ -175,6 +178,7 @@ function initChooser() {
 }
 
 function initPreferences() {
+  if (document.querySelector("[data-experience-filters]")) return;
   const list = document.querySelector("[data-prefer-list]");
   if (!list) return;
   const prefs = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
@@ -186,6 +190,7 @@ function initPreferences() {
     const territoryOk = !prefs.where || card.getAttribute("data-territory") === prefs.where;
     const interestOk = !interests.length || interests.some((interest) => cardInterests.includes(interest));
     const show = territoryOk && interestOk;
+    card.toggleAttribute("data-pref-hide", !show);
     card.hidden = !show;
     if (show) visible += 1;
   });
@@ -193,6 +198,213 @@ function initPreferences() {
   note.className = "wrap";
   note.textContent = `${visible} esperienze compatibili con le tue preferenze.`;
   list.before(note);
+}
+
+function cardSeason(card) {
+  const path = (card.getAttribute("data-path") || "").toLowerCase();
+  const title = (card.querySelector("strong")?.textContent || "").toLowerCase();
+  const blob = `${path} ${title}`;
+  const seasons = (card.getAttribute("data-seasons") || "").split(",").filter(Boolean);
+  const winterOnly = seasons.includes("winter") && !seasons.includes("summer") && !seasons.includes("all");
+  const summerOnly = seasons.includes("summer") && !seasons.includes("winter") && !seasons.includes("all");
+  const winterHit = /neve|ciaspol|snow-trek|natale|mercatin|inverno|presepi|neveazzurra|colori dell'autunno/.test(blob);
+  const summerHit = /giardin|soul gardens|ville e giardini|spiaggia|bike|mtb|ciclotur|ciclabil|zipline/.test(blob);
+  if (/ciaspol|snow-trek/.test(path) || (winterHit && !summerHit)) return "winter";
+  if (winterOnly) return "winter";
+  if (summerOnly) return "summer";
+  if (summerHit && !winterHit) return "summer";
+  return "all";
+}
+
+function cardMatchesSeason(card) {
+  const season = document.documentElement.dataset.season || "winter";
+  const itemSeason = cardSeason(card);
+  return itemSeason === "all" || itemSeason === season;
+}
+
+function filterSeasonLists() {
+  document.querySelectorAll("[data-season-list]").forEach((list) => {
+    list.querySelectorAll(":scope > [data-card]").forEach((card) => {
+      const ok = cardMatchesSeason(card);
+      card.toggleAttribute("data-off-season", !ok);
+      if (!ok) card.hidden = true;
+      else if (!card.closest("[data-explore-list]") && !card.hasAttribute("data-pref-hide") && !card.closest("[data-experience-list]")) card.hidden = false;
+    });
+  });
+}
+
+function applyExperienceFilters() {
+  const panel = document.querySelector("[data-experience-filters]");
+  const list = document.querySelector("[data-experience-list]");
+  if (!panel || !list) return;
+  const extraOpen = panel.querySelector("[data-extra-filters]")?.hidden === false;
+  const interests = extraOpen ? [...panel.querySelectorAll('input[name="interest"]:checked')].map((input) => input.value) : [];
+  const where = extraOpen ? (panel.querySelector('input[name="where"]:checked')?.value || "") : "";
+  let visible = 0;
+  list.querySelectorAll(":scope > [data-card]").forEach((card) => {
+    const cardInterests = (card.getAttribute("data-interests") || "").split(",");
+    const seasonOk = cardMatchesSeason(card);
+    const interestOk = !interests.length || interests.some((interest) => cardInterests.includes(interest));
+    const territoryOk = !where || card.getAttribute("data-territory") === where;
+    const show = seasonOk && interestOk && territoryOk;
+    card.hidden = !show;
+    if (show) visible += 1;
+  });
+  const count = panel.querySelector("[data-experience-count]");
+  const seasonLabel = document.documentElement.dataset.season === "summer" ? "Primavera-Estate" : "Autunno-Inverno";
+  if (count) count.textContent = `${visible} esperienze per ${seasonLabel}`;
+}
+
+function initExperienceFilters() {
+  const panel = document.querySelector("[data-experience-filters]");
+  if (!panel) return;
+  const extra = panel.querySelector("[data-extra-filters]");
+  const toggle = panel.querySelector("[data-more-filters]");
+  toggle?.addEventListener("click", () => {
+    const open = extra?.hidden;
+    if (extra) extra.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Nascondi gli altri filtri" : "Aggiungi altri filtri";
+    applyExperienceFilters();
+  });
+  panel.addEventListener("change", () => applyExperienceFilters());
+  panel.querySelector("[data-clear-experience-filters]")?.addEventListener("click", () => {
+    panel.querySelectorAll('input[name="interest"]').forEach((input) => { input.checked = false; });
+    const anywhere = panel.querySelector('input[name="where"][value=""]');
+    if (anywhere) anywhere.checked = true;
+    applyExperienceFilters();
+  });
+  applyExperienceFilters();
+}
+
+const EXPLORE_PREVIEW = 6;
+
+function limitExploreList(list, expanded) {
+  const area = list.closest("[data-explore-results]")?.getAttribute("data-selected-area") || "";
+  const cards = [...list.querySelectorAll(":scope > [data-card]")];
+  const matched = cards.filter((card) => (!area || card.getAttribute("data-area") === area) && cardMatchesSeason(card));
+  cards.forEach((card) => {
+    if ((area && card.getAttribute("data-area") !== area) || !cardMatchesSeason(card)) card.hidden = true;
+  });
+  matched.forEach((card, index) => {
+    card.hidden = !expanded && index >= EXPLORE_PREVIEW;
+  });
+  const more = list.parentElement?.querySelector(":scope > [data-explore-more]");
+  if (more) {
+    more.hidden = expanded || matched.length <= EXPLORE_PREVIEW;
+    more.textContent = "Mostra gli altri";
+  }
+}
+
+function refreshExploreLists(root) {
+  root.querySelectorAll("[data-explore-list]").forEach((list) => {
+    const panel = list.closest("[data-season-panel], [data-flag-panel], [data-explore-results]");
+    if (panel?.hidden) return;
+    limitExploreList(list, list.getAttribute("data-expanded") === "true");
+  });
+}
+
+function initExplore() {
+  const map = document.querySelector("[data-explore-map]");
+  const results = document.querySelector("[data-explore-results]");
+  const highlights = document.querySelector("[data-explore-highlights]");
+  const areaNode = document.querySelector("#explore-areas");
+  if (!map || !results || !highlights || !areaNode) return;
+  const areas = JSON.parse(areaNode.textContent || "[]");
+  const cards = [...results.querySelectorAll("[data-area]")];
+  const title = results.querySelector("[data-explore-title]");
+  const empty = results.querySelector("[data-explore-empty]");
+  const areaList = results.querySelector("[data-explore-list]");
+
+  const showHighlights = () => {
+    highlights.hidden = false;
+    results.hidden = true;
+    map.querySelectorAll("[data-area]").forEach((node) => node.setAttribute("aria-pressed", "false"));
+    refreshExploreLists(highlights);
+  };
+
+  const select = (area) => {
+    const label = areas.find((item) => item.id === area)?.label || "Area";
+    map.querySelectorAll("[data-area]").forEach((node) => {
+      node.setAttribute("aria-pressed", node.getAttribute("data-area") === area ? "true" : "false");
+    });
+    let visible = 0;
+    cards.forEach((card) => {
+      const show = card.getAttribute("data-area") === area && cardMatchesSeason(card);
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (areaList) areaList.setAttribute("data-expanded", "false");
+    highlights.hidden = true;
+    results.hidden = false;
+    results.setAttribute("data-selected-area", area);
+    if (title) title.textContent = label;
+    if (empty) {
+      empty.hidden = false;
+      empty.textContent = visible
+        ? `${visible} ${visible === 1 ? "attrazione" : "attrazioni"}.`
+        : "Nessuna attrazione trovata per quest'area.";
+    }
+    refreshExploreLists(results);
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  map.addEventListener("click", (event) => {
+    const target = event.target.closest("[data-area]");
+    if (target) select(target.getAttribute("data-area"));
+  });
+  map.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const target = event.target.closest("[data-area]");
+    if (!target) return;
+    event.preventDefault();
+    select(target.getAttribute("data-area"));
+  });
+
+  document.querySelector("[data-explore-back]")?.addEventListener("click", () => {
+    showHighlights();
+    highlights.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.querySelectorAll("[data-explore-more]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const list = button.parentElement?.querySelector("[data-explore-list]");
+      if (!list) return;
+      list.setAttribute("data-expanded", "true");
+      limitExploreList(list, true);
+    });
+  });
+
+  highlights.querySelectorAll("[data-flag]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const flag = button.getAttribute("data-flag");
+      const open = button.getAttribute("aria-pressed") !== "true";
+      highlights.querySelectorAll("[data-flag]").forEach((node) => {
+        node.setAttribute("aria-pressed", open && node.getAttribute("data-flag") === flag ? "true" : "false");
+      });
+      highlights.querySelectorAll("[data-flag-panel]").forEach((panel) => {
+        panel.hidden = !open || panel.getAttribute("data-flag-panel") !== flag;
+        const list = panel.querySelector("[data-explore-list]");
+        if (list) list.setAttribute("data-expanded", "false");
+      });
+      refreshExploreLists(highlights);
+    });
+  });
+
+  document.querySelectorAll("[data-season-set]").forEach((button) => {
+    button.addEventListener("click", () => {
+      highlights.querySelectorAll("[data-explore-list]").forEach((list) => list.setAttribute("data-expanded", "false"));
+      highlights.querySelectorAll("[data-flag]").forEach((node) => node.setAttribute("aria-pressed", "false"));
+      highlights.querySelectorAll("[data-flag-panel]").forEach((panel) => { panel.hidden = true; });
+      refreshExploreLists(highlights);
+      if (!results.hidden) {
+        const area = results.getAttribute("data-selected-area");
+        if (area) select(area);
+      }
+    });
+  });
+
+  showHighlights();
 }
 
 function initSearch() {
@@ -215,4 +427,7 @@ initTripPage();
 initEvents();
 initChooser();
 initPreferences();
+filterSeasonLists();
+initExperienceFilters();
 initSearch();
+initExplore();

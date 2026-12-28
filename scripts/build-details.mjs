@@ -6,7 +6,7 @@ const types = [
   "ricetta", "webcam", "ebook", "article", "page", "categoria", "sottocategoria", "news_media_room",
   "foto_mediaroom", "video_mediaroom", "press_media_room", "monti_e_laghi_today", "amministrazione_trasparente",
 ];
-const reserved = new Set(["/it", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi"]);
+const reserved = new Set(["/it", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi"]);
 
 function esc(value) {
   return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -24,6 +24,27 @@ function romeToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
 
+function siteHost(url) {
+  const value = String(url || "").trim();
+  if (!value) return "";
+  try {
+    const parsed = new URL(value.includes("://") ? value : `https://${value}`);
+    return parsed.hostname.replace(/^www\./i, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+function socioForWebsite(url, soci) {
+  const host = siteHost(url);
+  if (!host) return undefined;
+  return soci.find((socio) => socio.sito && siteHost(socio.sito) === host);
+}
+
+function directLink(href, label, socio) {
+  return `<a class="btn btn-direct${socio ? " btn-socio" : ""}" href="${esc(href)}" rel="noopener noreferrer" aria-label="${esc(label)}">${esc(label)}</a>`;
+}
+
 function bucket(item, today) {
   if (item.type !== "evento" || !item.start || !item.end) return item.type === "evento" ? "undated" : "";
   if (item.start <= today && today <= item.end) return "ongoing";
@@ -36,6 +57,7 @@ function bucket(item, today) {
 const shell = await readFile("dist/it/eventi/index.html", "utf8");
 const css = [...shell.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((match) => match[1]);
 const soci = JSON.parse(await readFile("data/source/soci.json", "utf8"));
+const bookings = JSON.parse(await readFile("src/data/booking.json", "utf8"));
 const today = romeToday();
 let written = 0;
 
@@ -82,12 +104,12 @@ for (const type of types) {
       ${item.image ? `<img class="detail-image" src="${esc(item.image)}" alt="${esc(item.imageAlt || item.title)}" width="1400" height="800">` : ""}
       <div class="detail-actions">
         <button class="heart" type="button" data-heart data-uuid="${esc(item.uuid)}" data-title="${esc(item.title)}" data-path="${esc(item.path)}" data-type="${esc(item.type)}" data-image="${esc(item.image)}">Salva nel mio viaggio</button>
-        ${item.website ? `<a class="btn btn-solid" href="${esc(item.website)}" rel="noopener noreferrer">Visita il sito ufficiale</a>` : ""}
-        ${item.bookingUrl ? `<a class="btn" href="${esc(item.bookingUrl)}" rel="noopener noreferrer">Prenota direttamente</a>` : ""}
+        ${item.website ? directLink(item.website, item.type === "luogo" ? "Visita sito" : "Visita il sito ufficiale", socioForWebsite(item.website, soci)) : ""}
+        ${(() => { const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
         <a class="btn" href="https://www.distrettolaghi.it${esc(item.path)}">Apri la scheda ufficiale</a>
       </div>
       ${item.comune ? `<p><strong>Comune:</strong> ${esc(item.comune)}</p>` : ""}
-      ${comune ? `<p class="socio-note">Nel territorio del Comune socio di ${esc(comune.nome.replace(/^Comune di\s+/i, ""))}</p>` : ""}
+      ${comune ? `<p class="socio-note">Nel territorio del comune di ${esc(comune.nome.replace(/^Comune di\s+/i, ""))}</p>` : ""}
       ${item.organizer ? `<p><strong>Organizzatore:</strong> ${esc(item.organizer)}</p>` : ""}
       <div class="detail-body">${safeHtml(item.bodyHtml)}</div>
     </article>

@@ -3,11 +3,29 @@ import Base from "../../layouts/Base.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import ContentCard from "../../components/ContentCard.astro";
+import SeasonSwitch from "../../components/SeasonSwitch.astro";
 import { loadType } from "../../lib/archive";
 import "../../styles/global.css";
 import "../../styles/portal.css";
 
 const items = [...loadType("ispirazione"), ...loadType("percorso_outdoor"), ...loadType("ricetta"), ...loadType("prodotto_enogastronomico")];
+const interests = [
+  ["camminare", "Camminare"],
+  ["navigare", "Navigare"],
+  ["borghi", "Scoprire borghi"],
+  ["bambini", "Divertirmi con i bambini"],
+  ["natura", "Vivere la natura"],
+  ["sapori", "Scoprire i sapori"],
+  ["relax", "Rilassarmi"],
+  ["sport", "Fare sport"],
+  ["eventi", "Partecipare a eventi"],
+  ["cultura", "Visitare luoghi culturali"],
+  ["panorami", "Ammirare panorami"],
+  ["neve", "Vivere la neve"],
+  ["ville", "Scoprire ville e giardini"],
+  ["acqua", "Fare esperienze sull'acqua"],
+];
+const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli dell'Ossola"];
 ---
 <Base title="Esperienze | Distretto dei Laghi" description="Esperienze, percorsi e sapori del territorio." canonicalPath="/it/esperienze">
   <SiteHeader />
@@ -15,9 +33,38 @@ const items = [...loadType("ispirazione"), ...loadType("percorso_outdoor"), ...l
     <section class="wrap portal-hero">
       <p class="kicker">Ispirazioni</p>
       <h1>Esperienze</h1>
-      <p><a href="/it/scegli">Scegli cosa fare</a> e filtra le proposte in base ai tuoi interessi.</p>
+      <p>Le proposte seguono la stagione scelta. Puoi aggiungere altri filtri quando vuoi.</p>
     </section>
-    <section class="wrap card-grid" data-prefer-list>
+    <section class="wrap experience-filters" data-experience-filters>
+      <div class="filter-primary">
+        <p class="kicker">Filtro</p>
+        <h2>Stagione</h2>
+        <SeasonSwitch label="Stagione delle esperienze" />
+      </div>
+      <button class="btn" type="button" data-more-filters aria-expanded="false" aria-controls="altri-filtri">Aggiungi altri filtri</button>
+      <div id="altri-filtri" class="filter-extra" data-extra-filters hidden>
+        <fieldset>
+          <legend>Cosa ti piacerebbe fare?</legend>
+          <div class="choice-grid">
+            {interests.map(([value, label]) => (
+              <label class="choice"><input type="checkbox" name="interest" value={value} /> {label}</label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dove?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="where" value="" checked /> Ovunque</label>
+            {territories.map((value) => (
+              <label class="choice"><input type="radio" name="where" value={value} /> {value}</label>
+            ))}
+          </div>
+        </fieldset>
+        <button class="btn" type="button" data-clear-experience-filters>Azzera gli altri filtri</button>
+      </div>
+      <p data-experience-count></p>
+    </section>
+    <section class="wrap card-grid" data-season-list data-experience-list>
       {items.map((item) => <ContentCard item={item} />)}
     </section>
   </main>

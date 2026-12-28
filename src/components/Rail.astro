@@ -1,10 +1,15 @@
 ---
+import { socioByName, socioForWebsite } from "../lib/archive";
+import DirectLink from "./DirectLink.astro";
+
 interface Item {
   title: string;
   text: string;
   image: string;
   href: string;
   cta?: string;
+  direct?: boolean;
+  socio?: string;
 }
 interface Props {
   id: string;
@@ -17,18 +22,26 @@ const { id, items, cta = "Scopri", variant = "photo" } = Astro.props;
 <div class="rail-wrap">
   <button class="rail-btn prev" type="button" data-rail={id} data-dir="-1" aria-label="Scorri indietro">‹</button>
   <div class="rail" id={id}>
-    {items.map((item) => (
-      <a class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]} href={item.href}>
-        <span class="card-media">
-          <img src={item.image} alt={item.title} width="720" height="480" loading="lazy" />
-        </span>
-        <div class="card-body">
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-          <span class="more">{item.cta ?? cta}</span>
-        </div>
-      </a>
-    ))}
+    {items.map((item) => {
+      const label = item.cta ?? cta;
+      const socio = (item.socio && socioByName(item.socio)?.nome) || socioForWebsite(item.href)?.nome;
+      return (
+        <article class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]}>
+          <a class="card-media" href={item.href} tabindex="-1" aria-hidden="true">
+            <img src={item.image} alt="" width="720" height="480" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <h3><a href={item.href}>{item.title}</a></h3>
+            <p>{item.text}</p>
+            {item.direct ? (
+              <DirectLink href={item.href} label={label} socio={socio} />
+            ) : (
+              <a class="btn btn-card" href={item.href}>{label}</a>
+            )}
+          </div>
+        </article>
+      );
+    })}
   </div>
   <button class="rail-btn next" type="button" data-rail={id} data-dir="1" aria-label="Scorri avanti">›</button>
 </div>

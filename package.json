@@ -14,7 +14,8 @@
     "drupal:report": "node scripts/drupal/report.mjs",
     "test:events": "node scripts/test-events.mjs",
     "test:soci": "node data/source/verifica.mjs",
-    "admin": "node scripts/admin-server.mjs"
+    "admin": "node scripts/admin-server.mjs",
+    "bollettini": "node scripts/refresh-bollettini.mjs"
   },
   "dependencies": {
     "astro": "^5.16.6"

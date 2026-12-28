@@ -1,0 +1,38 @@
+---
+import Base from "../../../layouts/Base.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import ContentCard from "../../../components/ContentCard.astro";
+import { loadByPath, loadType } from "../../../lib/archive";
+import "../../../styles/global.css";
+import "../../../styles/portal.css";
+
+const section = loadByPath("/it/esperienze/enogastronomia");
+const products = loadType("prodotto_enogastronomico");
+const recipes = loadType("ricetta");
+const title = section?.seoTitle || "Enogastronomia | Distretto dei Laghi";
+const description = section?.seoDescription || section?.summary || "Prodotti tipici e ricette del Distretto Turistico dei Laghi.";
+---
+<Base title={title} description={description} canonicalPath="/it/esperienze/enogastronomia">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Sapori del territorio</p>
+      <h1>Enogastronomia</h1>
+      <p>{section?.summary || "Prodotti tipici e ricette tra laghi e valli."}</p>
+    </section>
+    <section class="wrap food-block">
+      <h2>Prodotti tipici</h2>
+      <div class="card-grid">
+        {products.map((item) => <ContentCard item={item} />)}
+      </div>
+    </section>
+    <section class="wrap food-block">
+      <h2>Ricette</h2>
+      <div class="card-grid">
+        {recipes.map((item) => <ContentCard item={item} />)}
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

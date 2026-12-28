@@ -1,20 +1,31 @@
 ---
 import type { ContentItem } from "../lib/archive";
-import { comuneSocioLabel, socioComune } from "../lib/archive";
+import { bookingFor, bookingPageUrl, comuneSocioLabel, socioComune, socioForWebsite } from "../lib/archive";
+import DirectLink from "./DirectLink.astro";
 
 interface Props {
   item: ContentItem;
+  hideVisit?: boolean;
+  area?: string;
+  heading?: string;
+  reason?: string;
 }
-const { item } = Astro.props;
+const { item, hideVisit = false, area = "", heading = "", reason = "" } = Astro.props;
 const comuneSocio = socioComune(item.comune);
+const booking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
+const visitHref = item.website || booking?.bookingUrl || "";
+const websiteSocio = visitHref ? socioForWebsite(visitHref) : undefined;
+const attractorSocio = Boolean(item.website && socioForWebsite(item.website));
+const bookHref = bookingPageUrl(item.bookingUrl, booking?.bookingUrl);
 const dateLabel = item.type === "evento" && item.start
   ? item.start === item.end
     ? item.start
     : `${item.start} – ${item.end}`
   : item.territory || item.comune;
+const showVisit = item.type === "luogo" ? Boolean(visitHref) : !hideVisit && Boolean(item.website);
 ---
 <article
-  class="content-card"
+  class:list={["content-card", attractorSocio && "is-socio"]}
   data-card
   data-uuid={item.uuid}
   data-type={item.type}
@@ -23,16 +34,21 @@ const dateLabel = item.type === "evento" && item.start
   data-territory={item.territory}
   data-interests={item.interests.join(",")}
   data-seasons={item.seasons.join(",")}
+  data-path={item.path}
   data-comune={item.comune}
+  data-area={area || undefined}
+  data-socio={socioComune(item.comune) ? "true" : undefined}
 >
   <a class="content-card-link" href={item.path || "#"}>
     {item.image ? <img src={item.image} alt={item.imageAlt || item.title} width="720" height="480" loading="lazy" /> : <span class="content-card-fallback"></span>}
     <span class="content-card-body">
       <span class="content-card-meta">{dateLabel}</span>
-      <strong>{item.title}</strong>
-      {item.summary && <span>{item.summary}</span>}
-      {comuneSocio && <span class="socio-note">Nel territorio del Comune socio di {comuneSocioLabel(comuneSocio)}</span>}
+      <strong>{heading || item.title}</strong>
+      {reason ? <span class="highlight-reason">{reason}</span> : item.summary && <span>{item.summary}</span>}
+      {comuneSocio && <span class="socio-note">Nel territorio del comune di {comuneSocioLabel(comuneSocio)}</span>}
     </span>
   </a>
+  {showVisit && visitHref && <DirectLink href={visitHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}
+  {bookHref && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
   <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} aria-pressed="false" aria-label={`Salva ${item.title} nel mio viaggio`}>♡</button>
 </article>

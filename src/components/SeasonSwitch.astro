@@ -1,0 +1,10 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = "Stagione" } = Astro.props;
+---
+<div class="season-switch explore-season" role="group" aria-label={label}>
+  <button type="button" data-season-set="winter">Autunno-Inverno</button>
+  <button type="button" data-season-set="summer">Primavera-Estate</button>
+</div>

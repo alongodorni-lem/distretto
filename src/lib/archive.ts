@@ -1,5 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import bookingData from "../data/booking.json";
+
+export interface BookingInfo {
+  visitUrl: string;
+  bookingUrl: string;
+  bookingEmail: string;
+}
 
 export interface ContentItem {
   uuid: string;
@@ -105,6 +112,41 @@ export function socioComune(comune: string, soci = loadSoci()) {
 export function comuneSocioLabel(socio?: Socio) {
   if (!socio) return "";
   return socio.nome.replace(/^Comune di\s+/i, "");
+}
+
+export function bookingFor(uuid: string): BookingInfo | undefined {
+  return (bookingData as Record<string, BookingInfo>)[uuid];
+}
+
+export function bookingPageUrl(...candidates: Array<string | undefined>) {
+  for (const value of candidates) {
+    const href = String(value || "").trim();
+    if (/^https?:\/\//i.test(href)) return href;
+  }
+  return "";
+}
+
+export function siteHost(url: string) {
+  const value = url.trim();
+  if (!value) return "";
+  try {
+    const parsed = new URL(value.includes("://") ? value : `https://${value}`);
+    return parsed.hostname.replace(/^www\./i, "").toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+export function socioForWebsite(url: string, soci = loadSoci()) {
+  const host = siteHost(url);
+  if (!host) return undefined;
+  return soci.find((socio) => socio.sito && siteHost(socio.sito) === host);
+}
+
+export function socioByName(nome: string, soci = loadSoci()) {
+  const needle = nome.trim().toLowerCase();
+  if (!needle) return undefined;
+  return soci.find((socio) => socio.nome.trim().toLowerCase() === needle);
 }
 
 export function romeToday() {

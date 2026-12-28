@@ -2,7 +2,7 @@ services:
   - type: web
     name: distretto
     runtime: static
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci && npm run drupal:import && (npm run bollettini || true) && npm run build
     staticPublishPath: dist
     headers:
       - path: /*
@@ -11,7 +11,19 @@ services:
       - path: /ddl/*
         name: Cache-Control
         value: no-store
+      - path: /neveitalia/*
+        name: Cache-Control
+        value: no-store
+      - path: /arpa/*
+        name: Cache-Control
+        value: no-store
     routes:
       - type: rewrite
         source: /ddl/*
         destination: https://www.distrettolaghi.it/*
+      - type: rewrite
+        source: /neveitalia/*
+        destination: https://www.neveitalia.it/*
+      - type: rewrite
+        source: /arpa/*
+        destination: https://www.arpa.piemonte.it/*

@@ -1,0 +1,40 @@
+---
+import { EXPLORE_AREAS } from "../lib/explore";
+import map from "../data/explore-map.json";
+
+const fills: Record<string, string> = {
+  ossola: "#c5d2bc",
+  maggiore: "#7eafc2",
+  mergozzo: "#9ec9b8",
+  orta: "#8ebfd0",
+  mottarone: "#b7c49a",
+  vergante: "#d5d0b0",
+};
+
+const labelAt: Record<string, { x: number; y: number; text: string }> = {
+  ossola: { x: 430, y: 300, text: "Ossola" },
+  mergozzo: { x: 418, y: 486, text: "Mergozzo" },
+  orta: { x: 455, y: 610, text: "Orta" },
+  mottarone: { x: 620, y: 545, text: "Mottarone" },
+  vergante: { x: 640, y: 640, text: "Vergante" },
+  maggiore: { x: 710, y: 455, text: "Maggiore" },
+};
+---
+<div class="explore-map" data-explore-map>
+  <svg viewBox={`0 0 ${map.width} ${map.height}`} role="img" aria-label="Cartina del Distretto: provincia del VCO e comuni del Novarese, con le zone cliccabili">
+    <rect width={map.width} height={map.height} rx="28" fill="#d7e6ee"></rect>
+    {EXPLORE_AREAS.map((area) => (
+      <g class="explore-area" data-area={area.id} tabindex="0" role="button" aria-pressed="false" aria-label={area.label}>
+        {map.comuni.filter((comune) => comune.zone === area.id).map((comune) => (
+          <path d={comune.d} fill={fills[area.id]}></path>
+        ))}
+        <text x={labelAt[area.id].x} y={labelAt[area.id].y}>{labelAt[area.id].text}</text>
+      </g>
+    ))}
+  </svg>
+  <div class="explore-areas" role="group" aria-label="Zone del territorio">
+    {EXPLORE_AREAS.map((area) => (
+      <button type="button" data-area={area.id} aria-pressed="false">{area.label}</button>
+    ))}
+  </div>
+</div>
