@@ -20,7 +20,6 @@ interface Props {
 const { item, hideVisit = false, area = "", heading = "", reason = "", highlightWinter = 0, highlightSummer = 0, hidden = false, hideBook = false, meta = "", loading = "lazy" } = Astro.props;
 const booking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const visitHref = portalHref(item.website || booking?.bookingUrl || "");
-const websiteSocio = visitHref && !visitHref.startsWith("/") ? operatorSocio(socioForWebsite(visitHref)) : undefined;
 const attractorSocio = Boolean(item.website && operatorSocio(socioForWebsite(item.website)));
 const bookHref = item.type === "struttura" || hideBook ? "" : bookingPageUrl(item.bookingUrl, booking?.bookingUrl);
 const dateLabel = meta || (item.type === "evento" && item.start
@@ -63,7 +62,7 @@ const hasGeo = Number.isFinite(geoLat) && Number.isFinite(geoLng) && !(geoLat ==
       {reason ? <span class="highlight-reason">{reason}</span> : item.summary && <span>{item.summary}</span>}
     </span>
   </a>
-  {showVisit && visitHref && <DirectLink href={visitHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}
+  {showVisit && visitHref && <DirectLink href={visitHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} />}
   {bookHref && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
   <button class="heart" type="button" data-heart data-uuid={item.uuid} data-title={item.title} data-path={item.path} data-type={item.type} data-image={item.image} data-start={item.start} data-end={item.end} data-territory={item.territory} data-comune={item.comune} data-lat={hasGeo ? String(geoLat) : undefined} data-lng={hasGeo ? String(geoLng) : undefined} aria-pressed="false" aria-label={`Salva ${item.title} nel mio viaggio`}>
     <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>

@@ -33,7 +33,7 @@ const description =
         <source media="(max-width: 899px)" srcset="/hero-isole-di-luce-mobile.jpg" width="1920" height="1180" />
         <img
           src="/hero-isole-di-luce.jpg"
-          alt="Isole di Luce sul Lago Maggiore: Isola dei Pescatori e Isola Bella"
+          alt="Isole di Luce sul Lago Maggiore: Isola Bella e Isola dei Pescatori"
           width="1920"
           height="1180"
         />
@@ -143,6 +143,7 @@ const description =
         <span class="kicker">Condizioni sulle piste</span>
         <span class="bulletin-title">Bollettino neve</span>
         <span class="lead">Sintesi aggiornata da Neveitalia per le stazioni del territorio.</span>
+        <span class="bulletin-updated" data-snow-updated></span>
       </summary>
       <div class="snow-grid" data-snow-grid>
         <p>Aggiornamento in corso</p>
@@ -327,6 +328,7 @@ const description =
         <span class="kicker">Arpa Piemonte</span>
         <span class="bulletin-title">Bollettino meteo</span>
         <span class="lead">Province di Novara e Verbania, con le eventuali allerte.</span>
+        <span class="bulletin-updated" data-arpa-updated></span>
       </summary>
       <div class="arpa-grid" data-arpa-grid>
         <p>Aggiornamento in corso</p>
@@ -459,6 +461,39 @@ const description =
       if (Number.isNaN(date.getTime())) return value;
       return new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }).format(date);
     };
+    const formatBulletinWhen = (value) => {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value;
+      return new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(date);
+    };
+    const formatSnowDate = (value) => {
+      const raw = String(value || "").trim();
+      const match = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+      if (!match) return raw;
+      const year = match[3].length === 2 ? 2000 + Number(match[3]) : Number(match[3]);
+      const date = new Date(Date.UTC(year, Number(match[2]) - 1, Number(match[1])));
+      if (Number.isNaN(date.getTime())) return raw;
+      return new Intl.DateTimeFormat("it-IT", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(date);
+    };
+    const snowDateValue = (value) => {
+      const match = String(value || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/);
+      if (!match) return null;
+      const year = match[3].length === 2 ? 2000 + Number(match[3]) : Number(match[3]);
+      return Date.UTC(year, Number(match[2]) - 1, Number(match[1]));
+    };
+    const snowUpdateLabel = (resorts) => {
+      const stamps = resorts.map((item) => ({ raw: String(item.updated || "").trim(), time: snowDateValue(item.updated) })).filter((item) => item.raw);
+      if (!stamps.length) return "";
+      const parsed = stamps.filter((item) => item.time != null).sort((a, b) => a.time - b.time);
+      if (!parsed.length) {
+        const unique = [...new Set(stamps.map((item) => item.raw))];
+        return unique.length === 1 ? `Data aggiornamento: ${unique[0]}` : `Data aggiornamento: ${unique.join(" – ")}`;
+      }
+      const first = formatSnowDate(parsed[0].raw);
+      const last = formatSnowDate(parsed[parsed.length - 1].raw);
+      return first === last ? `Data aggiornamento: ${first}` : `Data aggiornamento: ${first} – ${last}`;
+    };
     const dayLabel = (value) => {
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return "";
@@ -477,10 +512,10 @@ const description =
         return {
           name,
           status: /aperto/i.test(statusAlt) ? "aperto" : /chiuso/i.test(statusAlt) ? "chiuso" : "n.d.",
-          snowMin: cells[2]?.textContent?.trim() || "",
-          snowMax: cells[3]?.textContent?.trim() || "",
-          lifts: cells[4]?.textContent?.trim() || "",
-          slopes: cells[5]?.textContent?.trim() || "",
+          lifts: cells[2]?.textContent?.trim() || "",
+          slopes: cells[3]?.textContent?.trim() || "",
+          snowMin: cells[4]?.textContent?.trim() || "",
+          snowMax: cells[5]?.textContent?.trim() || "",
           updated: cells[6]?.textContent?.trim() || "",
         };
       }).filter((item) => item.snowMin || item.lifts);
@@ -502,6 +537,8 @@ const description =
       }));
       return {
         identifier: xmlText(xml, "identifier"),
+        sent: xmlText(xml, "sent"),
+        updated: xmlText(xml, "updated"),
         nextUpdate: xmlText(xml, "nextUpdate"),
         summary: xmlText(xml, "synoptic text"),
         forecasts,
@@ -530,6 +567,7 @@ const description =
     const renderSnow = (snow) => {
       const grid = document.querySelector("[data-snow-grid]");
       const meta = document.querySelector("[data-snow-meta]");
+      const updated = document.querySelector("[data-snow-updated]");
       if (!grid) return;
       grid.innerHTML = snow.resorts.map((item) => `
         <article class="snow-card">
@@ -540,7 +578,11 @@ const description =
           <p>Aggiornato il ${escapeHtml(item.updated)}</p>
         </article>
       `).join("");
-      if (meta) meta.textContent = "Fonte: Neveitalia. I dati seguono l'ultimo bollettino pubblicato da ciascuna stazione.";
+      const updateLabel = snowUpdateLabel(snow.resorts || []);
+      if (updated) updated.textContent = updateLabel;
+      if (meta) meta.textContent = updateLabel
+        ? `Fonte: Neveitalia. ${updateLabel}. I dati seguono l'ultimo bollettino pubblicato da ciascuna stazione.`
+        : "Fonte: Neveitalia. I dati seguono l'ultimo bollettino pubblicato da ciascuna stazione.";
     };
     const districtLine = (forecasts, id) => {
       const today = forecasts[0]?.districts.find((item) => item.id === id);
@@ -561,6 +603,10 @@ const description =
       const alertBox = document.querySelector("[data-arpa-alerts]");
       const summary = document.querySelector("[data-arpa-summary]");
       const meta = document.querySelector("[data-arpa-meta]");
+      const updated = document.querySelector("[data-arpa-updated]");
+      const updateStamp = meteo.updated || meteo.sent || "";
+      const updateLabel = updateStamp ? `Data aggiornamento: ${formatBulletinWhen(updateStamp)}` : "";
+      if (updated) updated.textContent = updateLabel;
       if (grid) grid.innerHTML = `${districtLine(meteo.forecasts, "NO")}${districtLine(meteo.forecasts, "VB")}`;
       if (alertBox) {
         alertBox.innerHTML = alerts.zones.map((zone) => {
@@ -574,7 +620,7 @@ const description =
         }).join("");
       }
       if (summary) summary.textContent = briefSummary(meteo.summary || "");
-      if (meta) meta.textContent = `Bollettino ${meteo.identifier || ""} · prossimo aggiornamento ${formatWhen(meteo.nextUpdate)}. Allerta ${alerts.identifier || ""} del ${formatWhen(alerts.sent)}.`;
+      if (meta) meta.textContent = `${updateLabel ? `${updateLabel}. ` : ""}Bollettino ${meteo.identifier || ""} · prossimo aggiornamento ${formatWhen(meteo.nextUpdate)}. Allerta ${alerts.identifier || ""} del ${formatWhen(alerts.sent)}.`;
     };
     const loadBulletins = async () => {
       let snapshot = null;

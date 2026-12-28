@@ -62,25 +62,8 @@ function romeToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
 
-function siteHost(url) {
-  const value = String(url || "").trim();
-  if (!value) return "";
-  try {
-    const parsed = new URL(value.includes("://") ? value : `https://${value}`);
-    return parsed.hostname.replace(/^www\./i, "").toLowerCase();
-  } catch {
-    return "";
-  }
-}
-
-function socioForWebsite(url, soci) {
-  const host = siteHost(url);
-  if (!host) return undefined;
-  return soci.find((socio) => socio.tipo !== "Comune" && socio.sito && siteHost(socio.sito) === host);
-}
-
-function directLink(href, label, socio) {
-  return `<a class="btn btn-direct${socio ? " btn-socio" : ""}" href="${esc(href)}" rel="noopener noreferrer" aria-label="${esc(label)}">${esc(label)}</a>`;
+function directLink(href, label) {
+  return `<a class="btn btn-direct" href="${esc(href)}" rel="noopener noreferrer" aria-label="${esc(label)}">${esc(label)}</a>`;
 }
 
 function bucket(item, today) {
@@ -94,7 +77,6 @@ function bucket(item, today) {
 
 const shell = await readFile("dist/it/eventi/index.html", "utf8");
 const css = [...shell.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((match) => match[1]);
-const soci = JSON.parse(await readFile("data/source/soci.json", "utf8"));
 const bookings = JSON.parse(await readFile("src/data/booking.json", "utf8"));
 const today = romeToday();
 let atMenuItems = [];
@@ -164,7 +146,7 @@ for (const type of types) {
       ${item.image ? `<img class="detail-image" src="${esc(item.image)}" alt="${esc(item.imageAlt || item.title)}" width="1400" height="800">` : ""}
       ${isAt ? "" : `<div class="detail-actions">
         <button class="heart" type="button" data-heart data-uuid="${esc(item.uuid)}" data-title="${esc(item.title)}" data-path="${esc(item.path)}" data-type="${esc(item.type)}" data-image="${esc(item.image)}"${Number.isFinite(Number(item.geo?.lat)) && Number.isFinite(Number(item.geo?.lng)) ? ` data-lat="${esc(item.geo.lat)}" data-lng="${esc(item.geo.lng)}"` : ""} aria-pressed="false"><svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <span data-heart-label>Salva nel mio viaggio</span></button>
-        ${(() => { const href = String(item.website || "").replace(/^https?:\/\/(?:www\.)?distrettolaghi\.it(?=\/|$)/i, "") || ""; const local = href.startsWith("/") ? href : item.website; return local && local !== item.path ? directLink(local, item.type === "luogo" ? "Visita sito" : "Visita il sito", local.startsWith("/") ? undefined : socioForWebsite(item.website, soci)) : ""; })()}
+        ${(() => { const href = String(item.website || "").replace(/^https?:\/\/(?:www\.)?distrettolaghi\.it(?=\/|$)/i, "") || ""; const local = href.startsWith("/") ? href : item.website; return local && local !== item.path ? directLink(local, item.type === "luogo" ? "Visita sito" : "Visita il sito") : ""; })()}
         ${(() => { if (item.type === "struttura") return ""; const found = item.type === "luogo" ? bookings[item.uuid] : null; const href = [item.bookingUrl, found?.bookingUrl].map((value) => String(value || "").trim()).find((value) => /^https?:\/\//i.test(value) && !/distrettolaghi\.it/i.test(value)) || ""; return href ? `<a class="btn btn-book" href="${esc(href)}" rel="noopener noreferrer">PRENOTA</a>` : ""; })()}
       </div>`}
       ${item.comune ? `<p><strong>Comune:</strong> ${esc(item.comune)}</p>` : ""}

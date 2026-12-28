@@ -48,10 +48,10 @@ function parseSnow(html) {
     resorts.push({
       name,
       status,
-      snowMin: decode(cells[2] || "").replace(/<[^>]+>/g, ""),
-      snowMax: decode(cells[3] || "").replace(/<[^>]+>/g, ""),
-      lifts: decode(cells[4] || "").replace(/<[^>]+>/g, ""),
-      slopes: decode(cells[5] || "").replace(/<[^>]+>/g, ""),
+      lifts: decode(cells[2] || "").replace(/<[^>]+>/g, ""),
+      slopes: decode(cells[3] || "").replace(/<[^>]+>/g, ""),
+      snowMin: decode(cells[4] || "").replace(/<[^>]+>/g, ""),
+      snowMax: decode(cells[5] || "").replace(/<[^>]+>/g, ""),
       updated: decode(cells[6] || "").replace(/<[^>]+>/g, ""),
     });
   }

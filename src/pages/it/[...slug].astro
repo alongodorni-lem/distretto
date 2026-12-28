@@ -6,7 +6,7 @@ import ContentCard from "../../components/ContentCard.astro";
 import DirectLink from "../../components/DirectLink.astro";
 import EventGroups from "../../components/EventGroups.astro";
 import AtSidebar from "../../components/AtSidebar.astro";
-import { bookingFor, bookingPageUrl, eventBucket, loadAll, listedEvents, operatorSocio, socioForWebsite, type ContentItem } from "../../lib/archive";
+import { bookingFor, bookingPageUrl, eventBucket, loadAll, listedEvents, type ContentItem } from "../../lib/archive";
 import { isAtPath } from "../../lib/at-menu";
 import { portalHref, safeHtml } from "../../lib/html";
 import "../../styles/global.css";
@@ -44,7 +44,6 @@ const alternatives = bucket === "expired" || bucket === "recent"
   ? listedEvents().filter((event) => event.uuid !== item.uuid).slice(0, 8)
   : [];
 const websiteHref = portalHref(item.website);
-const websiteSocio = websiteHref && !websiteHref.startsWith("/") ? operatorSocio(socioForWebsite(websiteHref)) : undefined;
 const foundBooking = item.type === "luogo" ? bookingFor(item.uuid) : undefined;
 const bookHref = bookingPageUrl(item.bookingUrl, foundBooking?.bookingUrl);
 const geoLat = Number(item.geo?.lat);
@@ -72,7 +71,7 @@ const isAt = item.type === "amministrazione_trasparente" || isAtPath(item.path);
           <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span data-heart-label>Salva nel mio viaggio</span>
         </button>
-        {websiteHref && websiteHref !== item.path && <DirectLink href={websiteHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} socio={websiteSocio?.nome} />}
+        {websiteHref && websiteHref !== item.path && <DirectLink href={websiteHref} label={item.type === "luogo" ? "Visita sito" : "Visita il sito"} />}
         {bookHref && item.type !== "struttura" && <a class="btn btn-book" href={bookHref} rel="noopener noreferrer">PRENOTA</a>}
       </div>
       )}

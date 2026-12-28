@@ -1,5 +1,4 @@
 ---
-import { operatorSocio, socioByName, socioForWebsite } from "../lib/archive";
 import DirectLink from "./DirectLink.astro";
 
 interface Item {
@@ -24,7 +23,6 @@ const { id, items, cta = "Scopri", variant = "photo" } = Astro.props;
   <div class="rail" id={id}>
     {items.map((item) => {
       const label = item.cta ?? cta;
-      const socio = operatorSocio((item.socio && socioByName(item.socio)) || socioForWebsite(item.href))?.nome;
       return (
         <article class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]}>
           <a class="card-media" href={item.href} tabindex="-1" aria-hidden="true">
@@ -34,7 +32,7 @@ const { id, items, cta = "Scopri", variant = "photo" } = Astro.props;
             <h3><a href={item.href}>{item.title}</a></h3>
             <p>{item.text}</p>
             {item.direct ? (
-              <DirectLink href={item.href} label={label} socio={socio} />
+              <DirectLink href={item.href} label={label} />
             ) : (
               <a class="btn btn-card" href={item.href}>{label}</a>
             )}

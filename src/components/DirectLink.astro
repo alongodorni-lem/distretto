@@ -2,12 +2,11 @@
 interface Props {
   href: string;
   label: string;
-  socio?: string;
 }
-const { href, label, socio } = Astro.props;
+const { href, label } = Astro.props;
 ---
 <a
-  class:list={["btn", "btn-direct", socio && "btn-socio"]}
+  class="btn btn-direct"
   href={href}
   rel="noopener noreferrer"
   aria-label={label}

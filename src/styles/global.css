@@ -74,6 +74,17 @@ a { color: inherit; }
   object-fit: cover;
   object-position: center 38%;
 }
+[data-season-panel="winter"] .hero img {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center top;
+}
+[data-season-panel="winter"] .hero-badge {
+  position: static;
+  display: inline-block;
+  margin: 0.75rem 1rem 0;
+}
 .hero-badge {
   position: absolute;
   left: max(1rem, calc((100% - var(--max)) / 2));
@@ -260,20 +271,8 @@ a { color: inherit; }
   color: var(--ink);
   border-color: #fff;
 }
-.btn-socio,
-.card-photo .btn-socio,
-.card-poster .btn-socio,
-.section-dark .btn-socio,
-.section-festive .btn-socio {
-  background: #c9922e;
-  color: #1a1408;
-  border-color: #f0c878;
-  font-weight: 750;
-  min-height: 46px;
-  box-shadow: 0 0 0 3px rgba(201, 146, 46, 0.38);
-}
-.btn-direct:focus-visible, .btn-card:focus-visible, .btn-socio:focus-visible {
-  outline: 3px solid #f0c878;
+.btn-direct:focus-visible, .btn-card:focus-visible {
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -573,6 +572,8 @@ a { color: inherit; }
 .snow-report[open] > summary::after,
 .arpa-report[open] > summary::after { content: "Chiudi"; }
 .bulletin-title { display: block; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 650; line-height: 1.1; }
+.bulletin-updated { display: block; margin-top: 0.15rem; color: var(--ink); font-size: 0.95rem; font-weight: 650; }
+.bulletin-updated:empty { display: none; }
 .snow-grid, .arpa-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
