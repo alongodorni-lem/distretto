@@ -46,8 +46,8 @@ body:not(:has(.hero)) .site-header { background: var(--ink); }
 .filter-primary .season-switch button { color: #fff; min-height: 42px; padding: 0 1rem; font-size: 0.92rem; }
 .filter-primary .season-switch button[aria-pressed="true"] { background: #fff; color: #111e29; }
 .filter-extra { display: grid; gap: 1rem; }
-.filter-extra fieldset { border: 0; margin: 0; padding: 0; }
-.filter-extra legend { font-weight: 650; margin-bottom: 0.5rem; }
+.filter-extra fieldset, .filter-interests { border: 0; margin: 0; padding: 0; }
+.filter-extra legend, .filter-interests legend { font-weight: 650; margin-bottom: 0.5rem; }
 .experience-filters [data-experience-count] { margin: 0; color: var(--muted); }
 .experience-filters .choice { background: #f4f7f8; border: 1px solid #d5dbe1; }
 .experience-filters .btn { justify-self: start; }
@@ -165,6 +165,16 @@ html[data-season="summer"] .hero img { object-position: center 42%; }
   .season-switch { max-width: 100%; flex-wrap: wrap; }
   .season-switch button { font-size: 0.72rem; padding: 0 0.5rem; }
   .filter-primary .season-switch button { font-size: 0.86rem; padding: 0 0.8rem; }
+  .experience-filters { gap: 0.7rem; padding: 0.8rem 0.85rem 0.9rem; }
+  .filter-interests legend { font-size: 0.78rem; margin-bottom: 0.35rem; }
+  .filter-interests .choice-grid { gap: 0.28rem; }
+  .filter-interests .choice {
+    gap: 0.22rem;
+    padding: 0.16rem 0.42rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+  .filter-interests .choice input { width: 0.72rem; height: 0.72rem; margin: 0; }
   .trip-link { white-space: nowrap; }
   .menu-toggle { margin-left: auto; }
   .site-header .logo { max-width: 108px; height: auto; }

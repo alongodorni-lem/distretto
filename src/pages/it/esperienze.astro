@@ -34,7 +34,7 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
     <section class="wrap portal-hero">
       <p class="kicker">Ispirazioni</p>
       <h1>Esperienze</h1>
-      <p>In evidenza ci sono gli highlights della stagione. Puoi espandere l'elenco e aggiungere altri filtri.</p>
+      <p>In evidenza ci sono gli highlights della stagione. Puoi scegliere cosa ti piace, espandere l'elenco e aggiungere altri filtri.</p>
     </section>
     <section class="wrap experience-filters" data-experience-filters>
       <div class="filter-primary">
@@ -42,16 +42,16 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
         <h2>Stagione</h2>
         <SeasonSwitch label="Stagione delle esperienze" />
       </div>
+      <fieldset class="filter-interests">
+        <legend>Cosa ti piacerebbe fare?</legend>
+        <div class="choice-grid">
+          {interests.map(([value, label]) => (
+            <label class="choice"><input type="checkbox" name="interest" value={value} /> {label}</label>
+          ))}
+        </div>
+      </fieldset>
       <button class="btn" type="button" data-more-filters aria-expanded="false" aria-controls="altri-filtri">Aggiungi altri filtri</button>
       <div id="altri-filtri" class="filter-extra" data-extra-filters hidden>
-        <fieldset>
-          <legend>Cosa ti piacerebbe fare?</legend>
-          <div class="choice-grid">
-            {interests.map(([value, label]) => (
-              <label class="choice"><input type="checkbox" name="interest" value={value} /> {label}</label>
-            ))}
-          </div>
-        </fieldset>
         <fieldset>
           <legend>Dove?</legend>
           <div class="choice-grid">

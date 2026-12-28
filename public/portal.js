@@ -283,10 +283,11 @@ function applyExperienceFilters() {
   const list = document.querySelector("[data-experience-list]");
   if (!panel || !list) return;
   const extraOpen = panel.querySelector("[data-extra-filters]")?.hidden === false;
-  const interests = extraOpen ? [...panel.querySelectorAll('input[name="interest"]:checked')].map((input) => input.value) : [];
+  const interests = [...panel.querySelectorAll('input[name="interest"]:checked')].map((input) => input.value);
   const where = extraOpen ? (panel.querySelector('input[name="where"]:checked')?.value || "") : "";
-  const showAll = list.getAttribute("data-show-all") === "true" || extraOpen;
-  const expanded = list.getAttribute("data-expanded") === "true" || extraOpen;
+  const interestActive = interests.length > 0;
+  const showAll = list.getAttribute("data-show-all") === "true" || extraOpen || interestActive;
+  const expanded = list.getAttribute("data-expanded") === "true" || extraOpen || interestActive;
   const season = document.documentElement.dataset.season || "winter";
   const cards = [...list.querySelectorAll(":scope > [data-card]")];
   const matched = cards.filter((card) => {
@@ -313,7 +314,7 @@ function applyExperienceFilters() {
     more.hidden = expanded || matched.length <= EXPERIENCE_PREVIEW;
     more.textContent = "Mostra gli altri";
   }
-  if (all) all.hidden = extraOpen || showAll || (!expanded && matched.length > EXPERIENCE_PREVIEW);
+  if (all) all.hidden = extraOpen || interestActive || showAll || (!expanded && matched.length > EXPERIENCE_PREVIEW);
   const count = panel.querySelector("[data-experience-count]");
   const seasonLabel = season === "summer" ? "Primavera-Estate" : "Autunno-Inverno";
   if (count) {
@@ -328,6 +329,11 @@ function initExperienceFilters() {
   if (!panel) return;
   const extra = panel.querySelector("[data-extra-filters]");
   const toggle = panel.querySelector("[data-more-filters]");
+  const saved = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
+  (saved.interests || []).forEach((value) => {
+    const input = panel.querySelector(`input[name="interest"][value="${value}"]`);
+    if (input) input.checked = true;
+  });
   toggle?.addEventListener("click", () => {
     const open = extra?.hidden;
     if (extra) extra.hidden = !open;
