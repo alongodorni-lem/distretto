@@ -1,0 +1,160 @@
+---
+import Base from "../layouts/Base.astro";
+import Rail from "../components/Rail.astro";
+import { christmas, inspirations, intents, nav, newyear, official, partners, snowtreks, stations } from "../data/home";
+import "../styles/global.css";
+
+const title = "Lago Maggiore, Orta e Ossola d'inverno | Distretto dei Laghi";
+const description =
+  "Anteprima turistica: Isole di Luce, neve, ciaspole, mercatini, terme ed eventi tra i laghi e le valli dell'Ossola.";
+---
+<Base title={title} description={description}>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href={official + "/it"} aria-label="Distretto Turistico dei Laghi">
+        <img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32" />
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="nav" id="menu" aria-label="Sezioni del sito ufficiale">
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section
+      class="hero"
+      style="background-image:url('https://www.distrettolaghi.it/sites/default/files/styles/full_width_image/public/slides/generica2_0.jpg?itok=KBxysyZ1')"
+    >
+      <div class="hero-copy">
+        <p class="kicker">Isole di Luce · fino al 10 gennaio 2027</p>
+        <h1>L'inverno si accende tra lago e montagna</h1>
+        <p>Dal 4 dicembre, ogni sera, il Golfo Borromeo e il Lago d'Orta. Poi neve, presepi, terme e feste di fine anno.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href={official + "/it/isolediluce2026"}>Scopri Isole di Luce</a>
+          <a class="btn btn-dark" href="#ispirazioni">Scegli cosa fare</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="intents" aria-label="Scelte rapide">
+        {intents.map((item) => (
+          <a class="intent" href={item.href}>
+            <strong>{item.label}</strong>
+            <span>{item.hint}</span>
+          </a>
+        ))}
+      </nav>
+
+      <section class="section" id="ispirazioni">
+        <h2>Lasciati ispirare</h2>
+        <p class="lead">Tre modi semplici per iniziare: neve, feste, benessere.</p>
+        <div class="inspire">
+          {inspirations.map((item) => (
+            <a href={item.href} style={`background-image:url('${item.image}')`}>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <p>{item.place}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="section" id="neve">
+        <h2>Il Paradiso degli sport invernali</h2>
+        <p class="lead">Le webcam mostrano la neve di oggi. Il pulsante apre il sito della stazione.</p>
+        <Rail id="rail-neve" items={stations} cta="Sito della stazione" />
+        <div class="section-actions">
+          <a class="btn btn-solid" href={official + "/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra"}>Scopri Neveazzurra</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Percorsi snow-trek</h2>
+        <p class="lead">Ciaspolate scelte tra i percorsi Neveazzurra, tra laghi e valli.</p>
+        <Rail id="rail-trek" items={snowtreks} />
+        <div class="section-actions">
+          <a class="btn" href={official + "/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra"}>Vedi tutti</a>
+        </div>
+      </section>
+
+      <section class="section" id="feste">
+        <h2>Appuntamenti natalizi tra laghi e valli</h2>
+        <Rail id="rail-natale" items={christmas} />
+        <div class="section-actions">
+          <a class="btn btn-solid" href={official + "/it/eventi"}>Tutti gli eventi</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Eventi di Capodanno</h2>
+        <Rail id="rail-capodanno" items={newyear} />
+        <div class="section-actions">
+          <a class="btn btn-solid" href={official + "/it/eventi"}>Tutti gli eventi</a>
+        </div>
+      </section>
+
+      <section class="weather">
+        <div>
+          <p class="kicker">Meteo tra laghi e monti</p>
+          <h2>Controlla il cielo prima di partire</h2>
+          <p>Le webcam ufficiali mostrano laghi, paesi e piste.</p>
+        </div>
+        <a class="btn" href={official + "/it/webcams"}>Guarda le webcam</a>
+      </section>
+
+      <section class="newsletter">
+        <div>
+          <h2>Resta aggiornato</h2>
+          <p>Iscriviti alla newsletter sul sito ufficiale: riceverai informazioni di viaggio, novità e suggerimenti.</p>
+        </div>
+        <a class="btn btn-solid" href={official + "/it"}>Iscriviti alla newsletter</a>
+      </section>
+
+      <section class="section partners">
+        <h2>Partner e progetti</h2>
+        <div class="partner-grid">
+          {partners.map((item) => (
+            <a href={item.href} aria-label={item.name}>
+              <img src={item.image} alt={item.name} width="220" height="190" loading="lazy" />
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Distretto Turistico dei Laghi · Corso Italia 26, 28838 Stresa (VB)</p>
+      <p><a href="tel:+39032330416">+39 0323 30416</a> · <a href="mailto:infoturismo@distrettolaghi.it">infoturismo@distrettolaghi.it</a></p>
+      <div class="footer-links">
+        <a href={official + "/it/chi-siamo"}>Chi siamo</a>
+        <a href={official + "/it/contatti"}>Contatti</a>
+        <a href={official + "/it/privacy"}>Privacy</a>
+        <a href={official + "/it"}>Sito ufficiale</a>
+      </div>
+      <p>Anteprima non indicizzata. Schede, eventi e prenotazioni restano su distrettolaghi.it.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#menu");
+    toggle?.addEventListener("click", () => {
+      const open = menu?.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.querySelectorAll(".rail-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const id = button.getAttribute("data-rail");
+        const dir = Number(button.getAttribute("data-dir") || "1");
+        const rail = id ? document.getElementById(id) : null;
+        rail?.scrollBy({ left: dir * Math.min(rail.clientWidth * 0.8, 640), behavior: "smooth" });
+      });
+    });
+  </script>
+</Base>

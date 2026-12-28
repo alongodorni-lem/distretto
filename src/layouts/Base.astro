@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = "https://www.distrettolaghi.it/it";
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "TouristDestination",
+      name: "Distretto Turistico dei Laghi",
+      description,
+      url: canonical,
+      touristType: ["Famiglie", "Sport invernali", "Laghi"],
+      includesAttraction: [
+        { "@type": "LakeBodyOfWater", name: "Lago Maggiore" },
+        { "@type": "LakeBodyOfWater", name: "Lago d'Orta" },
+        { "@type": "LakeBodyOfWater", name: "Lago di Mergozzo" }
+      ]
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Salta al contenuto</a>
+    <slot />
+  </body>
+</html>

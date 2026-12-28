@@ -1,0 +1,31 @@
+---
+interface Item {
+  title: string;
+  text: string;
+  image: string;
+  href: string;
+  cta?: string;
+}
+interface Props {
+  id: string;
+  items: Item[];
+  cta?: string;
+}
+const { id, items, cta = "Scopri" } = Astro.props;
+---
+<div class="rail-wrap">
+  <button class="rail-btn prev" type="button" data-rail={id} data-dir="-1" aria-label="Scorri indietro">‹</button>
+  <div class="rail" id={id}>
+    {items.map((item) => (
+      <a class="card" href={item.href}>
+        <img src={item.image} alt={item.title} width="560" height="352" loading="lazy" />
+        <div class="card-body">
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          <span class="btn">{item.cta ?? cta}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+  <button class="rail-btn next" type="button" data-rail={id} data-dir="1" aria-label="Scorri avanti">›</button>
+</div>
