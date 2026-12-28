@@ -17,16 +17,22 @@ export const professioni: Profession[] = [
     label: "Guida Turistica",
     links: [
       {
+        title: "Guide turistiche - VCO",
+        text: "Elenco della Provincia del Verbano Cusio Ossola.",
+        href: "https://www.provincia.verbano-cusio-ossola.it/wp-content/uploads/2026/06/pt-registro-atl-guide-20-06-2025.pdf",
+        label: "Apri l'elenco",
+      },
+      {
+        title: "Guide turistiche - Novara",
+        text: "Elenco delle guide abilitate per la Provincia di Novara.",
+        href: "https://www.turismonovara.it/it/filedownload?T=12&I=4",
+        label: "Apri l'elenco",
+      },
+      {
         title: "Elenco Nazionale delle Guide Turistiche",
         text: "Consultazione ufficiale del Ministero del Turismo.",
         href: "https://www.ministeroturismo.gov.it/piattaforma-nazionale-delle-guide-turistiche/",
         label: "Apri l'elenco",
-      },
-      {
-        title: "Piattaforma nazionale delle guide turistiche",
-        text: "Verifica iscrizione, specializzazioni e competenze linguistiche.",
-        href: "https://guide-turistiche.ministeroturismo.gov.it/home",
-        label: "Apri la piattaforma",
       },
     ],
   },
