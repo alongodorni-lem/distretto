@@ -152,7 +152,7 @@ export const christmas = [
     title: "Crodo – Presepi sull'Acqua",
     text: "Oltre 70 presepi tra fontane, rii e antichi lavatoi. Fino al 10 gennaio.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/presepi%20sull%27acqua%20CRODO.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/eventi/gallery/Presepi%20sull%27acqua%20-%20Crodo%20%28VB%29%20-%20ph.%20Marco%20Benedetto%20Cerini%20%2823%29.jpg",
     href: `${official}/it/eventi/crodo-presepi-sullacqua-12edizione`,
   },
   {
@@ -166,27 +166,28 @@ export const christmas = [
     title: "Verbania – Natale di Luce",
     text: "Sogno e magia sul Lago Maggiore.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/Magazine%20VB%20Natale%20WEB_page-0001.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/verbania_aerea_archiviodistrettoturisticodeilaghi_7.jpg",
     href: `${official}/it/eventi/verbania-natale-di-luce-sogno-e-magia-dal-27-novembre-al-10-gennaio`,
   },
   {
     title: "Baveno – Natale a Baveno",
     text: "Il momento più magico dell'anno sul Lago Maggiore.",
-    image: "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/BAVENO_generico.jpg",
+    image:
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/baveno_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_10.jpg",
     href: `${official}/it/eventi/baveno-natale-a-baveno-il-momento-piu-magico-dellanno-si-avvicina`,
   },
   {
     title: "Omegna – La magia del Natale",
     text: "Sul Lago d'Orta.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/Natale%20a%20omegna_0.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/gallery/omegna_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_3.jpg",
     href: `${official}/it/eventi/omegna-la-magia-del-natale-2026`,
   },
   {
     title: "Stresa – Mercatini di Natale",
     text: "Mercatini sul lungolago.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/Mercatini%20di%20Natale%20a%20Stresa%202026.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/Stresa_LagoMaggiore_Archivio%20Fotografico%20DTL_Foto%20MB%20Cerini%20%284%29.jpg",
     href: `${official}/it/eventi/stresa-natale-di-luce-i-mercatini-di-natale-sul-lungolago`,
   },
 ];
@@ -229,35 +230,35 @@ export const newyear = [
     title: "Orta – Capodanno 2027",
     text: "Notte di festa sul Lago d'Orta.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/locandina%20Capodanno%20Orta%202026_0.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/gallery/orta_san_giulio_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_43.jpg",
     href: `${official}/it/eventi/orta-san-giulio-capodanno-2027`,
   },
   {
     title: "Arona – 3° Capodanno al Lago",
     text: "Musica e animazione sul lungolago.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/3%C2%B0Edizione%20Capodanno%20al%20Lago%20Arona%2031%20dicembre%202026.JPG",
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/arona_aerea_archiviodistrettoturisticodeilaghi_2.jpg",
     href: `${official}/it/eventi/arona-3deg-capodanno-al-lago`,
   },
   {
     title: "Verbania – Capodanno in piazza",
     text: "Aspettando il 2027 a Pallanza.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/Capodanno-locandina-2027_reference.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/gallery/festival_di_fuochi_d_artificio_pallanza_13_08_2017_ph_marco_benedetto_cerini_16.jpg",
     href: `${official}/it/eventi/verbania-fraz-pallanza-capodanno-in-piazza-aspettando-il-2027`,
   },
   {
     title: "Lesa – Capodanno in piazza",
     text: "Festa in riva al Lago Maggiore.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/CAPODANNO%20A%20LESA.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/lesa_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_16.jpg",
     href: `${official}/it/eventi/lesa-capodanno-in-piazza-2027`,
   },
   {
     title: "Omegna – Silent President",
     text: "Capodanno in cuffia nel Cusio.",
     image:
-      "https://www.distrettolaghi.it/sites/default/files/eventi/copertine/photo-2026-11-22-13-11-20-1.jpg",
+      "https://www.distrettolaghi.it/sites/default/files/luoghi/omegna_lago_d_orta_archivio_fotografico_dtl_ph_susy_mezzanotte_2.jpg",
     href: `${official}/it/eventi/omegna-silent-president-party`,
   },
   {
