@@ -6,6 +6,7 @@ interface Item {
   text: string;
   image: string;
   href: string;
+  visitHref?: string;
   cta?: string;
   direct?: boolean;
   socio?: string;
@@ -15,17 +16,31 @@ interface Props {
   items: Item[];
   cta?: string;
   variant?: "photo" | "poster";
-  linked?: boolean;
 }
-const { id, items, cta = "Scopri", variant = "photo", linked = false } = Astro.props;
+const { id, items, cta = "Scopri", variant = "photo" } = Astro.props;
 ---
 <div class="rail-wrap">
   <button class="rail-btn prev" type="button" data-rail={id} data-dir="-1" aria-label="Scorri indietro">‹</button>
   <div class="rail" id={id}>
     {items.map((item) => {
       const label = item.cta ?? cta;
-      const linkedCard = linked || item.href.startsWith("/it/webcams/");
-      if (linkedCard) {
+      const visitHref = item.visitHref;
+      if (visitHref) {
+        return (
+          <article class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]}>
+            <a class="card-media" href={item.href}>
+              <img src={item.image} alt="" width="720" height="480" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h3><a href={item.href}>{item.title}</a></h3>
+              <p>{item.text}</p>
+              <DirectLink href={visitHref} label="Visita il sito" />
+            </div>
+          </article>
+        );
+      }
+      const webcamCard = item.href.startsWith("/it/webcams/");
+      if (webcamCard) {
         return (
           <a class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]} href={item.href}>
             <span class="card-media">

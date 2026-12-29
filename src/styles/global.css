@@ -271,6 +271,9 @@ a { color: inherit; }
   color: var(--ink);
   border-color: #fff;
 }
+.card-photo .card-body .btn-direct { position: relative; z-index: 2; margin-top: 0.55rem; }
+#rail-neve .card-photo .card-body { pointer-events: none; }
+#rail-neve .card-photo .card-body a { pointer-events: auto; }
 .btn-direct:focus-visible, .btn-card:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;

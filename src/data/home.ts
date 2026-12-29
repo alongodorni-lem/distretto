@@ -124,42 +124,49 @@ export const stations = [
     text: "Neve a 15 minuti da Domodossola.",
     image: "https://webcamdtl.it/domobianca.jpg",
     href: "/it/webcams/domobianca-valle-ossola",
+    visitHref: "https://www.domobianca365.it/",
   },
   {
     title: "San Domenico",
     text: "Piste in Valle Divedro.",
     image: "https://webcamdtl.it/SanDomenico.jpg",
     href: "/it/webcams/san-domenico-ski-valle-divedro",
+    visitHref: "https://www.san-domenico.com/",
   },
   {
     title: "Formazza-Riale",
     text: "Sci di fondo a Riale.",
     image: "https://webcamdtl.it/riale.jpg",
     href: "/it/webcams/riale-centro-fondo-valle-formazza",
+    visitHref: "https://www.centrofondoriale.com/",
   },
   {
     title: "Formazza-San Michele",
     text: "Sci di fondo a San Michele.",
     image: "https://webcamdtl.it/sanmichele.jpg",
     href: "/it/webcams/san-michele-centro-fondo-valle-formazza",
+    visitHref: "https://www.facebook.com/centrofondoformazza/",
   },
   {
     title: "Macugnaga",
     text: "Ai piedi del Monte Rosa.",
     image: "https://webcamdtl.it/macugnaga.jpg",
     href: "/it/webcams/macugnaga-valle-anzasca",
+    visitHref: "https://macugnagamonterosaski.com/",
   },
   {
     title: "Mottarone",
     text: "Tra i due laghi.",
     image: "https://webcamdtl.it/mottarone.jpg",
     href: "/it/webcams/mottarone-vetta",
+    visitHref: "https://www.mottarone.it/",
   },
   {
     title: "Baitina di Druogno",
     text: "Valle Vigezzo.",
     image: "https://webcamdtl.it/baitinavigezzo.jpg",
     href: "/it/webcams/druogno-la-baitina-valle-vigezzo",
+    visitHref: "https://www.baitina.it/",
   },
   {
     title: "Devero",
@@ -167,12 +174,14 @@ export const stations = [
     image:
       "https://www.distrettolaghi.it/sites/default/files/percorsi-outdoor/ciaspolata_20alpe_20devero_archivio_20fotografico_20distretto_20turisico_20dei_20laghi_foto_20di_20marco_20benedetto_20cerini_20_2848_29.jpg",
     href: "/it/esplora/parco-naturale-alpe-veglia-devero",
+    visitHref: "https://www.areeprotetteossola.it/it/",
   },
   {
     title: "Antrona Cheggio",
     text: "Piste blu in Valle Antrona.",
     image: "https://webcamdtl.it/cheggio.jpg",
     href: "/it/webcams/cheggio-valle-antrona",
+    visitHref: "https://www.comune.antronaschieranco.vb.it/it-it/home",
   },
 ];
 
