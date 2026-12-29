@@ -573,6 +573,8 @@ a.card h3 { color: inherit; }
 }
 .snow-report[open] > summary::after,
 .arpa-report[open] > summary::after { content: "Chiudi"; }
+.snow-report:not([open]) > :not(summary),
+.arpa-report:not([open]) > :not(summary) { display: none; }
 .bulletin-title { display: block; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 650; line-height: 1.1; }
 .bulletin-updated { display: block; margin-top: 0.15rem; color: var(--ink); font-size: 0.95rem; font-weight: 650; }
 .bulletin-updated:empty { display: none; }
