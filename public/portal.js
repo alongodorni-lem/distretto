@@ -24,6 +24,10 @@ function readTrip() {
 function writeTrip(items) {
   localStorage.setItem(TRIP_KEY, JSON.stringify(items));
   document.querySelectorAll("[data-trip-count]").forEach((node) => { node.textContent = String(items.length); });
+  const empty = items.length === 0;
+  document.body.classList.toggle("trip-empty", empty);
+  document.body.classList.toggle("trip-has-items", !empty);
+  document.querySelectorAll("[data-trip-empty-hint], [data-trip-empty]").forEach((node) => { node.hidden = !empty; });
 }
 
 function applySeason(season, manual) {
@@ -227,8 +231,10 @@ function renderTripPage() {
   const planBox = document.querySelector("[data-trip-plan]");
   const trip = readTrip();
   const plan = syncPlanWithTrip(trip);
+  const emptyBox = document.querySelector("[data-trip-empty]");
   if (!trip.length) {
-    list.innerHTML = "<p>Non hai ancora salvato nulla.</p>";
+    list.innerHTML = "";
+    if (emptyBox) emptyBox.hidden = false;
     if (actions) actions.hidden = true;
     if (planBox) {
       planBox.hidden = true;
@@ -237,6 +243,7 @@ function renderTripPage() {
     if (downloadBtn) downloadBtn.hidden = true;
     return;
   }
+  if (emptyBox) emptyBox.hidden = true;
   if (actions) actions.hidden = false;
   if (generateBtn) generateBtn.hidden = false;
   if (downloadBtn) downloadBtn.hidden = !plan;
