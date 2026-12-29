@@ -37,7 +37,7 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
               <p>{group.title}</p>
               <div class="choice-grid">
                 {group.subcategories.map((item) => (
-                  <label class="choice"><input type="checkbox" name="category" value={item.title} /> {item.title}</label>
+                  <label class="choice"><input type="checkbox" name="category" value={item.title} autocomplete="off" /> {item.title}</label>
                 ))}
               </div>
             </div>
@@ -49,9 +49,9 @@ const territories = ["Lago Maggiore", "Lago d'Orta", "Lago di Mergozzo", "Valli 
         <fieldset>
           <legend>Dove?</legend>
           <div class="choice-grid">
-            <label class="choice"><input type="radio" name="where" value="" checked /> Ovunque</label>
+            <label class="choice"><input type="radio" name="where" value="" checked autocomplete="off" /> Ovunque</label>
             {territories.map((value) => (
-              <label class="choice"><input type="radio" name="where" value={value} /> {value}</label>
+              <label class="choice"><input type="radio" name="where" value={value} autocomplete="off" /> {value}</label>
             ))}
           </div>
         </fieldset>

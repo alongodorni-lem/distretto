@@ -894,22 +894,24 @@ function initExperienceFilters() {
   if (!panel) return;
   const extra = panel.querySelector("[data-extra-filters]");
   const toggle = panel.querySelector("[data-more-filters]");
-  const saved = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
-  (saved.categories || []).forEach((value) => {
-    panel.querySelectorAll('input[name="category"]').forEach((input) => {
-      if (input.value === value) input.checked = true;
-    });
-  });
-  if (saved.where) {
-    panel.querySelectorAll('input[name="where"]').forEach((input) => {
-      input.checked = input.value === saved.where;
-    });
-    if (extra) extra.hidden = false;
+  const resetExperienceFilters = () => {
+    panel.querySelectorAll('input[name="category"]').forEach((input) => { input.checked = false; });
+    const anywhere = panel.querySelector('input[name="where"][value=""]');
+    if (anywhere) anywhere.checked = true;
+    if (extra) extra.hidden = true;
     if (toggle) {
-      toggle.setAttribute("aria-expanded", "true");
-      toggle.textContent = "Nascondi gli altri filtri";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Aggiungi altri filtri";
     }
-  }
+    localStorage.removeItem(PREF_KEY);
+  };
+  resetExperienceFilters();
+  window.addEventListener("pagehide", resetExperienceFilters);
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    resetExperienceFilters();
+    applyExperienceFilters();
+  });
   toggle?.addEventListener("click", () => {
     const open = extra?.hidden;
     if (extra) extra.hidden = !open;
