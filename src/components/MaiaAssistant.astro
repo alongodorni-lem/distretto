@@ -1,0 +1,42 @@
+---
+---
+<script is:inline>
+  window.MaiaConfig = {
+    apiKey: "maia_live_12181fd5dff1e805d647ed8b9cd005be2c6ac9275f017720",
+  };
+</script>
+<script src="https://api2.maia.chat/widget.js" async></script>
+<script is:inline>
+  function apriChatbotMaia() {
+    var contenitore = document.getElementById("maia-widget-root");
+    if (!contenitore || !contenitore.shadowRoot) return false;
+    var pulsanteLauncher = contenitore.shadowRoot.querySelector(".maia-launcher");
+    if (!pulsanteLauncher) return false;
+    pulsanteLauncher.click();
+    return true;
+  }
+  function collegaChatbot() {
+    document.querySelectorAll("[data-open-chatbot]").forEach(function (btn) {
+      if (btn.dataset.chatbotBound) return;
+      btn.dataset.chatbotBound = "true";
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+        if (!apriChatbotMaia()) {
+          var tentativi = 0;
+          var intervallo = setInterval(function () {
+            tentativi += 1;
+            if (apriChatbotMaia() || tentativi > 20) {
+              clearInterval(intervallo);
+              var status = document.querySelector("[data-chatbot-status]");
+              if (status && !document.getElementById("maia-widget-root")) {
+                status.hidden = false;
+              }
+            }
+          }, 300);
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", collegaChatbot);
+  else collegaChatbot();
+</script>

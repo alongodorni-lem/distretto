@@ -1,5 +1,6 @@
 ---
 import { absoluteUrl, allowIndex, canonicalOrigin, domains, languageFromPath } from "../lib/domains";
+import MaiaAssistant from "../components/MaiaAssistant.astro";
 
 interface Props {
   title: string;
@@ -65,6 +66,7 @@ const ogImage = image || absoluteUrl("/hero-isole-di-luce.jpg", canonicalOrigin(
   <body>
     <a class="skip" href="#contenuto">Salta al contenuto</a>
     <slot />
+    <MaiaAssistant />
     <script src="/portal.js" defer></script>
   </body>
 </html>

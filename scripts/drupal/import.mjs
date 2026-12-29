@@ -4,6 +4,7 @@ import { seasonsFromDrupal, territoryFromNames } from "../lib/classify.mjs";
 import { eventStatus, normalizeRange, romeToday } from "../lib/event-rules.mjs";
 import { drupalOrigin, paginate } from "./client.mjs";
 import { CONTENT_TYPES, queryFor } from "./fields.mjs";
+import { decodeHtmlEntities } from "../lib/html-entities.mjs";
 
 const root = path.resolve("data/archive");
 const args = new Set(process.argv.slice(2));
@@ -20,10 +21,10 @@ function valueOf(flag) {
 }
 
 function stripHtml(html) {
-  return String(html || "")
+  return decodeHtmlEntities(String(html || "")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
+    .replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -63,7 +64,7 @@ function relatedNames(rel, included) {
   const data = rel?.data;
   const list = Array.isArray(data) ? data : data ? [data] : [];
   return list
-    .map((ref) => included.get(ref.id)?.attributes?.name)
+    .map((ref) => decodeHtmlEntities(included.get(ref.id)?.attributes?.name || ""))
     .filter(Boolean);
 }
 
@@ -73,7 +74,7 @@ function relatedLabels(rel, included) {
   return list
     .map((ref) => {
       const attrs = included.get(ref.id)?.attributes || {};
-      return attrs.name || attrs.title || "";
+      return decodeHtmlEntities(attrs.name || attrs.title || "");
     })
     .filter(Boolean);
 }
@@ -92,7 +93,7 @@ function relatedFiles(rel, included) {
       const file = included.get(ref.id);
       const url = absoluteUrl(file?.attributes?.uri?.url || "");
       if (!url) return null;
-      return { url, alt: ref.meta?.alt || file?.attributes?.filename || "" };
+      return { url, alt: decodeHtmlEntities(ref.meta?.alt || file?.attributes?.filename || "") };
     })
     .filter(Boolean);
 }
@@ -143,7 +144,7 @@ function normalize(type, node, included) {
     nid: attrs.drupal_internal__nid || null,
     type,
     lang: langcode,
-    title: attrs.title || "",
+    title: decodeHtmlEntities(attrs.title || ""),
     alias: attrs.path?.alias || "",
     path: publicPath(attrs.path?.alias, langcode, attrs.drupal_internal__nid),
     status: attrs.status !== false,
@@ -151,12 +152,12 @@ function normalize(type, node, included) {
     summary: stripHtml(bodyHtml).slice(0, 280),
     bodyHtml,
     image: preview?.url || remoteImage || gallery[0]?.url || "",
-    imageAlt: preview?.alt || attrs.title || "",
+    imageAlt: decodeHtmlEntities(preview?.alt || attrs.title || ""),
     gallery,
     start: range?.start || "",
     end: range?.end || "",
     eventStatus: type === "evento" ? eventStatus(range, romeToday()) : "",
-    place: attrs.field_luogo || "",
+    place: decodeHtmlEntities(attrs.field_luogo || ""),
     comuni,
     comune: comuni[0] || attrs.field_indirizzo?.locality || "",
     localita,
@@ -169,8 +170,8 @@ function normalize(type, node, included) {
     typology,
     quality,
     services: [...new Set(services)],
-    organizer: attrs.field_organizzatore || "",
-    hours: attrs.field_orari || "",
+    organizer: decodeHtmlEntities(attrs.field_organizzatore || ""),
+    hours: decodeHtmlEntities(attrs.field_orari || ""),
     address: attrs.field_indirizzo || null,
     geo: attrs.field_geolocation
       ? { lat: attrs.field_geolocation.lat, lng: attrs.field_geolocation.lng }
@@ -180,8 +181,8 @@ function normalize(type, node, included) {
     website: linkValue(attrs.field_sito_web),
     phone: attrs.field_telefono || "",
     email: Array.isArray(attrs.field_email) ? attrs.field_email[0] || "" : attrs.field_email || "",
-    seoTitle: metaContent(attrs.metatag, "title") || attrs.title || "",
-    seoDescription: metaContent(attrs.metatag, "description") || stripHtml(bodyHtml).slice(0, 160),
+    seoTitle: decodeHtmlEntities(metaContent(attrs.metatag, "title") || attrs.title || ""),
+    seoDescription: decodeHtmlEntities(metaContent(attrs.metatag, "description") || "") || stripHtml(bodyHtml).slice(0, 160),
     interests: [],
     seasons: seasonsFromDrupal(seasonNames),
     classificationSource: "drupal",

@@ -1,0 +1,36 @@
+---
+import { mediaForPath, spreakerEmbedUrl, youtubeEmbedUrl } from "../lib/media-embeds";
+
+interface Props { path: string }
+const { path } = Astro.props;
+const media = mediaForPath(path);
+---
+{media && (
+  <section class="media-embeds" aria-label="Podcast e video">
+    {media.podcast && (
+      <figure class="media-embed">
+        <figcaption>Itinerari da ascoltare: {media.podcast.title}</figcaption>
+        <iframe
+          src={spreakerEmbedUrl(media.podcast.id)}
+          title={`Podcast: ${media.podcast.title}`}
+          loading="lazy"
+          allow="autoplay"
+        ></iframe>
+        <p><a href="https://www.spreaker.com/podcast/itinerari-da-ascoltare-distretto-turistico-dei-laghi--5715556" rel="noopener noreferrer">Apri il podcast su Spreaker</a></p>
+      </figure>
+    )}
+    {(media.videos || []).map((video) => (
+      <figure class="media-embed media-embed-video">
+        <figcaption>{video.title}</figcaption>
+        <iframe
+          src={youtubeEmbedUrl(video.id)}
+          title={video.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <p><a href={`https://www.youtube.com/watch?v=${video.id}`} rel="noopener noreferrer">Guarda il video su YouTube</a></p>
+      </figure>
+    ))}
+  </section>
+)}

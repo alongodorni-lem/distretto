@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import bookingData from "../data/booking.json";
+import { decodeHtmlEntities } from "./html";
 
 export interface BookingInfo {
   visitUrl: string;
@@ -66,6 +67,7 @@ export interface Socio {
 const root = path.resolve("data/archive");
 
 const cache = new Map<string, unknown>();
+const decodedTypes = new Map<string, ContentItem[]>();
 
 function readJson<T>(file: string, fallback: T): T {
   if (cache.has(file)) return cache.get(file) as T;
@@ -75,8 +77,47 @@ function readJson<T>(file: string, fallback: T): T {
   return value;
 }
 
+function decodeText(value: string | undefined) {
+  return decodeHtmlEntities(value || "");
+}
+
+function decodeList(values: string[] | undefined) {
+  return (values || []).map((value) => decodeHtmlEntities(value));
+}
+
+function decodeContentItem(item: ContentItem): ContentItem {
+  return {
+    ...item,
+    title: decodeText(item.title),
+    summary: decodeText(item.summary),
+    imageAlt: decodeText(item.imageAlt),
+    place: decodeText(item.place),
+    comune: decodeText(item.comune),
+    territory: decodeText(item.territory),
+    organizer: decodeText(item.organizer),
+    hours: decodeText(item.hours),
+    seoTitle: decodeText(item.seoTitle),
+    seoDescription: decodeText(item.seoDescription),
+    typology: item.typology ? decodeText(item.typology) : item.typology,
+    quality: item.quality ? decodeText(item.quality) : item.quality,
+    drupalCategory: item.drupalCategory ? decodeText(item.drupalCategory) : item.drupalCategory,
+    drupalSubcategory: item.drupalSubcategory ? decodeText(item.drupalSubcategory) : item.drupalSubcategory,
+    comuni: decodeList(item.comuni),
+    localita: decodeList(item.localita),
+    categories: decodeList(item.categories),
+    services: item.services ? decodeList(item.services) : item.services,
+    drupalSubcategories: item.drupalSubcategories ? decodeList(item.drupalSubcategories) : item.drupalSubcategories,
+    drupalCategories: item.drupalCategories ? decodeList(item.drupalCategories) : item.drupalCategories,
+    gallery: item.gallery?.map((entry) => (typeof entry === "string" ? entry : { ...entry, alt: entry.alt ? decodeText(entry.alt) : entry.alt })),
+  };
+}
+
 export function loadType(type: string): ContentItem[] {
-  return readJson<ContentItem[]>(path.join(root, `${type}.json`), []);
+  const cached = decodedTypes.get(type);
+  if (cached) return cached;
+  const items = readJson<ContentItem[]>(path.join(root, `${type}.json`), []).map(decodeContentItem);
+  decodedTypes.set(type, items);
+  return items;
 }
 
 const CONTENT_TYPES = [

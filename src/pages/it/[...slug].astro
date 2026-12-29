@@ -6,6 +6,7 @@ import ContentCard from "../../components/ContentCard.astro";
 import DirectLink from "../../components/DirectLink.astro";
 import EventGroups from "../../components/EventGroups.astro";
 import AtSidebar from "../../components/AtSidebar.astro";
+import MediaEmbeds from "../../components/MediaEmbeds.astro";
 import { bookingFor, bookingPageUrl, eventBucket, loadAll, listedEvents, type ContentItem } from "../../lib/archive";
 import { isAtPath } from "../../lib/at-menu";
 import { portalHref, safeHtml } from "../../lib/html";
@@ -22,12 +23,17 @@ export function getStaticPaths() {
     "/it/esperienze/enogastronomia",
     "/it/esperienze/escursioni-a-piedi",
     "/it/esperienze/escursioni-a-due-ruote",
+    "/it/esperienze/benessere/acqua-terme",
     "/it/ospitalita",
     "/it/webcams",
     "/it/scegli",
     "/it/mio-viaggio",
     "/it/cerca",
     "/it/appena-conclusi",
+    "/it/newsletter",
+    "/it/assistente-virtuale",
+    "/it/laghi-e-isole",
+    "/it/montagne-e-parchi",
   ]);
   return loadAll()
     .filter((item) => item.path.startsWith("/it/") && !reserved.has(item.path))
@@ -81,6 +87,7 @@ const isAt = item.type === "amministrazione_trasparente" || isAtPath(item.path);
       {item.hours && <p><strong>Orari:</strong> {item.hours}</p>}
       {item.phone && <p><strong>Telefono:</strong> {item.phone}</p>}
       <div class="detail-body" set:html={safeHtml(item.bodyHtml)} />
+      <MediaEmbeds path={item.path} />
     </article>
     {isAt && <AtSidebar currentPath={item.path} />}
     </div>

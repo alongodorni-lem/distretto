@@ -1,0 +1,28 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+import ContentCard from "../../../../components/ContentCard.astro";
+import { loadByPath } from "../../../../lib/archive";
+import "../../../../styles/global.css";
+import "../../../../styles/portal.css";
+
+const items = [
+  loadByPath("/it/esperienze/benessere/acqua-terme/terme-di-premia"),
+  loadByPath("/it/esperienze/benessere/acqua-terme/terme-di-bognanco"),
+].filter(Boolean);
+---
+<Base title="Acqua e Terme | Distretto dei Laghi" description="Terme di Premia e Terme di Bognanco nelle Valli dell'Ossola." canonicalPath="/it/esperienze/benessere/acqua-terme">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Benessere</p>
+      <h1>Acqua e Terme</h1>
+      <p>La Valle Ossola ospita due importanti stabilimenti termali: le Terme di Premia e le Terme di Bognanco.</p>
+    </section>
+    <section class="wrap card-grid">
+      {items.map((item) => <ContentCard item={item} />)}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

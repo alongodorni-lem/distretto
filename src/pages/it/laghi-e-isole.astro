@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const reasons = [
+  {
+    title: "Il Lago Maggiore, Lacus Maximus",
+    text: "Il Lago Maggiore si estende per 66 km, dal territorio italiano a quello svizzero, dalla pianura sino alle vette alpine dell’Ossola e del Ticino. Di origine fluvio-glaciale, era chiamato Lacus Maximus perché più grande rispetto ai laghi vicini, ed era noto anche come Verbano.",
+    href: "/it/esperienze/benessere/territorio/lago-maggiore",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/isole_borromee_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_6.jpg",
+  },
+  {
+    title: "Le Isole Borromee",
+    text: "Dalla metà del Quattrocento sino al Settecento l’area del lago fu concessa come feudo alla famiglia Borromeo, che la elesse a luogo di villeggiatura e rappresentanza. Le isole del Golfo Borromeo restano il cuore della visita sul Lago Maggiore.",
+    href: "/it/esperienze/benessere/territorio/lago-maggiore",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/isole_borromee_isola_bella_aerea_archiviodistrettoturisticodeilaghi_21_0.jpg",
+  },
+  {
+    title: "Isola Bella, palazzo e giardino",
+    text: "Fino al 1630 l’Isola Bella era uno scoglio abitato da pescatori. I Borromeo avviarono il progetto che portò al palazzo e al giardino, uno scrigno d’arte barocca sospeso sull’acqua, con oltre venti sale e le grotte.",
+    href: "/it/esperienze/arte-cultura-fede/ville-e-giardini/isola-bella-palazzo-e-giardini",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/isole_borromee_isola_bella_aerea_archiviodistrettoturisticodeilaghi_21_0.jpg",
+  },
+  {
+    title: "Isola Madre e i suoi giardini",
+    text: "L’Isola Madre, già Isola di San Vittore, appartiene ai Borromeo dal 1501 e poi di nuovo dal 1563. Il palazzo tardo cinquecentesco e i giardini, curati anche dall’architetto Filippo Cagnola, ne fanno un luogo di pace grazie al clima mite e alla natura lussureggiante.",
+    href: "/it/esperienze/arte-cultura-fede/ville-e-giardini/isola-madre-palazzo-e-giardini",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/Isola%20Madre_Lago%20Maggiore_Archifio%20Fotografico%20DTL_ph%20Susy%20Mezzanotte%20%284%29.jpg",
+  },
+  {
+    title: "Isola dei Pescatori",
+    text: "L’Isola Superiore, detta dei Pescatori, è l’unica dell’arcipelago Borromeo stabilmente abitata. Vicoli acciottolati, case caratteristiche e la tradizione della pesca ne fanno un borgo da cartolina sospeso sull’acqua.",
+    href: "/it/esperienze/arte-cultura-fede/borghi-deccellenza/isola-dei-pescatori-borgo-deccellenza",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/isola_dei_pescatori_borghi_archivio_fotografico_dtl_foto_di_mb_cerini_32.jpg",
+  },
+  {
+    title: "I giardini di Villa Taranto",
+    text: "In primavera, estate e autunno i Giardini Botanici di Villa Taranto sono l’attrazione floreale per eccellenza del Lago Maggiore: un parco di 16 ettari con 20.000 piante di particolare valenza botanica, nato dalla passione del capitano Neil McEacharn.",
+    href: "/it/esperienze/arte-cultura-fede/ville-e-giardini/giardini-botanici-di-villa-taranto",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/V_Taranto_ph_Marco_B_Cerini%20%2856%29.jpg",
+  },
+  {
+    title: "Il Lago d’Orta, scrigno di natura, arte e storia",
+    text: "Il Lago d’Orta è il più occidentale dei laghi prealpini. Misura circa 12,5 km per 2,5 e le sue acque escono a nord nel torrente Nigoglia. Le località rivierasche sono state descritte da Balzac, Rodari, Montale e Soldati.",
+    href: "/it/esperienze/benessere/territorio/lago-dorta",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/orta_san_giulio_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_45.jpg",
+  },
+  {
+    title: "Orta San Giulio e l’Isola di San Giulio",
+    text: "Orta San Giulio, Bandiera Arancione e Borgo più bello d’Italia, è adagiata sulla penisola dominata dal Sacro Monte, di fronte all’Isola di San Giulio. Sull’isola sorge la basilica dedicata al santo, costruita nella prima metà dell’XI secolo.",
+    href: "/it/esperienze/arte-cultura-fede/borghi-deccellenza/orta-san-giulio-borgo-deccellenza",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/orta_s.giulio_archivio_fotografico_dtl_ph_marco_b_cerini_9.jpg",
+  },
+  {
+    title: "Il Sacro Monte di Orta",
+    text: "Affacciato sul Lago d’Orta, il percorso del Sacro Monte si snoda tra venti cappelle dedicate alla vita di san Francesco. Il complesso fa parte della Riserva Naturale Speciale del Sacro Monte di Orta, Monte Mesma e Torre di Buccione.",
+    href: "/it/esperienze/arte-cultura-fede/monumenti/riserva-naturale-speciale-del-sacro-monte-di-orta-monte",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/SacroMonteOrta_Archivio%20Distretto%20Turistico%20dei%20Laghi_ph%20Marco%20Benedetto%20Cerini%20%287%29.jpg",
+  },
+  {
+    title: "Il Lago di Mergozzo",
+    text: "Il Lago di Mergozzo è un angolo di pace a pochi chilometri dal punto in cui il Toce incontra il Lago Maggiore. Lungo circa 2,5 km e profondo al massimo 74 metri, è meta di chi ama spiaggia, canoa e pesca. Il paese conserva le vie Ruga e Scarpia e un olmo riconosciuto albero monumentale del Piemonte.",
+    href: "/it/esperienze/benessere/territorio/lago-di-mergozzo",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/mergozzo_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_12_0.jpg",
+  },
+];
+---
+<Base title="Laghi e Isole | Distretto dei Laghi" description="Dieci motivi per visitare i laghi e le isole del Lago Maggiore, del Lago d'Orta e del Lago di Mergozzo." canonicalPath="/it/laghi-e-isole">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Primavera-Estate</p>
+      <h1>Laghi e Isole</h1>
+      <p>Dieci motivi per visitare i laghi e le isole del Lago Maggiore, del Lago d’Orta e del Lago di Mergozzo, ricostruiti dai contenuti del Distretto Turistico dei Laghi.</p>
+    </section>
+    <section class="wrap reason-list">
+      {reasons.map((item, index) => (
+        <article class="reason-card">
+          <img src={item.image} alt="" width="720" height="480" loading={index < 2 ? "eager" : "lazy"} />
+          <div>
+            <p class="kicker">{index + 1} / 10</p>
+            <h2>{item.title}</h2>
+            <p>{item.text}</p>
+            <a class="btn" href={item.href}>Scopri</a>
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

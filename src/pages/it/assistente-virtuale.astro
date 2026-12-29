@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+---
+<Base title="Assistente Virtuale | Distretto dei Laghi" description="Chatbot del Distretto Turistico dei Laghi per informazioni turistiche e consigli di visita." canonicalPath="/it/assistente-virtuale">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Strumenti utili</p>
+      <h1>Assistente Virtuale</h1>
+      <p>Benvenuto! Cerchi informazioni turistiche e consigli per la tua visita o soggiorno? Sei nel posto giusto. Chiedi al nostro Chatbot!</p>
+      <p>
+        <button class="btn btn-solid" type="button" data-open-chatbot>Inizia l'esperienza</button>
+      </p>
+      <p class="notice" data-chatbot-status hidden>Il chatbot MAIA è lo stesso assistente del sito ufficiale. Se il riquadro non si apre, il servizio può essere limitato al dominio già autorizzato.</p>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

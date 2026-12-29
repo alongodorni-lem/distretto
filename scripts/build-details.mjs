@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { canonicalOrigin, loadDomains } from "./lib/domains.mjs";
+import { decodeHtmlEntities } from "./lib/html-entities.mjs";
 
 const domains = loadDomains();
 const canonicalBase = canonicalOrigin(domains);
@@ -11,7 +12,7 @@ const types = [
   "ricetta", "webcam", "ebook", "article", "page", "categoria", "sottocategoria", "news_media_room",
   "foto_mediaroom", "video_mediaroom", "press_media_room", "monti_e_laghi_today", "amministrazione_trasparente",
 ];
-const reserved = new Set(["/it", "/en", "/fr", "/de", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi"]);
+const reserved = new Set(["/it", "/en", "/fr", "/de", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/esperienze/benessere/acqua-terme", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi", "/it/newsletter", "/it/assistente-virtuale", "/it/laghi-e-isole", "/it/montagne-e-parchi"]);
 
 function isAtPath(publicPath) {
   return publicPath === "/it/amministrazione-trasparente" || String(publicPath || "").startsWith("/it/amministrazione-trasparente/");
@@ -42,11 +43,12 @@ function renderAtSidebar(currentPath, items) {
 }
 
 function esc(value) {
-  return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  return decodeHtmlEntities(String(value || "")).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 }
 
 function safeHtml(html) {
   return String(html || "")
+    .replace(/<p>\s*Tutte le informazioni riguardanti lo stato di apertura degli impianti[\s\S]*?<\/p>/gi, "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/javascript:/gi, "")
@@ -78,6 +80,17 @@ function bucket(item, today) {
 const shell = await readFile("dist/it/eventi/index.html", "utf8");
 const css = [...shell.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((match) => match[1]);
 const bookings = JSON.parse(await readFile("src/data/booking.json", "utf8"));
+const mediaEmbeds = JSON.parse(await readFile("src/data/media-embeds.json", "utf8"));
+
+function mediaHtml(publicPath) {
+  const media = mediaEmbeds[publicPath];
+  if (!media) return "";
+  const podcast = media.podcast
+    ? `<figure class="media-embed"><figcaption>Itinerari da ascoltare: ${esc(media.podcast.title)}</figcaption><iframe src="https://widget.spreaker.com/player?episode_id=${esc(media.podcast.id)}&theme=light&playlist=false" title="Podcast: ${esc(media.podcast.title)}" loading="lazy" allow="autoplay"></iframe><p><a href="https://www.spreaker.com/podcast/itinerari-da-ascoltare-distretto-turistico-dei-laghi--5715556" rel="noopener noreferrer">Apri il podcast su Spreaker</a></p></figure>`
+    : "";
+  const videos = (media.videos || []).map((video) => `<figure class="media-embed media-embed-video"><figcaption>${esc(video.title)}</figcaption><iframe src="https://www.youtube-nocookie.com/embed/${esc(video.id)}" title="${esc(video.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><p><a href="https://www.youtube.com/watch?v=${esc(video.id)}" rel="noopener noreferrer">Guarda il video su YouTube</a></p></figure>`).join("");
+  return `<section class="media-embeds" aria-label="Podcast e video">${podcast}${videos}</section>`;
+}
 const today = romeToday();
 let atMenuItems = [];
 try { atMenuItems = JSON.parse(await readFile("data/archive/amministrazione-trasparente-menu.json", "utf8")).items || []; } catch { atMenuItems = []; }
@@ -89,7 +102,17 @@ let written = 0;
 for (const type of types) {
   let items = [];
   try { items = JSON.parse(await readFile(`data/archive/${type}.json`, "utf8")); } catch { items = []; }
-  for (const item of items) {
+  for (const raw of items) {
+    const item = {
+      ...raw,
+      title: decodeHtmlEntities(raw.title || ""),
+      summary: decodeHtmlEntities(raw.summary || ""),
+      imageAlt: decodeHtmlEntities(raw.imageAlt || ""),
+      seoTitle: decodeHtmlEntities(raw.seoTitle || ""),
+      seoDescription: decodeHtmlEntities(raw.seoDescription || ""),
+      territory: decodeHtmlEntities(raw.territory || ""),
+      comune: decodeHtmlEntities(raw.comune || ""),
+    };
     if (!item.path?.startsWith("/it/") || reserved.has(item.path)) continue;
     const status = bucket(item, today);
     const notice = status === "expired"
@@ -130,13 +153,17 @@ for (const type of types) {
   <a class="skip" href="#contenuto">Salta al contenuto</a>
   <header class="site-header is-solid">
     <div class="header-inner">
-      <a href="/"><img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32"></a>
-      <div class="header-tools">
+      <div class="header-bar">
+        <a href="/"><img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32"></a>
         <div class="season-switch" role="group" aria-label="Stagione">
           <button type="button" data-season-set="winter">Autunno-Inverno</button>
           <button type="button" data-season-set="summer">Primavera-Estate</button>
-          <button type="button" data-season-auto class="season-auto">Auto</button>
         </div>
+      </div>
+      <div class="header-tools">
+        <nav class="lang-switch" aria-label="Lingua">
+          <span class="lang-current" lang="it" aria-current="true">IT</span>
+        </nav>
         <a class="trip-link" href="/it/mio-viaggio">
           <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span class="trip-link-label">Il mio viaggio</span>
@@ -145,7 +172,7 @@ for (const type of types) {
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span class="menu-toggle-bars" aria-hidden="true"></span></button>
       </div>
       <nav class="nav" id="menu" aria-label="Sezioni del portale">
-        <a href="/it/esplora">Esplora</a><a href="/it/esperienze">Esperienze</a><a href="/it/ospitalita">Ospitalità</a><a href="/it/eventi">Eventi</a><a href="/it/webcams">Webcam</a>
+        <a href="/">Home</a><a href="/it/esplora">Esplora</a><a href="/it/esperienze">Esperienze</a><a href="/it/ospitalita">Ospitalità</a><a href="/it/eventi">Eventi</a><a href="/it/webcams">Webcam</a>
         <a href="/it/scegli">Scegli cosa fare</a>
         <a href="/it/cerca">Cerca</a>
       </nav>
@@ -167,6 +194,7 @@ for (const type of types) {
       ${item.comune ? `<p><strong>Comune:</strong> ${esc(item.comune)}</p>` : ""}
       ${item.organizer ? `<p><strong>Organizzatore:</strong> ${esc(item.organizer)}</p>` : ""}
       <div class="detail-body">${safeHtml(item.bodyHtml)}</div>
+      ${mediaHtml(item.path)}
     </article>
     ${isAt ? renderAtSidebar(item.path, atMenuItems) : ""}
     ${isAt ? "</div>" : ""}

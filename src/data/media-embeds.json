@@ -1,0 +1,260 @@
+{
+  "/it/esperienze/arte-cultura-fede/ville-e-giardini/parco-della-rocca-borromea-arona": {
+    "podcast": { "id": "71610950", "title": "Rocca Borromea - Arona" }
+  },
+  "/it/esperienze/arte-cultura-fede/musei/castello-visconteo-di-vogogna": {
+    "podcast": { "id": "71610892", "title": "Castello Visconteo - Vogogna" }
+  },
+  "/it/esperienze/arte-cultura-fede/monumenti/castelli-di-cannero": {
+    "podcast": { "id": "71610832", "title": "Castelli di Cannero - Lago Maggiore" }
+  },
+  "/it/esperienze/arte-cultura-fede/monumenti/torre-di-buccione": {
+    "podcast": { "id": "71610803", "title": "Torre di Buccione - Lago d'Orta" }
+  },
+  "/it/esperienze/arte-cultura-fede/monumenti/riserva-naturale-speciale-del-sacro-monte-di-orta-monte": {
+    "podcast": { "id": "64414813", "title": "Sacro Monte di Orta - Lago d'Orta" }
+  },
+  "/it/esperienze/arte-cultura-fede/ville-e-giardini/giardino-orto-botanico-alpinia": {
+    "podcast": { "id": "64414802", "title": "Giardino Orto Botanico Alpinia - Alpino di Stresa" }
+  },
+  "/it/esperienze/arte-cultura-fede/monumenti/sacro-monte-di-domodossola": {
+    "podcast": { "id": "64414724", "title": "Sacro Monte Calvario di Domodossola" }
+  },
+  "/it/esperienze/arte-cultura-fede/ville-e-giardini/giardini-botanici-di-villa-taranto": {
+    "podcast": { "id": "64414682", "title": "Giardini Botanici di Villa Taranto - Verbania" },
+    "videos": [{ "id": "wlIYL5L1fLs", "title": "Verbania e Villa Taranto" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-civico-di-palazzo-san-francesco": {
+    "podcast": { "id": "59343173", "title": "Museo Civico di Palazzo San Francesco - Domodossola" }
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-rodari": {
+    "podcast": { "id": "59342965", "title": "Museo Rodari - Omegna" }
+  },
+  "/it/esperienze/arte-cultura-fede/musei/mume-museo-archeologico": {
+    "podcast": { "id": "59342884", "title": "Mu.Me. Museo Archeologico - Mergozzo" },
+    "videos": [{ "id": "n52ogZnX5aw", "title": "mergozzo museo" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-del-paesaggio": {
+    "podcast": { "id": "59342652", "title": "Museo del Paesaggio - Verbania" },
+    "videos": [{ "id": "YUJcnEau3WE", "title": "museo paesaggio" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/macugnaga-borgo-deccellenza": {
+    "podcast": { "id": "51884672", "title": "Itinerario \"Macugnaga\" – Valle Anzasca – Valli dell’Ossola" },
+    "videos": [{ "id": "Fz-Y_G_nIB0", "title": "Comune di Macugnaga" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/santa-maria-maggiore-borgo-deccellenza": {
+    "podcast": { "id": "51884670", "title": "Itinerario \"Santa Maria Maggiore\" – Valle Vigezzo – Valli dell’Ossola" },
+    "videos": [{ "id": "sEnW14Vl7Xc", "title": "Comune di Santa Maria Maggiore, Valle Vigezzo" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/domodossola-borgo-deccellenza": {
+    "podcast": { "id": "51884669", "title": "Itinerario \"Il borgo di Domodossola\" – Ossola" },
+    "videos": [{ "id": "zZWNcXmtIiU", "title": "La città di Domodossola (VB)" }]
+  },
+  "/it/esperienze/outdoor-natura/trekking/percorso-for-all-sentieri-in-natura-sentiero-per-tutti/caprezzo": {
+    "podcast": { "id": "51884668", "title": "Itinerario \"Sentieri in Natura – Sentieri per tutti a Caprezzo – Val Grande\"" }
+  },
+  "/it/esperienze/outdoor-natura/trekking/percorso-for-all-sentieri-in-natura-riserva-natura-del-fondo": {
+    "podcast": { "id": "51884667", "title": "Itinerario \"Sentieri in Natura – Riserva Naturale del Fondo Toce\"" }
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/cannobio-borgo-deccellenza": {
+    "podcast": { "id": "51884666", "title": "Itinerario \"Il borgo di Cannobio\" – Lago Maggiore" },
+    "videos": [{ "id": "G0JCOtGALzI", "title": "Comune di Cannobio" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/arona-borgo-deccellenza": {
+    "podcast": { "id": "51884665", "title": "Itinerario \"Il borgo di Arona\" – Lago Maggiore" },
+    "videos": [{ "id": "8PmykxDXiU0", "title": "Arona e la Statua del San Carlone" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/orta-san-giulio-borgo-deccellenza": {
+    "podcast": { "id": "51884664", "title": "Itinerario \"Il borgo di Orta San Giulio\" – Lago d’Orta" },
+    "videos": [{ "id": "_0Zuz4JCB48", "title": "Lago d'Orta, Orta San Giulio e Isola di San Giulio" }]
+  },
+  "/it/esplora/la-valle-strona": {
+    "videos": [{ "id": "8h9sTHNLKJU", "title": "Comune di Valstrona" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/bognanco": {
+    "videos": [{ "id": "NS5cAM60jvQ", "title": "Comune di Bognanco" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/premia": {
+    "videos": [{ "id": "khMk6vVNFnU", "title": "Comune di Premia" }]
+  },
+  "/it/esperienze/benessere/territorio/lago-dorta": {
+    "videos": [{ "id": "xhRSOoEDbfg", "title": "Beautiful Lago d'Orta" }]
+  },
+  "/it/esperienze/arte-cultura-fede/ville-e-giardini": {
+    "videos": [{ "id": "loraOe2liDk", "title": "Ville e Giardini" }]
+  },
+  "/it/esplora/mottarone": {
+    "videos": [{ "id": "DZOHPs9SFHo", "title": "Il Mottarone" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/formazza-borgo-deccellenza": {
+    "videos": [{ "id": "2WVf3n4krpU", "title": "Il Comune di Formazza (VB)" }]
+  },
+  "/it/esperienze/enogastronomia/ricette/video-ricetta-miaccia-walser-bottoni-dagnello": {
+    "videos": [{ "id": "P4zPbv_GSTE", "title": "VIDEO RICETTA - Miaccia Walser - Bottoni d'Agnello" }]
+  },
+  "/it/esperienze/enogastronomia/ricette/video-ricetta-carbonara-au-koque-flan-di-bettelmatt": {
+    "videos": [{ "id": "IMjoFWdW2hA", "title": "VIDEO RICETTA - Carbonara au Koque - Flan di Bettelmatt" }]
+  },
+  "/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra": {
+    "videos": [{ "id": "aIBQftU-3So", "title": "SCIARE A DUE PASSI DA CASA: NEVEAZZURRA, IL PARADISO DEGLI SPORT INVERNALI!" }]
+  },
+  "/it/esperienze/outdoor-natura/trekking/percorso-slow-trek-omegna/monte-zuoli": {
+    "videos": [{ "id": "d64nXAEJm34", "title": "Il Monte Zuoli: attività all'aria aperta sopra Omegna e il Lago d'Orta" }]
+  },
+  "/it/webcams/mottarone-vetta": {
+    "videos": [{ "id": "E-IxtAIpLpY", "title": "NEVEAZZURRA - Mottarone (VB) - Stazioni sciistiche, discesa" }]
+  },
+  "/it/webcams/domobianca-valle-ossola": {
+    "videos": [{ "id": "_IG17ctK_nY", "title": "NEVEAZZURRA - Domobianca (VB) - Stazioni sciistiche di discesa" }]
+  },
+  "/it/webcams/cheggio-valle-antrona": {
+    "videos": [{ "id": "v4aEAzy7YDI", "title": "NEVEAZZURRA - Antrona-Cheggio, Valle Antrona (VB) - Stazioni sciistiche, discesa" }]
+  },
+  "/it/webcams/druogno-la-baitina-valle-vigezzo": {
+    "videos": [{ "id": "U6pdqfderKE", "title": "NEVEAZZURRA - La Baitina di Druogno in Valle Vigezzo (VB)" }]
+  },
+  "/it/webcams/san-domenico-ski-valle-divedro": {
+    "videos": [{ "id": "0t5-NoouJuA", "title": "NEVEAZZURRA - San Domenico di Varzo (VB) - Stazione sciistica, discesa" }]
+  },
+  "/it/webcams/macugnaga-valle-anzasca": {
+    "videos": [{ "id": "_v_D9zdVdKQ", "title": "NEVEAZZURRA - Macugnaga Moro e Belvedere (VB) - Stazioni sciistiche, discesa" }]
+  },
+  "/it/webcams/san-michele-centro-fondo-valle-formazza": {
+    "videos": [{ "id": "BYdVo0XMvis", "title": "NEVEAZZURRA - San Michele, Valle Formazza (VB) - Stazione sciistica, fondo" }]
+  },
+  "/it/webcams/riale-centro-fondo-valle-formazza": {
+    "videos": [{ "id": "8UoAaBzwZpY", "title": "NEVEAZZURRA - Riale, Valle Formazza (VB) - Stazione sciistica, fondo" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/percorso-mtb-anello-verde-del-lago-dorta": {
+    "videos": [{ "id": "0tNTfv092Bc", "title": "PERCORSO BIKE: ANELLO DEL LAGO D'ORTA" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/percorso-mtb-alpeggi-di-varzo": {
+    "videos": [{ "id": "T-oQq0siwHM", "title": "PERCORSO BIKE: ALPEGGI DI VARZO E SAN DOMENICO" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/percorso-mtb-macugnaga-e-il-lago-delle-fate": {
+    "videos": [{ "id": "z_O9r_Sg8PY", "title": "PERCORSO BIKE: MACUGNAGA E IL LAGO DELLE FATE" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/percorso-mtb-il-grande-est-di-devero": {
+    "videos": [{ "id": "kIBOSCMTUUU", "title": "PERCORSO BIKE: GRANDE EST DI DEVERO" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/percorso-mtb-percorso-del-toce-in-mtb": {
+    "videos": [{ "id": "AI3HCCN99Yo", "title": "PERCORSO BIKE: TOUR DEL TOCE IN MTB" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/percorso-mtb-slow-panorama/sulla-linea-cadorna-del-verbano": {
+    "videos": [{ "id": "r4_jmDxhUAw", "title": "PERCORSO BIKE: SLOW PANORAMA: SULLA LINEA CADORNA DEL VERBANO" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/cicloturismo-laghi-della-valle-antrona/cheggio-antrona-campliccioli": {
+    "videos": [{ "id": "83sDtCV6sQk", "title": "PERCORSO BIKE: LAGHI DELLA VALLE ANTRONA" }]
+  },
+  "/it/esperienze/outdoor-natura/bike/cicloturismo-anello-stresa-arona": {
+    "videos": [{ "id": "YOhSfUOuw-E", "title": "PERCORSO BIKE: Anello Stresa-Arona-Alto Vergante-Stresa" }]
+  },
+  "/it/montagne-e-parchi": {
+    "videos": [{ "id": "7v5Yfvmmvss", "title": "I Parchi Naturali del Distretto Turistico dei Laghi" }]
+  },
+  "/it/esperienze/arte-cultura-fede/ville-e-giardini/parco-degli-agrumi": {
+    "videos": [{ "id": "l1ntQOGeX4I", "title": "Gli Agrumi di Cannero Riviera (Lago Maggiore)" }]
+  },
+  "/it/esplora/cascata-del-toce": {
+    "videos": [{ "id": "FzpNgzKjR28", "title": "cascata del toce" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/santuario-della-santissima-pieta": {
+    "videos": [{ "id": "LomghFHTOgk", "title": "Santuario Santissima Pieta' di Cannobio" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/santuario-madonna-del-sasso": {
+    "videos": [{ "id": "vKo09VyBl8s", "title": "Santuario Madonna del Sasso di Boleto" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/santuario-della-madonna-del-sangue-di-re": {
+    "videos": [{ "id": "uCGwoW1aNmo", "title": "Santuario Madonna del Sangue di Re" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/santuario-della-madonna-del-boden": {
+    "videos": [{ "id": "2JaGuVdywc4", "title": "Santuario del Boden a Ornavasso" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/complesso-monumentale-dei-ss-gervaso-e-protaso": {
+    "videos": [{ "id": "v5E_SLimYAU", "title": "Chiesa dei SS Gervaso e Protaso di Baveno" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/basilica-di-san-vittore": {
+    "videos": [{ "id": "_NBoZv-7fx8", "title": "Chiesa di San Vittore a Intra" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/chiesa-di-madonna-di-campagna": {
+    "videos": [{ "id": "-37DRpRjNr8", "title": "Chiesa Madonna di Campagna" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/chiesa-di-san-remigio": {
+    "videos": [{ "id": "F9oFyl7icZg", "title": "Chiesa di San Remigio a Pallanza" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/chiesa-monumentale-di-san-gaudenzio": {
+    "videos": [{ "id": "hm5zVutiHtg", "title": "Chiesa di San Gaudenzio a Baceno" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/basilica-di-san-giulio": {
+    "videos": [{ "id": "968uPLpqmT0", "title": "Basilica di San Giulio" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-della-montagna-e-del-contrabbando": {
+    "videos": [{ "id": "Gf_UW-OJhEg", "title": "museo della montagna e contrabbando" }]
+  },
+  "/it/esperienze/arte-cultura-fede/ville-e-giardini/parco-pallavicino": {
+    "videos": [{ "id": "JkQKU6xm4mM", "title": "villa pallavicino" }]
+  },
+  "/it/esperienze/arte-cultura-fede/ville-e-giardini/villa-giulia": {
+    "videos": [{ "id": "ieg_Jhddy_o", "title": "villa giulia" }]
+  },
+  "/it/esperienze/arte-cultura-fede/fede/santuario-della-bocciola": {
+    "videos": [{ "id": "qz6Kh6JyV_w", "title": "santuario della bocciola" }]
+  },
+  "/it/esplora/orrido-di-santanna-e-valle-cannobina": {
+    "videos": [{ "id": "enrqChgN-cs", "title": "orridi di S Anna" }]
+  },
+  "/it/esperienze/outdoor-natura/trekking/percorso-for-all-sentieri-in-natura-bosco-tenso": {
+    "videos": [{ "id": "36GS3UHaV-I", "title": "oasi bosco tenso" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-etnografico-di-gurro-e-della-valle-cannobina": {
+    "videos": [{ "id": "Y6I69ZKU7Fo", "title": "museo gurro" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-dellombrello-e-del-parasole": {
+    "videos": [{ "id": "0w8HKw3E37g", "title": "museo dell'ombrello" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-del-rubinetto-e-della-sua-tecnologia": {
+    "videos": [{ "id": "h2c8N95rKis", "title": "museo del rubinetto" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/massino-visconti": {
+    "videos": [{ "id": "ZZeWE_I2lfI", "title": "massino visconti" }]
+  },
+  "/it/esplora/orridi-di-uriezzo": {
+    "videos": [{ "id": "eD5xmlW4suo", "title": "orridi uriezzo" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-dello-spazzacamino": {
+    "videos": [{ "id": "fAvEmY7GLjo", "title": "museo spazzacamino" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-della-milizia-di-calasca": {
+    "videos": [{ "id": "g2sRX26qmYs", "title": "museo milizia" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-dellarte-del-cappello": {
+    "videos": [{ "id": "JlSXoKBXpBE", "title": "ghiffa museo cappello" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/museo-antica-casa-walser": {
+    "videos": [{ "id": "XArOvk9k71g", "title": "casa museo Walser" }]
+  },
+  "/it/esperienze/arte-cultura-fede/musei/casa-forte-schtei-hus": {
+    "videos": [{ "id": "57pA65493YM", "title": "casa forte formazza" }]
+  },
+  "/it/esperienze/benessere/territorio/lago-di-mergozzo": {
+    "videos": [{ "id": "jsB3a7iNm5A", "title": "Il lago di Mergozzo" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/omegna": {
+    "videos": [{ "id": "55bP5itYNkI", "title": "Omegna, capitale del Cusio" }]
+  },
+  "/it/esplora/vergante-e-i-fiori-tipici-del-lago-maggiore": {
+    "videos": [{ "id": "g-ofQX96NFw", "title": "Il Vergante e il Mottarone" }]
+  },
+  "/it/esperienze/benessere/territorio/lago-maggiore": {
+    "videos": [{ "id": "PR_p2sKu1gQ", "title": "Lago Maggiore" }]
+  },
+  "/it/esperienze/arte-cultura-fede/borghi-deccellenza/verbania": {
+    "videos": [{ "id": "wlIYL5L1fLs", "title": "Verbania e Villa Taranto" }]
+  },
+  "/it/esperienze/arte-cultura-fede/monumenti/colosso-di-san-carlo-borromeo": {
+    "videos": [{ "id": "8PmykxDXiU0", "title": "Arona e la Statua del San Carlone" }]
+  },
+  "/it/esplora/valli-dellossola": {
+    "videos": [{ "id": "85HBjYnIJKc", "title": "L'Ossola" }]
+  }
+}

@@ -242,6 +242,10 @@ function renderTripPage() {
       planBox.innerHTML = "";
     }
     if (downloadBtn) downloadBtn.hidden = true;
+    if (tripPdfUrl) {
+      URL.revokeObjectURL(tripPdfUrl);
+      tripPdfUrl = "";
+    }
     return;
   }
   if (emptyBox) emptyBox.hidden = true;
@@ -567,28 +571,50 @@ async function buildTripPdf(plan) {
   return concatBytes(chunks);
 }
 
-async function downloadTripPdf() {
+let tripPdfUrl = "";
+
+function setDownloadTripState(label, ready) {
+  const button = document.querySelector("[data-download-trip]");
+  if (!button) return;
+  button.textContent = label;
+  button.setAttribute("aria-disabled", ready ? "false" : "true");
+  if (ready && tripPdfUrl) {
+    button.setAttribute("href", tripPdfUrl);
+    button.setAttribute("download", "il-mio-viaggio.pdf");
+    button.setAttribute("target", "_blank");
+    button.setAttribute("rel", "noopener");
+  } else {
+    button.setAttribute("href", "#");
+    button.removeAttribute("download");
+  }
+}
+
+async function prepareTripPdf() {
   const plan = readPlan();
   const button = document.querySelector("[data-download-trip]");
   if (!plan?.stops?.length) return;
   if (button) {
-    button.disabled = true;
-    button.textContent = "Preparazione PDF...";
+    button.hidden = false;
+    setDownloadTripState("Preparazione PDF...", false);
   }
   try {
     const bytes = await buildTripPdf(plan);
     const blob = new Blob([bytes], { type: "application/pdf" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "il-mio-viaggio.pdf";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  } finally {
-    if (button) {
-      button.disabled = false;
-      button.textContent = "Scarica PDF";
-    }
+    if (tripPdfUrl) URL.revokeObjectURL(tripPdfUrl);
+    tripPdfUrl = URL.createObjectURL(blob);
+    setDownloadTripState("Apri / Scarica PDF", true);
+  } catch {
+    setDownloadTripState("Riprova a preparare il PDF", false);
+  }
+}
+
+async function downloadTripPdf(event) {
+  const button = document.querySelector("[data-download-trip]");
+  if (!tripPdfUrl) {
+    event?.preventDefault();
+    await prepareTripPdf();
+    if (tripPdfUrl && button) button.click();
+    return;
   }
 }
 
@@ -601,10 +627,12 @@ function initTripPage() {
     if (!stops.length) return;
     writePlan({ generatedAt: new Date().toISOString(), stops });
     renderTripPage();
+    prepareTripPdf();
   });
-  document.querySelector("[data-download-trip]")?.addEventListener("click", () => {
-    downloadTripPdf();
+  document.querySelector("[data-download-trip]")?.addEventListener("click", (event) => {
+    downloadTripPdf(event);
   });
+  if (readPlan()?.stops?.length) prepareTripPdf();
   list.addEventListener("click", (event) => {
     const button = event.target.closest("[data-trip-remove]");
     if (!button) return;
@@ -980,6 +1008,46 @@ function initExplore() {
   showHighlights();
 }
 
+function initNewsletter() {
+  const form = document.querySelector("[data-newsletter-form]");
+  if (!form) return;
+  const status = form.querySelector("[data-newsletter-status]");
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    if (status) {
+      status.hidden = false;
+      status.textContent = "Invio in corso...";
+    }
+    try {
+      const page = await fetch("/ddl/it/newsletter", { credentials: "include", cache: "no-store" });
+      if (!page.ok) throw new Error("newsletter");
+      const doc = new DOMParser().parseFromString(await page.text(), "text/html");
+      const source = doc.querySelector("#webform-submission-newsletter-node-2388-add-form");
+      if (!source) throw new Error("form");
+      const payload = new FormData(source);
+      payload.set("nome", String(data.get("nome") || ""));
+      payload.set("cognome", String(data.get("cognome") || ""));
+      payload.set("email", String(data.get("email") || ""));
+      payload.set("privacy", data.get("privacy") ? "1" : "");
+      payload.set("op", "Iscriviti alla newsletter");
+      const response = await fetch("/ddl/it/newsletter", {
+        method: "POST",
+        credentials: "include",
+        body: payload,
+      });
+      const html = await response.text();
+      const ok = /grazie|iscrit|conferma|success/i.test(html) || response.ok;
+      if (status) status.textContent = ok
+        ? "Richiesta inviata. Controlla la tua email per confermare l'iscrizione, se richiesto."
+        : "Non è stato possibile completare l'iscrizione in questo momento.";
+      if (ok) form.reset();
+    } catch {
+      if (status) status.textContent = "Non è stato possibile completare l'iscrizione in questo momento.";
+    }
+  });
+}
+
 function initExploreProfessions() {
   const form = document.querySelector("[data-profession-form]");
   const select = document.querySelector("[data-profession-select]");
@@ -1072,7 +1140,7 @@ function initSearch() {
     const others = hits.filter((item) => item.type !== "evento");
     const events = sortByDate(hits.filter((item) => item.type === "evento" && eventDays(item) <= 10));
     const long = sortByDate(hits.filter((item) => item.type === "evento" && eventDays(item) > 10));
-    const line = (item) => `<p><a href="${item.path}">${item.title}</a> <span>${item.type}</span></p>`;
+    const line = (item) => `<p><a href="${escapeHtml(item.path)}">${escapeHtml(item.title)}</a> <span>${escapeHtml(item.type)}</span></p>`;
     results.innerHTML = [
       others.map(line).join(""),
       events.length ? `<h2>Eventi</h2>${events.map(line).join("")}` : "",
@@ -1096,3 +1164,4 @@ initSearch();
 initWebcams();
 initExplore();
 initExploreProfessions();
+initNewsletter();

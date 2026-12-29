@@ -1,5 +1,6 @@
 ---
 const links = [
+  { label: "Home", href: "/" },
   { label: "Esplora", href: "/it/esplora" },
   { label: "Esperienze", href: "/it/esperienze" },
   { label: "Ospitalità", href: "/it/ospitalita" },
@@ -9,15 +10,19 @@ const links = [
 ---
 <header class="site-header">
   <div class="header-inner">
-    <a href="/" aria-label="Distretto Turistico dei Laghi">
-      <img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32" />
-    </a>
-    <div class="header-tools">
+    <div class="header-bar">
+      <a href="/" aria-label="Distretto Turistico dei Laghi">
+        <img class="logo" src="/logo.svg" alt="Distretto Turistico dei Laghi" width="136" height="32" />
+      </a>
       <div class="season-switch" role="group" aria-label="Stagione">
         <button type="button" data-season-set="winter">Autunno-Inverno</button>
         <button type="button" data-season-set="summer">Primavera-Estate</button>
-        <button type="button" data-season-auto class="season-auto">Auto</button>
       </div>
+    </div>
+    <div class="header-tools">
+      <nav class="lang-switch" aria-label="Lingua">
+        <span class="lang-current" lang="it" aria-current="true">IT</span>
+      </nav>
       <a class="trip-link" href="/it/mio-viaggio">
         <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         <span class="trip-link-label">Il mio viaggio</span>

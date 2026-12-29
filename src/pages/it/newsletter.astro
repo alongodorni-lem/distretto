@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+---
+<Base title="Newsletter | Distretto dei Laghi" description="Iscriviti alla newsletter del Distretto Turistico dei Laghi." canonicalPath="/it/newsletter">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Dal Distretto</p>
+      <h1>Newsletter</h1>
+      <p>Resta aggiornato, iscriviti alla newsletter! Riceverai informazioni di viaggio, novità e suggerimenti per visitare il Distretto Turistico dei Laghi.</p>
+    </section>
+    <section class="wrap newsletter-form-wrap">
+      <form class="newsletter-form" data-newsletter-form>
+        <label>Nome
+          <input type="text" name="nome" maxlength="255" required />
+        </label>
+        <label>Cognome
+          <input type="text" name="cognome" maxlength="255" required />
+        </label>
+        <label>Email
+          <input type="email" name="email" maxlength="254" required />
+        </label>
+        <label class="newsletter-privacy">
+          <input type="checkbox" name="privacy" value="1" required />
+          <span>Accetto <a href="/it/privacy">Termini e Condizioni</a></span>
+        </label>
+        <button class="btn btn-solid" type="submit">Iscriviti alla newsletter</button>
+        <p data-newsletter-status hidden></p>
+      </form>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>
