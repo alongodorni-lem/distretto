@@ -1,10 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { seasonsFromDrupal, territoryFromNames } from "../lib/classify.mjs";
-import { eventStatus, normalizeRange, romeToday } from "../lib/event-rules.mjs";
 import { drupalOrigin, paginate } from "./client.mjs";
 import { CONTENT_TYPES, queryFor } from "./fields.mjs";
-import { decodeHtmlEntities } from "../lib/html-entities.mjs";
+import { indexIncluded, normalize } from "./normalize.mjs";
+import { attachDrupalCategories } from "./categories.mjs";
+import { mergeDrupalItem } from "./preserve.mjs";
+import { loadState, saveState } from "./state.mjs";
 
 const root = path.resolve("data/archive");
 const args = new Set(process.argv.slice(2));
@@ -18,253 +19,6 @@ const limit = Number(valueOf("--limit") || (sample ? 8 : 0));
 function valueOf(flag) {
   const hit = process.argv.find((arg) => arg.startsWith(`${flag}=`));
   return hit ? hit.slice(flag.length + 1) : "";
-}
-
-function stripHtml(html) {
-  return decodeHtmlEntities(String(html || "")
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " "))
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function absoluteUrl(url) {
-  if (!url) return "";
-  if (typeof url === "object") return absoluteUrl(url.uri || url.url || "");
-  if (typeof url !== "string") return "";
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  if (url.startsWith("/")) return drupalOrigin() + url;
-  return "";
-}
-
-function linkValue(field) {
-  if (!field) return "";
-  if (typeof field === "string") return absoluteUrl(field);
-  if (field.uri) return field.uri.replace(/^internal:/, drupalOrigin());
-  return "";
-}
-
-function publicPath(alias, langcode, nid) {
-  const prefix = `/${langcode || "it"}`;
-  if (alias && alias.startsWith("/")) {
-    if (alias === prefix || alias.startsWith(`${prefix}/`)) return alias;
-    return `${prefix}${alias}`;
-  }
-  return nid ? `${prefix}/node/${nid}` : "";
-}
-
-function indexIncluded(included = []) {
-  const map = new Map();
-  for (const item of included) map.set(item.id, item);
-  return map;
-}
-
-function relatedNames(rel, included) {
-  const data = rel?.data;
-  const list = Array.isArray(data) ? data : data ? [data] : [];
-  return list
-    .map((ref) => decodeHtmlEntities(included.get(ref.id)?.attributes?.name || ""))
-    .filter(Boolean);
-}
-
-function relatedLabels(rel, included) {
-  const data = rel?.data;
-  const list = Array.isArray(data) ? data : data ? [data] : [];
-  return list
-    .map((ref) => {
-      const attrs = included.get(ref.id)?.attributes || {};
-      return decodeHtmlEntities(attrs.name || attrs.title || "");
-    })
-    .filter(Boolean);
-}
-
-function relatedIds(rel) {
-  const data = rel?.data;
-  const list = Array.isArray(data) ? data : data ? [data] : [];
-  return list.map((ref) => ref.id).filter(Boolean);
-}
-
-function relatedFiles(rel, included) {
-  const data = rel?.data;
-  const list = Array.isArray(data) ? data : data ? [data] : [];
-  return list
-    .map((ref) => {
-      const file = included.get(ref.id);
-      const url = absoluteUrl(file?.attributes?.uri?.url || "");
-      if (!url) return null;
-      return { url, alt: decodeHtmlEntities(ref.meta?.alt || file?.attributes?.filename || "") };
-    })
-    .filter(Boolean);
-}
-
-function metaContent(metatag, name) {
-  if (!Array.isArray(metatag)) return "";
-  const hit = metatag.find((tag) => tag?.attributes?.name === name || tag?.attributes?.property === name);
-  return hit?.attributes?.content || "";
-}
-
-function normalize(type, node, included) {
-  const attrs = node.attributes || {};
-  const rels = node.relationships || {};
-  const langcode = attrs.langcode || lang;
-  const comuni = relatedNames(rels.field_comuni, included);
-  const localita = relatedNames(rels.field_localita, included);
-  const drupalCategory = relatedLabels(rels.field_categoria, included)[0] || "";
-  const drupalSubcategory = relatedLabels(rels.field_sottocategoria, included)[0] || "";
-  const seasonNames = relatedNames(rels.field_stagione, included);
-  const categories = [
-    drupalCategory,
-    drupalSubcategory,
-    ...relatedNames(rels.field_tipologia_luogo, included),
-    ...relatedNames(rels.field_tipologia_struttura, included),
-    ...seasonNames,
-  ].filter(Boolean);
-  const typology = relatedNames(rels.field_tipologia_struttura, included)[0] || "";
-  const quality = relatedNames(rels.field_qualita_struttura, included)[0] || "";
-  const services = [
-    ...relatedNames(rels.field_servizi_struttura, included),
-    attrs.field_disabili ? "Accesso disabili" : "",
-    attrs.field_centro_benessere ? "Centro benessere" : "",
-    attrs.field_piscina ? "Piscina" : "",
-    attrs.field_sala_congressi ? "Sala congressi" : "",
-    attrs.field_animali_ammessi ? "Animali ammessi" : "",
-  ].filter(Boolean);
-  const preview = relatedFiles(rels.field_preview, included)[0] || relatedFiles(rels.field_foto, included)[0] || relatedFiles(rels.field_allegati, included)[0] || null;
-  const gallery = [...relatedFiles(rels.field_foto, included), ...relatedFiles(rels.field_allegati, included)];
-  const remoteImage = absoluteUrl(attrs.field_remote_image || "");
-  const bodyHtml = attrs.body?.processed || attrs.body?.value || "";
-  const range = type === "evento" ? normalizeRange(attrs.field_data_evento) : null;
-  const links = [
-    linkValue(attrs.field_sito_web),
-    linkValue(attrs.field_link_prenota),
-  ].filter(Boolean);
-  return {
-    uuid: node.id,
-    nid: attrs.drupal_internal__nid || null,
-    type,
-    lang: langcode,
-    title: decodeHtmlEntities(attrs.title || ""),
-    alias: attrs.path?.alias || "",
-    path: publicPath(attrs.path?.alias, langcode, attrs.drupal_internal__nid),
-    status: attrs.status !== false,
-    changed: attrs.changed?.value || attrs.changed || "",
-    summary: stripHtml(bodyHtml).slice(0, 280),
-    bodyHtml,
-    image: preview?.url || remoteImage || gallery[0]?.url || "",
-    imageAlt: decodeHtmlEntities(preview?.alt || attrs.title || ""),
-    gallery,
-    start: range?.start || "",
-    end: range?.end || "",
-    eventStatus: type === "evento" ? eventStatus(range, romeToday()) : "",
-    place: decodeHtmlEntities(attrs.field_luogo || ""),
-    comuni,
-    comune: comuni[0] || attrs.field_indirizzo?.locality || "",
-    localita,
-    territory: territoryFromNames([...localita, ...comuni]),
-    categories,
-    drupalCategory,
-    drupalSubcategory,
-    drupalSubcategories: drupalSubcategory ? [drupalSubcategory] : [],
-    experienceIds: relatedIds(rels.field_esperienze),
-    typology,
-    quality,
-    services: [...new Set(services)],
-    organizer: decodeHtmlEntities(attrs.field_organizzatore || ""),
-    hours: decodeHtmlEntities(attrs.field_orari || ""),
-    address: attrs.field_indirizzo || null,
-    geo: attrs.field_geolocation
-      ? { lat: attrs.field_geolocation.lat, lng: attrs.field_geolocation.lng }
-      : null,
-    links,
-    bookingUrl: linkValue(attrs.field_link_prenota),
-    website: linkValue(attrs.field_sito_web),
-    phone: attrs.field_telefono || "",
-    email: Array.isArray(attrs.field_email) ? attrs.field_email[0] || "" : attrs.field_email || "",
-    seoTitle: decodeHtmlEntities(metaContent(attrs.metatag, "title") || attrs.title || ""),
-    seoDescription: decodeHtmlEntities(metaContent(attrs.metatag, "description") || "") || stripHtml(bodyHtml).slice(0, 160),
-    interests: [],
-    seasons: seasonsFromDrupal(seasonNames),
-    classificationSource: "drupal",
-  };
-}
-
-function aliasOf(item) {
-  return item.alias || String(item.path || "").replace(/^\/it/, "") || "";
-}
-
-function categoryFromAlias(alias, categories, subcategories) {
-  const subcategory = [...subcategories]
-    .sort((a, b) => aliasOf(b).length - aliasOf(a).length)
-    .find((item) => alias === aliasOf(item) || alias.startsWith(`${aliasOf(item)}/`));
-  const category = [...categories]
-    .sort((a, b) => aliasOf(b).length - aliasOf(a).length)
-    .find((item) => alias === aliasOf(item) || alias.startsWith(`${aliasOf(item)}/`));
-  return {
-    drupalCategory: category?.title || "",
-    drupalSubcategory: subcategory?.title || "",
-  };
-}
-
-async function attachDrupalCategories() {
-  const categories = await readJson(path.join(root, "categoria.json"), []);
-  const subcategories = await readJson(path.join(root, "sottocategoria.json"), []);
-  const categorizedTypes = ["luogo", "percorso_outdoor", "ricetta", "prodotto_enogastronomico"];
-  const byId = new Map();
-
-  for (const type of categorizedTypes) {
-    const file = path.join(root, `${type}.json`);
-    const items = await readJson(file, []);
-    let changed = false;
-    for (const item of items) {
-      if (!item.drupalCategory || !item.drupalSubcategory) {
-        const fromAlias = categoryFromAlias(aliasOf(item), categories, subcategories);
-        item.drupalCategory = item.drupalCategory || fromAlias.drupalCategory;
-        item.drupalSubcategory = item.drupalSubcategory || fromAlias.drupalSubcategory;
-        changed = true;
-      }
-      item.drupalSubcategories = item.drupalSubcategory ? [item.drupalSubcategory] : [];
-      item.interests = [];
-      item.classificationSource = "drupal";
-      byId.set(item.uuid, item);
-      changed = true;
-    }
-    if (changed) await writeFile(file, JSON.stringify(items));
-  }
-
-  const ispirazioniFile = path.join(root, "ispirazione.json");
-  const ispirazioni = await readJson(ispirazioniFile, []);
-  for (const item of ispirazioni) {
-    const linked = (item.experienceIds || []).map((id) => byId.get(id)).filter(Boolean);
-    const cats = [...new Set(linked.map((entry) => entry.drupalCategory).filter(Boolean))];
-    const counts = new Map();
-    let categorized = 0;
-    for (const entry of linked) {
-      const sub = entry.drupalSubcategory;
-      if (!sub) continue;
-      categorized += 1;
-      counts.set(sub, (counts.get(sub) || 0) + 1);
-    }
-    const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-    const top = ranked[0];
-    const second = ranked[1]?.[1] || 0;
-    const subs = top && top[1] > second && top[1] / categorized >= 0.5 ? [top[0]] : [];
-    const seasonNames = linked.flatMap((entry) => {
-      if ((entry.seasons || []).includes("all")) return ["Primavera", "Estate", "Autunno", "Inverno"];
-      if ((entry.seasons || []).includes("winter") && (entry.seasons || []).includes("summer")) return ["Primavera", "Inverno"];
-      if ((entry.seasons || []).includes("winter")) return ["Inverno"];
-      if ((entry.seasons || []).includes("summer")) return ["Estate"];
-      return [];
-    });
-    item.drupalCategory = cats.length === 1 ? cats[0] : "";
-    item.drupalSubcategory = subs.length === 1 ? subs[0] : "";
-    item.drupalSubcategories = subs;
-    item.drupalCategories = cats;
-    item.seasons = seasonNames.length ? seasonsFromDrupal(seasonNames) : ["all"];
-    item.interests = [];
-    item.classificationSource = "drupal";
-  }
-  if (ispirazioni.length) await writeFile(ispirazioniFile, JSON.stringify(ispirazioni));
 }
 
 async function readJson(file, fallback) {
@@ -299,7 +53,7 @@ async function importType(type, previous) {
       const included = indexIncluded(payload.included);
       for (const node of payload.data || []) {
         if (node.attributes?.status === false) continue;
-        collected.push(normalize(type, node, included));
+        collected.push(normalize(type, node, included, lang));
         if (limit && collected.length >= limit) break;
       }
       if (limit && collected.length >= limit) break;
@@ -310,10 +64,23 @@ async function importType(type, previous) {
     if (previous?.length) return { items: previous, errors, keptPrevious: true };
   }
 
+  if (!collected.length && previous?.length && !sample && !limit && !onlyUuid) {
+    errors.push({ type, message: "Raccolta vuota: archivio precedente conservato" });
+    return { items: previous, errors, keptPrevious: true };
+  }
+
   if (sync && previous?.length) {
     const byId = new Map(previous.map((item) => [item.uuid, item]));
-    for (const item of collected) byId.set(item.uuid, item);
+    for (const item of collected) byId.set(item.uuid, mergeDrupalItem(byId.get(item.uuid), item));
     return { items: [...byId.values()], errors, keptPrevious: false };
+  }
+  if (previous?.length) {
+    const previousById = new Map(previous.map((item) => [item.uuid, item]));
+    return {
+      items: collected.map((item) => mergeDrupalItem(previousById.get(item.uuid), item)),
+      errors,
+      keptPrevious: false,
+    };
   }
   return { items: collected, errors, keptPrevious: false };
 }
@@ -369,6 +136,13 @@ async function main() {
   await writeFile(path.join(root, "urls.json"), JSON.stringify(urls));
   await writeFile(path.join(root, "manifest.json"), JSON.stringify(manifest, null, 2));
   await writeFile(path.resolve("data/logs/last-import.json"), JSON.stringify(manifest, null, 2));
+  if (!sample && !manifest.errors.length) {
+    const state = await loadState();
+    state.lastSuccessAt = manifest.importedAt;
+    state.lastMode = "import";
+    state.lastResult = "ok";
+    await saveState(state);
+  }
   console.log(`Totale archivio: ${all.length}`);
 
   if (!sample && !onlyType && !onlyUuid && !limit) {

@@ -11,51 +11,61 @@ const reasons = [
     title: "L’Ossola, terra di laghi e di parchi",
     text: "Al confine con la Svizzera, l’Ossola è terra di laghi glaciali e artificiali e di parchi sorti per proteggere la natura. Tra aspre vette e verdi vallate, la montagna si vive tutto l’anno.",
     href: "/it/esplora/valli-dellossola",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/devero_lago_nero_val_buscagna_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_13.jpg",
   },
   {
     title: "Il Parco Nazionale della Val Grande",
     text: "Dal 1992 Parco Nazionale, la Val Grande copre circa 17.000 ettari tra Lago Maggiore, Valle Cannobina, Val Vigezzo e Ossola. È descritta come un’area naturale europea che conserva originali caratteristiche ambientali, regno di una natura selvaggia.",
     href: "/it/esplora/parco-nazionale-della-val-grande",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/da_corte_lorenzo_ph_Marco_B_Cerini.jpg",
   },
   {
     title: "Il Parco Naturale Alpe Veglia-Devero",
     text: "Nel cuore delle Alpi, il parco unisce alpeggi, pascoli e fioriture. Più di 60 passeggiate collegano la Piana del Veglia, raggiungibile da San Domenico di Varzo, e l’Alpe Devero.",
     href: "/it/esplora/parco-naturale-alpe-veglia-devero",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/alpe_veglia_autunno_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_19.jpg",
   },
   {
     title: "Il Parco Naturale Alta Valle Antrona",
     text: "In una valle ancora integra, il parco è ricco di sorgenti e laghi alpini. Al Lago di Cingino gli stambecchi si arrampicano sulla diga in cerca di sale, uno spettacolo raggiungibile lungo la Strada Antronesca.",
     href: "/it/esplora/parco-naturale-alta-valle-antrona",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/gallery/valle_antrona_diga_del_cingino_archivio_fotografico_distretto_turistico_dei_laghi_ph_marco_benedetto_cerini_7.jpg",
   },
   {
     title: "La Cascata del Toce e il Monte Rosa",
     text: "Lo spettacolo della natura in Ossola passa dai 145 metri di salto della Cascata del Toce, in Valle Formazza, e dal Monte Rosa, seconda montagna più alta d’Europa.",
     href: "/it/esperienze/benessere/territorio/ossola-un-immenso-spettacolo-della-natura",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/valle_formazza_cascata_del_toce_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_30.jpg",
   },
   {
     title: "Le valli Antigorio, Divedro e Formazza",
     text: "In Valle Antigorio l’acqua ha scavato gli Orridi di Uriezzo e le Marmitte dei Giganti. Da Baceno si apre la Valle Divedro verso l’Alpe Devero; a nord la Valle Formazza è l’ultimo lembo di Ossola prima della Svizzera.",
     href: "/it/esplora/valli-dellossola",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/orridi_di_uriezzo_bianco_ugo_cf_07a.r.jpg",
   },
   {
     title: "Valle Bognanco e Valle Antrona",
     text: "La Valle Bognanco è nota per le cento cascate. In Valle Antrona si incontra Viganella, primo paese al mondo illuminato da uno specchio solare.",
     href: "/it/esplora/valli-dellossola",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/gallery/valle_bognanco_laghi_di_tschaviner_archivio_fotografico_distretto_turistico_dei_laghi_foto_di_marco_benedetto_cerini_6.jpg",
   },
   {
     title: "Il Parco Naturale dei Lagoni di Mercurago",
     text: "Area boschiva con le torbiere di Mercurago, il parco custodisce un insediamento preistorico dell’età del bronzo. Il sito palafitticolo è stato riconosciuto nel 2012 patrimonio mondiale UNESCO.",
     href: "/it/esplora/parco-naturale-dei-lagoni-di-mercurago",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/lagoni_mercurago_giancarlo_parazzoli.jpg",
   },
   {
     title: "Il Canneto di Fondotoce",
     text: "La Riserva Naturale Speciale del Canneto di Fondotoce, istituita nel 1990, tutela la zona a canneto del Golfo Borromeo e del Toce, tra Lago Maggiore e Lago di Mergozzo. Un percorso For All di 3 km attraversa la riserva.",
     href: "/it/esperienze/outdoor-natura/trekking/percorso-for-all-sentieri-in-natura-riserva-natura-del-fondo",
+    image: "https://www.distrettolaghi.it/sites/default/files/percorsi-outdoor/img_0846.jpg",
   },
   {
     title: "I Sacri Monti e le riserve del territorio",
     text: "Oltre ai parchi alpini, il territorio comprende la Riserva del Sacro Monte di Orta, il Sacro Monte di Ghiffa sul Lago Maggiore e il Sacro Monte Calvario di Domodossola, riconosciuti con gli altri Sacri Monti patrimonio UNESCO.",
     href: "/it/esperienze/arte-cultura-fede/monumenti/sacro-monte-di-domodossola",
+    image: "https://www.distrettolaghi.it/sites/default/files/luoghi/Domodossola_Sacro_Monte_Calvario_Archivio%20Fotografico%20DTL_Foto%20di%20MB%20Cerini%20%284%29.jpg",
   },
 ];
 
@@ -80,7 +90,8 @@ const parks = [
     </section>
     <section class="wrap reason-list">
       {reasons.map((item, index) => (
-        <article class="reason-card reason-card-text">
+        <article class="reason-card">
+          <img src={item.image} alt="" width="720" height="480" loading={index < 2 ? "eager" : "lazy"} />
           <div>
             <p class="kicker">{index + 1} / 10</p>
             <h2>{item.title}</h2>

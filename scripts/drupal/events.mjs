@@ -1,5 +1,30 @@
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { eventStatus, romeToday } from "../lib/event-rules.mjs";
+import { runSync } from "./engine.mjs";
+import { hasFlag } from "./cli.mjs";
+
+const skipFetch = hasFlag("--local-only");
+
+if (!skipFetch) {
+  try {
+    const result = await runSync({
+      mode: "incremental",
+      group: "events",
+      types: ["evento"],
+      langs: ["it"],
+      deploy: hasFlag("--deploy") || process.env.RENDER_SYNC_DEPLOY === "true",
+    });
+    if (!result.ok) {
+      console.error("Sincronizzazione eventi incompleta: resta l'archivio precedente.");
+    }
+  } catch (error) {
+    if (error.code === "SYNC_LOCKED") {
+      console.error(error.message);
+      process.exit(2);
+    }
+    console.error(`Drupal non aggiornato: ${error.message}. Classifico l'archivio locale.`);
+  }
+}
 
 const today = romeToday();
 const events = JSON.parse(await readFile("data/archive/evento.json", "utf8"));

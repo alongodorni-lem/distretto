@@ -83,6 +83,25 @@ function skipPortalMatch(socio) {
   return socio.id === 2 || socio.id === 3 || name === "provincia di novara" || name === "provincia del vco";
 }
 
+const KALEON_ID = 34;
+const KALEON_HOSTS = new Set(["terreborromeo.it", "isoleborromee.it", "castellodivogogna.it"]);
+
+function itemHosts(item) {
+  return [item.website, ...(item.links || [])].map(host).filter(Boolean);
+}
+
+function kaleonMatch(socio, item) {
+  if (socio.id !== KALEON_ID) return "";
+  if (itemHosts(item).some((name) => KALEON_HOSTS.has(name))) return "sito";
+  const organizer = norm(item.organizer);
+  if (organizer.includes("kaleon") || organizer.includes("terre borromeo")) return "organizzatore";
+  const text = norm([item.title, item.summary, item.bodyHtml, item.organizer].join(" "));
+  if (text.includes("kaleon") || text.includes("terre borromeo") || text.includes("terre borromee")) {
+    return "testo";
+  }
+  return "";
+}
+
 function reliablePrivateMatch(socio, item, segnalazioni) {
   if (segnalazioni.some((rule) => rule.uuid === item.uuid && rule.socioId === socio.id && rule.confermato === true)) {
     return "segnalazione";
@@ -99,7 +118,25 @@ function reliablePrivateMatch(socio, item, segnalazioni) {
   }
   if (socio.sito) {
     const expected = host(socio.sito);
-    if (expected && [item.website, ...(item.links || [])].some((url) => host(url) === expected)) return "sito";
+    if (expected && itemHosts(item).some((name) => name === expected)) return "sito";
+  }
+  return kaleonMatch(socio, item) || domobiancaMatch(socio, item);
+}
+
+const DOMOBIANCA_ID = 368;
+
+function hostMatches(name, expected) {
+  return name === expected || name.endsWith(`.${expected}`);
+}
+
+function domobiancaMatch(socio, item) {
+  if (socio.id !== DOMOBIANCA_ID) return "";
+  if (itemHosts(item).some((name) => hostMatches(name, "domobianca365.it") || hostMatches(name, "san-domenico.com"))) {
+    return "sito";
+  }
+  const text = norm([item.title, item.alias, item.path, item.organizer].join(" "));
+  if (text.includes("domobianca") || text.includes("lusentino") || text.includes("san domenico")) {
+    return "luogo";
   }
   return "";
 }

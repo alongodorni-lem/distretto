@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { canonicalOrigin, loadDomains } from "./lib/domains.mjs";
 import { decodeHtmlEntities } from "./lib/html-entities.mjs";
+import { schemaForItem } from "./lib/schema.mjs";
 
 const domains = loadDomains();
 const canonicalBase = canonicalOrigin(domains);
@@ -138,14 +139,7 @@ for (const type of types) {
   <meta property="og:description" content="${esc(item.seoDescription || item.summary || item.title)}">
   <meta property="og:url" content="${canonicalBase}${esc(item.path)}">
   ${item.image ? `<meta property="og:image" content="${esc(item.image)}">` : ""}
-  <script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": item.type === "evento" ? "Event" : item.type === "struttura" ? "LodgingBusiness" : "TouristAttraction",
-    name: item.title,
-    description: item.seoDescription || item.summary || item.title,
-    url: `${canonicalBase}${item.path}`,
-    image: item.image || undefined,
-  })}</script>
+  <script type="application/ld+json">${JSON.stringify(schemaForItem(item, canonicalBase))}</script>
   <link rel="icon" href="/logo.svg">
   ${css.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n  ")}
 </head>

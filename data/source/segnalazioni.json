@@ -1,1 +1,992 @@
-[]
+[
+  {
+    "uuid": "20ba80f7-fe25-4cac-92ce-3f8500c83c6f",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Isola Madre - Palazzo e Giardini",
+    "tipo": "luogo"
+  },
+  {
+    "uuid": "d5c1ce1f-bbb6-40dc-ac14-6745c0832d2a",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Isola Bella - Palazzo e giardini",
+    "tipo": "luogo"
+  },
+  {
+    "uuid": "11fb663d-daa8-4f95-98ee-a910e6afad32",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Parco Pallavicino",
+    "tipo": "luogo"
+  },
+  {
+    "uuid": "9d6588e3-c05b-416f-9ac9-49a9a0e4566b",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Castelli di Cannero",
+    "tipo": "luogo"
+  },
+  {
+    "uuid": "f49185d7-4e6f-44b6-99ee-b9da90806e20",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Castello Visconteo",
+    "tipo": "luogo"
+  },
+  {
+    "uuid": "54c52ab8-3468-4fb8-9929-eb72b89d0a2b",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - La Magia del Natale con mercatini natalizi ed animazione a tema Harry Potter ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "66dac87c-8d71-42d4-8c7c-367d990dc20a",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Rassegna: \"Donne che ispirano le Donne\" (IV Ed.)",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "a12c7c97-b8c3-4a49-b6e9-11d5dd9c5f94",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Visite guidate, Pasqua e Pasquetta al Castello",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "d7578e59-5bf5-4055-81aa-eda3adf4554f",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Tiro con l'arco nei giardini del Castello di Vogogna",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "5581ccd3-5cd8-44ca-ada3-03af43b30a9e",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGONA - Mostra: Tricolore. non solo una bandiera ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "b5b298d4-f9f6-4233-b712-d30d3963448b",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGONA - Mostra e Commedia con Avaro Vitali: Pierino… ma non solo ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "75a37af4-2cda-4541-8f95-b370f614e2c9",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Harry Potter avvistato al Castello di Vogogna",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c885fdaa-1605-44d6-9fea-bb6520ee0839",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - \"Parole di Storia\" Ciclo di Conferenze al Castello di Vogogna",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "de364f39-6157-4241-834c-b2f9761a49fe",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Ritratti in Musica: Billie Holiday e Nina Simone",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "65ea48ad-d672-4c61-815b-dfc42bbbe4af",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Aperitivo al Castello e proiezione documentario ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "64a49d2e-b527-4ca5-a118-efb0aea9fc6a",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Concerto con Dario Fornara ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "35b6fc63-2d24-49b7-91c7-b6908eda5714",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Mostra \"Ritratti\" di Stefano Borgato",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "5bb4bf83-7fd0-49fb-9129-8a9bb65caac1",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "***EVENTO ANNULLATO*** VOGOGNA - Vogogna Street Boulder",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "5fa2d01f-3484-4491-951f-3f9e11d36c30",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Fiera d'Autunno 2024 ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "40d99df4-9b82-4d40-8ff7-f54da7ba1359",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Il Distretto Turistico dei Laghi presenta *Isole di Luce: the Circle of Lights*: dal 15 novembre al 12 gennaio!",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "f3791b85-d93a-42e6-98c1-028027cf8bde",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Lumi al Castello ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "da5b71e9-4504-408c-afca-818d38813bcd",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Mostra d'arte collettiva: Ars Pictoria al Castello",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "378399ed-934c-481f-91c6-e20397aca927",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Ashti Abdo in concerto ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "68c9790c-9c54-4c3a-9518-4c2470ad635c",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Spettacolo teatrale: \"Tutto me stesso\"",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "43dd3bf6-04d1-470d-ac07-ae2df8b8556d",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Spettacolo: Le Giostre delle Maschere ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "b030a633-9834-4a21-b852-abd43578feda",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Mostra: Il genio degli Ossolani nel mondo",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "851bd964-7b04-422e-9ee5-53c159145bbc",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VERBANIA - Restauro e valorizzazione dei Castelli di Cannero",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "15ce5b9a-806d-4752-afb3-2aa359e86d4e",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Dario Fornara chitarra acustico fingerstyle in concerto",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c62bdee1-c195-4a6a-834b-f9463b506a3b",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VOGOGNA - Mostra “Segni Totemici” di Alberto Mario Lazzarini",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "3b717d72-afb6-4d42-82da-d2a1d62ca2ac",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "STRESA - Giornata didattica con \"La vita dentro un uovo\"",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "90dc8ebf-a11c-4e17-981c-2a1fcaf48f4b",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "STRESA Isola Bella - Beauty Meets Champions: Il grande tennis sull'Isola Bella",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "74ee9449-3b6c-4e87-bd69-6f9715d93a8f",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, VOGOGNA - Mostra diffusa \"Pinocchio. Visioni illustrate per il bicentenario di Collodi\"",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "7b9a9fd2-c61d-4c86-a6d4-3432f5112387",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Kaleon Collection - Villa Cenzina",
+    "tipo": "struttura"
+  },
+  {
+    "uuid": "48724a40-ab9f-4256-84e5-0838246e16e0",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Isola Bella Apartments",
+    "tipo": "struttura"
+  },
+  {
+    "uuid": "b5f29904-5599-43b9-a06d-dfb9a23ed1f9",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "TTG 2024 Rimini",
+    "tipo": "news_media_room"
+  },
+  {
+    "uuid": "92487fa2-0dc5-437b-b74c-f5d00325b828",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "\"Città europea del vino 2024\" all'Isola Bella sul Lago Maggiore",
+    "tipo": "news_media_room"
+  },
+  {
+    "uuid": "5deefe2e-cd24-4dbb-b132-d9f8ae19f76a",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Press Tour \"L'inverno di Neveazzurra\" #4",
+    "tipo": "news_media_room"
+  },
+  {
+    "uuid": "fc0c9059-5310-4600-999a-1cab80a08254",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Press Tour \"Spring&Summer Outdoor Experience\"",
+    "tipo": "news_media_room"
+  },
+  {
+    "uuid": "8cd67cb1-92b9-4993-a61b-fe9ad4356d1c",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "GEM & WTM 2026 Londra",
+    "tipo": "news_media_room"
+  },
+  {
+    "uuid": "cb60b7f5-7cc8-4ba6-a96e-a1ac034a6364",
+    "socioId": 34,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "NITTO ATP Finals 2026 Torino",
+    "tipo": "news_media_room"
+  },
+  {
+    "uuid": "550af920-ad1c-4892-9404-cab4a10ab7de",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Parco Avventura Domobianca365 ",
+    "tipo": "luogo"
+  },
+  {
+    "uuid": "b185f9fd-106d-42c3-9088-50fa075d0938",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - La Befana vien dal cielo",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c825ae4f-73d3-4be6-99e1-b064165054c7",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Fraz. Alpe Lusentino - Gara di skialp “Vertical”",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "d16e64d5-ec75-41b0-8681-fc7297a1d3e1",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": " DOMODOSSOLA Alpe Lusentino - Summercars",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "db2fa3b5-174c-4fa8-b48b-dafee70c7ede",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Domobianca Vertical Race",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "eec1cec0-b923-4903-aae6-8e6fd9f269f9",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODODOSSOLA Alpe Lusentino - Domobianca Vertical Race",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "ef1fa924-26d3-496e-b576-a0b4e5b27b51",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Domobianca in Jazz. Il cielo è pieno di stelle",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "d24356aa-be60-4af4-9813-d684c1259b0e",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Karmageddon vol. 3",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "9e221ab9-7037-4d33-99cc-4cde5305ee08",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Luse Avis Race",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "7fe8384e-c464-4a11-9eb6-c91da160d9a7",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, ALPE LUSENTINO- Luse Avis Race",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "d53d0063-453c-4863-866a-484add620509",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, ALPE LUSENTINO- Trofeo Master Beta Trial",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "0f897e5b-9030-4492-bebb-3b66d4f9dbef",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Casalavera - Campionato Italiano di Rimbalzello",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "0b5d5d92-d539-4fbc-a309-d2d9765d613d",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA  - Concerto con Olivia Trummer “Light Out of Darkness”",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "9685271d-ec6b-4eda-b641-d14248d85ff1",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO - Sando Music Festival",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "5f5800a8-91c1-4268-b74a-0020fa002da8",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, DOMOBIANCA - Stelle e Telescopi",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "2ceb3a8d-814c-488b-99a4-b9c080f45fbc",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, DOMOBIANCA - Notte di San Lorenzo",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "54ad68cc-3f8f-4345-9a19-3c8c450141ca",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, DOMOBIANCA - Eventi di Ferragosto",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "a387e3e7-0f49-460c-84c0-2e016e02b583",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Domobianca - Music Live con i Pentagrami",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "296e6f5b-ccec-4b12-964c-a718cfa6c446",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "RINVIATO - DOMODOSSOLA, DOMOBIANCA - Lusenvino",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "0a5b05d8-f82b-4894-b105-4f74c3e569b4",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Domobianca - Serata a sostegno dell'Etiopia e musica  Raphael Gualazzi",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "ca32fd9c-067c-4bfe-8c21-7433ac3c0917",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Raduno dei Fisarmonicisti Ossolani",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "d2a9c8e2-3841-4567-9e83-5ef208f74da0",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "*** RINVIATO *** DOMODOSSOLA Alpe Lusentino - DomoBianca si colora",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "b321f306-3d12-4144-9102-53ad0d38945e",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Pranzo Solidale ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c0824a8c-dc0e-4d53-b6c5-f496909bb3cf",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Alpe Lusentino - Festa d'Autunno ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "165f4eeb-a281-448b-b6f0-1e0aaa450e30",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Alpe Lusentino - Chef in Quota 2024",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "b9864a68-0195-4676-9ee9-7c23f75fdc85",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Domobianca SkiAlp Vertical Race",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "5caefa23-eb0b-496c-8210-e3a4e385d12f",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "*** RINVIATA *** DOMODOSSOLA - Festa della Repubblica a Domobianca",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "1ec39a17-822c-4b46-9c59-988809b00edc",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Alpe Lusentino- Luse Avis Race 2025",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "60e66ac6-fa23-470c-b499-60c31ed880a8",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Festival musicale: Karmageddon ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "ebedbcbd-e079-4032-94f6-72bcd2c832bf",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Cicloscalata 8ˆmemorial Walter Molini",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "08a3b1e5-d6e6-4762-ac81-bf650dc36382",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Falconeria: Rapaci in volo",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "e9261e47-c9eb-4068-83ed-a813837adab9",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Ferragosto a Domobianca365",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "3e35db53-2c1f-4757-b5ae-28076af1507e",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - 11° Raduno di Vespe in Ossola",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "e73a4072-2d88-48ed-8787-0075e79d49eb",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO - Sando Music Festival 2025",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "76eb1a21-1c5c-4dc2-9290-6c191e13e17f",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - LusenVino 2025",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "6af73833-a272-4e99-be58-30a61f5515da",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Back to the roots ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "7ad8627e-b77f-4d2f-9202-3b4ae3184a3a",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Esibizione moto da Trail ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c0e77c71-bd6c-4994-a682-dbe7af57e741",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - 11^ Raduno Vespe in Ossola ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "d13d52d6-0c84-41b5-b346-50e51486ee0a",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Alpe Lusentino - Chef in Quota 2025",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "f3e6299b-62f4-422b-8784-21684197c2c5",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Festa del Volo ",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "79e77044-d78f-495b-93d9-eb2f4f7e75a3",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Ritrovo di Fisarmoniche Ossolane",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "934a0a33-9ccd-4c67-9851-098d46adef28",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Festival 4 X 4",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c367a8d2-2119-4cfd-b3b2-0f3d0a4862a9",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Alpe Lusentino - Festa d'Autunno 2025",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "bf6d4cbb-a194-49ea-9d74-1b4c8e37c9f5",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Domobianca SkiAlp Vertical",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "7fb823e5-3234-4076-8d69-dff9ad3ccab0",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Domobianca Vertical Race",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c488b7b2-41c4-40c2-b62d-ac37b7454438",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Domobianca Vertical Race 2026",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "ddebbb64-283e-4481-9ca4-4dad07c1ab0a",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA, Alpe Lusentino - Karmageddon vol. 5",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "55bffcc3-09da-4480-86d5-71a3a7496082",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO Fraz. San Domenico - Sando Music Festival 2026",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "a5d17c00-777a-4ab1-b83b-07d20b7c8d5b",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Racconto \"Artico: quando il silenzio fa rumore\"",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "b8a2942b-c5ea-4c61-9d0b-96ae4679694d",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Meraviglia Festival",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c787eb70-43b5-44e7-a633-8072ee064537",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Eventi Autunno 2026",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "24722f28-6fdb-464c-86d8-2e9153dee91e",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Domobianca \"Chef in quota 2026\"",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "31a3f81a-3353-45ff-8bfc-788358aff00c",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Eventi Inverno 2026/2027",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "5b290045-b935-4329-888e-f38e162063d3",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Accensione Alberto di Natale",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "28d10f88-0be9-4c42-be17-55f69394f6e4",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Fiaccolata e parapendio luminoso",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "e04f8e38-b463-46b9-bd01-d03b9b59887c",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - La Befana in volo",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "4e8e946a-8d9a-4e1e-b30b-091b8613dd14",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Sci all’alba",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "f8831ae8-915b-4b8e-8249-9e7808efb057",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - 3° ed. Sando Retro Fest",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "39a92d0e-3257-4703-82ab-1a8b27ba2173",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA - Serata a tema: Vacanze di Natale",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "d8072cb5-422e-497e-86e3-1302893e588f",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Sci notturno in maschera",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "0bbfcfca-9bc1-4444-ad01-305500c6aeac",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - Befana Freestyle",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "78a4a753-2f7c-4620-9124-197c7f4ab200",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMODOSSOLA Alpe Lusentino - 5° ed. Domobianca Skialp Vertical",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "c5337a79-3aa8-4d97-a0ed-ceaf4c2b8f3e",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "VARZO fraz. San Domenico - Babbo Natale in volo",
+    "tipo": "evento"
+  },
+  {
+    "uuid": "1010bbb3-2673-4c97-b51a-394f83182c9e",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "Rifugio Alpino Baita Motti",
+    "tipo": "struttura"
+  },
+  {
+    "uuid": "3718f5f8-19dd-4a71-ae13-19ef4e787689",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "DOMOBIANCA (VALLE OSSOLA)",
+    "tipo": "webcam"
+  },
+  {
+    "uuid": "f9d0af94-44d7-4987-a3ca-f7eddde3878b",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "SAN DOMENICO SKI (VALLE DIVEDRO)",
+    "tipo": "webcam"
+  },
+  {
+    "uuid": "37423614-9060-49d4-87b8-5c7a8d00f729",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "PERCORSO FOR ALL - Domodossola/Alpe Lusentino/Vogogna",
+    "tipo": "percorso_outdoor"
+  },
+  {
+    "uuid": "34b2ea46-370a-49cc-8a3a-4b7b946bbea3",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "CICLOTURISMO: Giro d'Italia - San Domenico",
+    "tipo": "percorso_outdoor"
+  },
+  {
+    "uuid": "50cc7f91-d5f8-4860-a4b6-b3f5e2dc3062",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "PERCORSO SNOW TREK - Alpe Lusentino/Alpe Casalavera",
+    "tipo": "percorso_outdoor"
+  },
+  {
+    "uuid": "f972ef37-9ff8-43f9-bb41-3030d7e218c5",
+    "socioId": 368,
+    "ruolo": "proposta",
+    "confermato": true,
+    "evidenza": false,
+    "titolo": "PERCORSO MTB: Domobianca 365/Moncucco",
+    "tipo": "percorso_outdoor"
+  }
+]

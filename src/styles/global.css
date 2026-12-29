@@ -700,10 +700,56 @@ a.card h3 { color: inherit; }
   .weather-now { align-items: flex-start; text-align: left; gap: 0.45rem; }
   .partner-grid { grid-template-columns: repeat(3, 1fr); }
 }
+@media (max-width: 899px) {
+  .isole-offer-grid,
+  .intents,
+  .inspire {
+    display: flex;
+    grid-template-columns: none;
+    gap: 0.8rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.2rem 0.1rem 0.7rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .isole-offer-grid::-webkit-scrollbar,
+  .intents::-webkit-scrollbar,
+  .inspire::-webkit-scrollbar { display: none; }
+  .isole-offer {
+    flex: 0 0 min(78vw, 280px);
+    scroll-snap-align: start;
+    min-height: 0;
+  }
+  .intent {
+    flex: 0 0 min(72vw, 260px);
+    scroll-snap-align: start;
+  }
+  .inspire-card {
+    flex: 0 0 min(78vw, 300px);
+    scroll-snap-align: start;
+  }
+  .snow-grid,
+  .arpa-grid {
+    display: flex;
+    grid-template-columns: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .snow-grid::-webkit-scrollbar,
+  .arpa-grid::-webkit-scrollbar { display: none; }
+  .snow-card,
+  .arpa-card {
+    flex: 0 0 min(78vw, 280px);
+    scroll-snap-align: start;
+  }
+}
 @media (max-width: 640px) {
   .crodo-band { grid-template-columns: 1fr; }
   .crodo-band img { min-height: 200px; max-height: 240px; }
-  .intents, .inspire, .isole-offer-grid { grid-template-columns: 1fr; }
   .hero:not(.hospitality-hero) img {
     height: auto;
     max-height: none;

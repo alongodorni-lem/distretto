@@ -1,0 +1,68 @@
+# Esempio NON collegato al Blueprint attivo.
+# Non applicare questo file in produzione senza verificare i costi Render.
+# I Cron Job non condividono il filesystem con il Static Site.
+
+services:
+  - type: cron
+    name: distretto-sync-events
+    runtime: node
+    schedule: "*/15 * * * *"
+    buildCommand: npm ci
+    startCommand: npm run drupal:cron -- --job=homepage --deploy
+    envVars:
+      - key: DRUPAL_BASE_URL
+        value: https://www.distrettolaghi.it
+      - key: RENDER_SYNC_DEPLOY
+        value: "true"
+      - key: RENDER_DEPLOY_HOOK_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+
+  - type: cron
+    name: distretto-sync-news
+    runtime: node
+    schedule: "*/30 * * * *"
+    buildCommand: npm ci
+    startCommand: npm run drupal:cron -- --job=news --deploy
+    envVars:
+      - key: DRUPAL_BASE_URL
+        value: https://www.distrettolaghi.it
+      - key: RENDER_SYNC_DEPLOY
+        value: "true"
+      - key: RENDER_DEPLOY_HOOK_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+
+  - type: cron
+    name: distretto-sync-content
+    runtime: node
+    schedule: "0 */6 * * *"
+    buildCommand: npm ci
+    startCommand: npm run drupal:cron -- --job=content --deploy
+    envVars:
+      - key: DRUPAL_BASE_URL
+        value: https://www.distrettolaghi.it
+      - key: RENDER_SYNC_DEPLOY
+        value: "true"
+      - key: RENDER_DEPLOY_HOOK_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+
+  - type: cron
+    name: distretto-sync-reconcile
+    runtime: node
+    schedule: "0 1 * * *"
+    buildCommand: npm ci
+    startCommand: npm run drupal:cron -- --job=reconcile --deploy
+    envVars:
+      - key: DRUPAL_BASE_URL
+        value: https://www.distrettolaghi.it
+      - key: RENDER_SYNC_DEPLOY
+        value: "true"
+      - key: RENDER_DEPLOY_HOOK_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false

@@ -18,6 +18,7 @@ export interface ContentItem {
   alias: string;
   path: string;
   status: boolean;
+  created?: string;
   changed: string;
   summary: string;
   bodyHtml: string;
@@ -47,6 +48,13 @@ export interface ContentItem {
   website: string;
   phone: string;
   email: string;
+  address?: {
+    country_code?: string | null;
+    administrative_area?: string | null;
+    locality?: string | null;
+    postal_code?: string | null;
+    address_line1?: string | null;
+  } | string | null;
   seoTitle: string;
   seoDescription: string;
   interests?: string[];

@@ -47,6 +47,11 @@ function run(script) {
   if (result.status) process.exit(result.status || 1);
 }
 
+if (process.env.DATABASE_URL) {
+  const restore = spawnSync(process.execPath, ["scripts/drupal/restore-archive.mjs"], { stdio: "inherit" });
+  if (restore.status) console.warn("Ripristino PostgreSQL non riuscito: proseguo con archivio locale o import.");
+}
+
 if (!archiveReady()) {
   console.log("Archivio Drupal assente o incompleto: importo i contenuti.");
   run("scripts/drupal/import.mjs");
