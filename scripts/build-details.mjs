@@ -142,17 +142,13 @@ for (const type of types) {
           <span class="trip-link-label">Il mio viaggio</span>
           <span data-trip-count>0</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span class="menu-toggle-bars" aria-hidden="true"></span></button>
       </div>
       <nav class="nav" id="menu" aria-label="Sezioni del portale">
         <a href="/it/esplora">Esplora</a><a href="/it/esperienze">Esperienze</a><a href="/it/ospitalita">Ospitalità</a><a href="/it/eventi">Eventi</a><a href="/it/webcams">Webcam</a>
         <a href="/it/scegli">Scegli cosa fare</a>
         <a href="/it/cerca">Cerca</a>
       </nav>
-    </div>
-    <div class="trip-empty-hint wrap" data-trip-empty-hint>
-      <p>Scegli i tuoi preferiti cliccando sul cuore <span class="heart-sample" aria-hidden="true"><svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 21.35 10.55 20.03C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span></p>
-      <p>se vuoi scarica poi il pdf del tuo viaggio.</p>
     </div>
   </header>
   <main id="contenuto" class="portal-main">
