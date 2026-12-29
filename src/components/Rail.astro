@@ -15,16 +15,17 @@ interface Props {
   items: Item[];
   cta?: string;
   variant?: "photo" | "poster";
+  linked?: boolean;
 }
-const { id, items, cta = "Scopri", variant = "photo" } = Astro.props;
+const { id, items, cta = "Scopri", variant = "photo", linked = false } = Astro.props;
 ---
 <div class="rail-wrap">
   <button class="rail-btn prev" type="button" data-rail={id} data-dir="-1" aria-label="Scorri indietro">‹</button>
   <div class="rail" id={id}>
     {items.map((item) => {
       const label = item.cta ?? cta;
-      const webcamCard = item.href.startsWith("/it/webcams/");
-      if (webcamCard) {
+      const linkedCard = linked || item.href.startsWith("/it/webcams/");
+      if (linkedCard) {
         return (
           <a class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]} href={item.href}>
             <span class="card-media">

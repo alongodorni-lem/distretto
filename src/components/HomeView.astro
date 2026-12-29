@@ -131,7 +131,7 @@ const description =
         <p class="kicker">Neveazzurra</p>
         <h2>La neve a misura d'uomo e famiglia</h2>
         <p class="lead">Le webcam mostrano la neve di oggi. Apri la scheda per vedere l'immagine e il testo della webcam.</p>
-        <Rail id="rail-neve" items={stations} cta="Apri la webcam" />
+        <Rail id="rail-neve" items={stations} linked />
         <div class="section-actions">
           <a class="btn btn-solid" href="/it/il-paradiso-degli-sport-invernali-alla-scoperta-di-neveazzurra">Scopri Neveazzurra</a>
         </div>
@@ -142,7 +142,6 @@ const description =
       <summary>
         <span class="kicker">Condizioni sulle piste</span>
         <span class="bulletin-title">Bollettino neve</span>
-        <span class="lead">Sintesi aggiornata da Neveitalia per le stazioni del territorio.</span>
         <span class="bulletin-updated" data-snow-updated></span>
       </summary>
       <div class="snow-grid" data-snow-grid>
@@ -325,9 +324,7 @@ const description =
 
     <details class="arpa-report wrap" data-arpa-report>
       <summary>
-        <span class="kicker">Arpa Piemonte</span>
         <span class="bulletin-title">Bollettino meteo</span>
-        <span class="lead">Province di Novara e Verbania, con le eventuali allerte.</span>
         <span class="bulletin-updated" data-arpa-updated></span>
       </summary>
       <div class="arpa-grid" data-arpa-grid>

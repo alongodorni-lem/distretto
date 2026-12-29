@@ -167,7 +167,6 @@ export const stations = [
     image:
       "https://www.distrettolaghi.it/sites/default/files/percorsi-outdoor/ciaspolata_20alpe_20devero_archivio_20fotografico_20distretto_20turisico_20dei_20laghi_foto_20di_20marco_20benedetto_20cerini_20_2848_29.jpg",
     href: "/it/esplora/parco-naturale-alpe-veglia-devero",
-    cta: "Scopri il parco",
   },
   {
     title: "Antrona Cheggio",
