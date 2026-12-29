@@ -461,6 +461,8 @@ a { color: inherit; }
 .card-photo p { color: rgba(255,255,255,0.84); }
 .card-photo .more { color: #cfe8f1; }
 .card h3 a { color: inherit; text-decoration: none; }
+a.card { color: inherit; }
+a.card h3 { color: inherit; }
 .card-body .btn { margin-top: auto; }
 
 .card-poster { background: #0f1a24; color: #fff; }

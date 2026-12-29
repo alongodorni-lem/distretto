@@ -1048,6 +1048,125 @@ function initNewsletter() {
   });
 }
 
+function initWelcomeKit() {
+  const form = document.querySelector("[data-welcome-kit-form]");
+  if (!form) return;
+  const status = form.querySelector("[data-welcome-kit-status]");
+  const steps = [...form.querySelectorAll("[data-welcome-kit-step]")];
+  const indicators = [...form.querySelectorAll("[data-welcome-kit-indicator]")];
+  const checkin = form.querySelector("#checkin_date");
+  const checkout = form.querySelector("#checkout_date");
+  const infopointToggle = form.querySelector("#has-infopoint");
+  const infopointBox = form.querySelector("[data-welcome-kit-infopoint]");
+  const infopointSelect = form.querySelector("#infopoint_id");
+  let current = 1;
+
+  const showStatus = (message) => {
+    if (!status) return;
+    status.hidden = !message;
+    status.textContent = message || "";
+  };
+
+  const showStep = (step) => {
+    current = step;
+    steps.forEach((panel) => {
+      panel.hidden = panel.getAttribute("data-welcome-kit-step") !== String(step);
+    });
+    indicators.forEach((indicator) => {
+      if (indicator.getAttribute("data-welcome-kit-indicator") === String(step)) {
+        indicator.setAttribute("aria-current", "step");
+      } else {
+        indicator.removeAttribute("aria-current");
+      }
+    });
+    showStatus("");
+  };
+
+  const fieldValue = (name) => String(form.elements[name]?.value || "").trim();
+
+  const validateStep = (step) => {
+    if (step === 1) {
+      if (!fieldValue("name") || !fieldValue("surname") || !fieldValue("residence_city") || !fieldValue("residence_country") || !fieldValue("email")) {
+        return "Compila tutti i campi obbligatori delle informazioni personali.";
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fieldValue("email"))) {
+        return "Inserisci un indirizzo email valido.";
+      }
+    }
+    if (step === 2) {
+      if (!fieldValue("checkin_date") || !fieldValue("checkout_date") || !fieldValue("vacation_city")) {
+        return "Compila tutti i campi obbligatori dei dettagli di viaggio.";
+      }
+      if (fieldValue("checkout_date") < fieldValue("checkin_date")) {
+        return "La data di partenza deve essere uguale o successiva alla data di arrivo.";
+      }
+      if (![...form.querySelectorAll('input[name="interests[]"]')].some((input) => input.checked)) {
+        return "Seleziona almeno un interesse.";
+      }
+      if (infopointToggle?.checked && !fieldValue("infopoint_id")) {
+        return "Seleziona un ufficio turistico.";
+      }
+      if (!form.querySelector("#privacy")?.checked) {
+        return "Per inviare il modulo è necessario acconsentire al trattamento dei dati personali.";
+      }
+    }
+    return "";
+  };
+
+  const syncCheckout = () => {
+    if (!checkout || !checkin) return;
+    checkout.disabled = !checkin.value;
+    if (checkin.value) checkout.min = checkin.value;
+    if (checkout.value && checkin.value && checkout.value < checkin.value) checkout.value = "";
+  };
+
+  const syncInfopoint = () => {
+    const open = Boolean(infopointToggle?.checked);
+    if (infopointBox) infopointBox.hidden = !open;
+    if (infopointSelect) {
+      infopointSelect.required = open;
+      if (!open) infopointSelect.value = "";
+    }
+  };
+
+  checkin?.addEventListener("change", syncCheckout);
+  infopointToggle?.addEventListener("change", syncInfopoint);
+  form.querySelector("[data-welcome-kit-next]")?.addEventListener("click", () => {
+    const error = validateStep(1);
+    if (error) {
+      showStatus(error);
+      return;
+    }
+    showStep(2);
+  });
+  form.querySelector("[data-welcome-kit-prev]")?.addEventListener("click", () => showStep(1));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const firstError = validateStep(1);
+    if (firstError) {
+      showStep(1);
+      showStatus(firstError);
+      return;
+    }
+    const secondError = validateStep(2);
+    if (secondError) {
+      showStep(2);
+      showStatus(secondError);
+      return;
+    }
+    showStatus("Richiesta registrata su questo sito. In questa anteprima i dati restano sul portale e non vengono inviati al servizio Welcome Kit esterno.");
+    form.reset();
+    syncCheckout();
+    syncInfopoint();
+    showStep(1);
+    showStatus("Richiesta registrata su questo sito. In questa anteprima i dati restano sul portale e non vengono inviati al servizio Welcome Kit esterno.");
+  });
+
+  syncCheckout();
+  syncInfopoint();
+  showStep(1);
+}
+
 function initExploreProfessions() {
   const form = document.querySelector("[data-profession-form]");
   const select = document.querySelector("[data-profession-select]");
@@ -1165,3 +1284,4 @@ initWebcams();
 initExplore();
 initExploreProfessions();
 initNewsletter();
+initWelcomeKit();

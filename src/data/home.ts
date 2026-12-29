@@ -77,7 +77,7 @@ export const intents = [
   {
     label: "Terme",
     href: `/it/esperienze/benessere/acqua-terme`,
-    hint: "Acqua calda",
+    hint: "Relax e Benessere",
     image: "https://www.distrettolaghi.it/sites/default/files/termepremiainverno.jpg",
   },
   {

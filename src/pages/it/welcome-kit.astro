@@ -1,0 +1,131 @@
+---
+import Base from "../../layouts/Base.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { welcomeKitCities, welcomeKitCountries } from "../../data/welcome-kit";
+import "../../styles/global.css";
+import "../../styles/portal.css";
+
+const interests = [
+  { id: "interest-1", value: "1", label: "TERRITORIO" },
+  { id: "interest-2", value: "2", label: "SPORT E OUTDOOR" },
+  { id: "interest-3", value: "3", label: "BUSINESS & EVENTS" },
+  { id: "interest-4", value: "4", label: "ENOGASTRONOMIA" },
+  { id: "interest-5", value: "5", label: "NEVE" },
+  { id: "interest-6", value: "6", label: "CULTURA & GARDEN TOURISM" },
+  { id: "interest-7", value: "7", label: "RELAX" },
+];
+---
+<Base title="Welcome Kit | Distretto dei Laghi" description="Compila il modulo con i tuoi dati e facci sapere cosa ti piacerebbe fare durante il tuo soggiorno." canonicalPath="/it/welcome-kit">
+  <SiteHeader />
+  <main id="contenuto" class="portal-main">
+    <section class="wrap portal-hero">
+      <p class="kicker">Strumenti utili</p>
+      <h1>Il Distretto Turistico dei Laghi ti dà il benvenuto!</h1>
+      <p>Compila il modulo con i tuoi dati e facci sapere cosa ti piacerebbe fare durante il tuo soggiorno. Riceverai via e-mail il tuo Welcome Kit digitale: un link da cui potrai consultare e scaricare guide e proposte di attività personalizzate pensate proprio per te, sulla base dei tuoi interessi.</p>
+      <p>Preferisci la carta stampata? Clicca sul box RITIRO ALL’UFFICIO TURISTICO e il tuo Welcome Kit cartaceo – guide, mappe, dépliant – ti aspetterà già pronto presso il nostro ufficio turistico: nella mail troverai indicati indirizzo, numero di telefono e orari di apertura.</p>
+    </section>
+    <section class="wrap welcome-kit-form-wrap">
+      <form class="welcome-kit-form" data-welcome-kit-form novalidate>
+        <input type="hidden" name="language" value="it" />
+        <div class="welcome-kit-steps" aria-label="Step compilazione form">
+          <span class="welcome-kit-step-indicator" data-welcome-kit-indicator="1" aria-current="step">Informazioni Personali</span>
+          <span class="welcome-kit-step-indicator" data-welcome-kit-indicator="2">Dettagli viaggio</span>
+        </div>
+
+        <div class="welcome-kit-step" data-welcome-kit-step="1">
+          <p class="welcome-kit-step-title">Informazioni Personali</p>
+          <div class="welcome-kit-grid">
+            <label for="name">Nome*
+              <input id="name" name="name" type="text" required aria-required="true" autocomplete="given-name" />
+            </label>
+            <label for="surname">Cognome*
+              <input id="surname" name="surname" type="text" required aria-required="true" autocomplete="family-name" />
+            </label>
+            <label for="residence_city">Città di residenza*
+              <input id="residence_city" name="residence_city" type="text" required aria-required="true" autocomplete="address-level2" />
+            </label>
+            <label for="residence_country">Paese di residenza*
+              <select id="residence_country" name="residence_country" required aria-required="true">
+                {welcomeKitCountries.map((country) => (
+                  <option value={country.value}>{country.label}</option>
+                ))}
+              </select>
+            </label>
+            <label for="email">Email*
+              <input id="email" name="email" type="email" required aria-required="true" autocomplete="email" />
+            </label>
+          </div>
+          <div class="welcome-kit-actions">
+            <button class="btn btn-solid" type="button" data-welcome-kit-next>Successivo</button>
+          </div>
+        </div>
+
+        <div class="welcome-kit-step" data-welcome-kit-step="2" hidden>
+          <p class="welcome-kit-step-title">Dettagli viaggio</p>
+          <div class="welcome-kit-grid">
+            <label for="checkin_date">Data di arrivo*
+              <input id="checkin_date" name="checkin_date" type="date" required aria-required="true" />
+            </label>
+            <label for="checkout_date">Data di partenza*
+              <input id="checkout_date" name="checkout_date" type="date" required aria-required="true" disabled />
+            </label>
+            <label class="welcome-kit-span" for="vacation_city">Città in cui soggiornerai*
+              <input id="vacation_city" name="vacation_city" type="text" required aria-required="true" list="welcome-kit-cities" />
+            </label>
+          </div>
+          <datalist id="welcome-kit-cities">
+            {welcomeKitCities.map((city) => <option value={city}></option>)}
+          </datalist>
+
+          <fieldset class="welcome-kit-interests">
+            <legend>Cosa ti piacerebbe fare e scoprire?*</legend>
+            <div class="welcome-kit-interest-list">
+              {interests.map((interest) => (
+                <label class="welcome-kit-check" for={interest.id}>
+                  <input id={interest.id} type="checkbox" name="interests[]" value={interest.value} />
+                  <span>{interest.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="welcome-kit-infopoint">
+            <p>RITIRO ALL’UFFICIO TURISTICO</p>
+            <label class="welcome-kit-check" for="has-infopoint">
+              <input id="has-infopoint" type="checkbox" name="has-infopoint" value="1" />
+              <span>Voglio ritirare il mio Welcome Kit cartaceo presso un ufficio turistico</span>
+            </label>
+            <div data-welcome-kit-infopoint hidden>
+              <label for="infopoint_id">Seleziona un ufficio turistico*
+                <select id="infopoint_id" name="infopoint_id">
+                  <option value="">--- Scegli ufficio turistico ---</option>
+                  <option value="1">Distretto Turistico dei Laghi - Distretto Turistico dei Laghi – Corso Italia, 26 – Stresa (VB)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="welcome-kit-consents">
+            <label class="welcome-kit-check" for="privacy">
+              <input id="privacy" type="checkbox" name="privacy" value="1" required aria-required="true" />
+              <span>Ho letto l’<a href="/it/privacy">informativa privacy</a> e acconsento al trattamento dei dati personali*</span>
+            </label>
+            <label class="welcome-kit-check" for="newsletter">
+              <input id="newsletter" type="checkbox" name="newsletter" value="1" />
+              <span>Iscrivimi alla Newsletter: voglio rimanere informato!</span>
+            </label>
+          </div>
+
+          <div class="welcome-kit-actions welcome-kit-actions-split">
+            <button class="btn" type="button" data-welcome-kit-prev>Precedente</button>
+            <button class="btn btn-solid" type="submit">Invia</button>
+          </div>
+        </div>
+
+        <p class="notice" data-welcome-kit-status hidden></p>
+      </form>
+    </section>
+  </main>
+  <SiteFooter />
+</Base>

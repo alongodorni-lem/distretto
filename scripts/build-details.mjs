@@ -12,7 +12,7 @@ const types = [
   "ricetta", "webcam", "ebook", "article", "page", "categoria", "sottocategoria", "news_media_room",
   "foto_mediaroom", "video_mediaroom", "press_media_room", "monti_e_laghi_today", "amministrazione_trasparente",
 ];
-const reserved = new Set(["/it", "/en", "/fr", "/de", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/esperienze/benessere/acqua-terme", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi", "/it/newsletter", "/it/assistente-virtuale", "/it/laghi-e-isole", "/it/montagne-e-parchi"]);
+const reserved = new Set(["/it", "/en", "/fr", "/de", "/it/eventi", "/it/esplora", "/it/esperienze", "/it/esperienze/enogastronomia", "/it/esperienze/escursioni-a-piedi", "/it/esperienze/escursioni-a-due-ruote", "/it/esperienze/benessere/acqua-terme", "/it/ospitalita", "/it/webcams", "/it/scegli", "/it/mio-viaggio", "/it/cerca", "/it/appena-conclusi", "/it/newsletter", "/it/assistente-virtuale", "/it/welcome-kit", "/it/laghi-e-isole", "/it/montagne-e-parchi"]);
 
 function isAtPath(publicPath) {
   return publicPath === "/it/amministrazione-trasparente" || String(publicPath || "").startsWith("/it/amministrazione-trasparente/");

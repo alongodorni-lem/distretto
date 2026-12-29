@@ -599,6 +599,80 @@ html[data-season="summer"] .hero img { object-position: center 42%; }
   font: inherit;
 }
 .newsletter-privacy { grid-template-columns: auto 1fr; align-items: start; font-weight: 500; }
+.welcome-kit-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 52rem;
+  background: #fff;
+  padding: 1.2rem;
+  border-radius: 24px;
+  box-shadow: 0 14px 34px rgba(17, 30, 41, 0.08);
+}
+.welcome-kit-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.welcome-kit-step-indicator {
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  background: #eef3f6;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.welcome-kit-step-indicator[aria-current="step"] {
+  background: var(--lake);
+  color: #fff;
+}
+.welcome-kit-step-title { margin: 0; font-weight: 700; }
+.welcome-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.welcome-kit-form label { display: grid; gap: 0.3rem; font-weight: 600; }
+.welcome-kit-form input[type="text"],
+.welcome-kit-form input[type="email"],
+.welcome-kit-form input[type="date"],
+.welcome-kit-form select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  background: #fff;
+}
+.welcome-kit-span { grid-column: 1 / -1; }
+.welcome-kit-interests,
+.welcome-kit-infopoint,
+.welcome-kit-consents {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.welcome-kit-interests legend,
+.welcome-kit-infopoint p { margin: 0; font-weight: 700; }
+.welcome-kit-interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1rem;
+}
+.welcome-kit-check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+.welcome-kit-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.welcome-kit-actions-split { justify-content: space-between; }
+.welcome-kit-actions .btn { cursor: pointer; font: inherit; }
+@media (max-width: 699px) {
+  .welcome-kit-grid { grid-template-columns: 1fr; }
+}
 .reason-list { display: grid; gap: 1rem; }
 .reason-card {
   display: grid;

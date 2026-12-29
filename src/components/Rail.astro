@@ -23,6 +23,20 @@ const { id, items, cta = "Scopri", variant = "photo" } = Astro.props;
   <div class="rail" id={id}>
     {items.map((item) => {
       const label = item.cta ?? cta;
+      const webcamCard = item.href.startsWith("/it/webcams/");
+      if (webcamCard) {
+        return (
+          <a class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]} href={item.href}>
+            <span class="card-media">
+              <img src={item.image} alt="" width="720" height="480" loading="lazy" />
+            </span>
+            <span class="card-body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </span>
+          </a>
+        );
+      }
       return (
         <article class:list={["card", variant === "poster" ? "card-poster" : "card-photo"]}>
           <a class="card-media" href={item.href} tabindex="-1" aria-hidden="true">

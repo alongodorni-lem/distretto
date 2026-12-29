@@ -18,6 +18,7 @@ export const PORTAL_PATHS = [
   "/it/appena-conclusi",
   "/it/newsletter",
   "/it/assistente-virtuale",
+  "/it/welcome-kit",
   "/it/laghi-e-isole",
   "/it/montagne-e-parchi",
   "/it/esperienze/benessere/acqua-terme",
