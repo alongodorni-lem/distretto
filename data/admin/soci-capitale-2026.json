@@ -1,0 +1,841 @@
+{
+  "fonte": "soci_2026_0distretto.pdf",
+  "anno": 2026,
+  "totaleCapitale": 311327.22,
+  "soci": [
+    {
+      "id": 1,
+      "nome": "Regione Piemonte",
+      "capitale": 123613.21,
+      "percentuale": 39.71
+    },
+    {
+      "id": 2,
+      "nome": "Provincia di Novara",
+      "capitale": 5200.0,
+      "percentuale": 1.67
+    },
+    {
+      "id": 3,
+      "nome": "Provincia del VCO",
+      "capitale": 23000.0,
+      "percentuale": 7.39
+    },
+    {
+      "id": 4,
+      "nome": "Ente Parco Nazionale Val Grande",
+      "capitale": 1560.0,
+      "percentuale": 0.5
+    },
+    {
+      "id": 6,
+      "nome": "Comune di Lesa",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 7,
+      "nome": "Comune di Gravellona Toce",
+      "capitale": 1560.0,
+      "percentuale": 0.5
+    },
+    {
+      "id": 14,
+      "nome": "Aldebaran di Sena Piermario & C. sas",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 15,
+      "nome": "MALU' S.r.l.",
+      "capitale": 1165.0,
+      "percentuale": 0.37
+    },
+    {
+      "id": 21,
+      "nome": "Campeggio Lago delle Fate di Maffioli Adriano e Maffioli Maurizio Snc",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 22,
+      "nome": "Campeggio La Quiete di Bertinotti Edo",
+      "capitale": 258.22,
+      "percentuale": 0.08
+    },
+    {
+      "id": 28,
+      "nome": "Campeggio Orchidea -Silanux Srl",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 31,
+      "nome": "Compagnia dei Campeggi Srl",
+      "capitale": 48.64,
+      "percentuale": 0.02
+    },
+    {
+      "id": 32,
+      "nome": "Solcio Village Srl",
+      "capitale": 48.64,
+      "percentuale": 0.02
+    },
+    {
+      "id": 33,
+      "nome": "Camping Village Isolino S.r.l.",
+      "capitale": 1165.0,
+      "percentuale": 0.37
+    },
+    {
+      "id": 34,
+      "nome": "Kaleon Spa",
+      "capitale": 243.2,
+      "percentuale": 0.08
+    },
+    {
+      "id": 35,
+      "nome": "Albergo Belvedere Pallanza srl",
+      "capitale": 24.32,
+      "percentuale": 0.01
+    },
+    {
+      "id": 43,
+      "nome": "Albergo Bar Elena - Eredi di Diverio Silvia snc di Daverio Emanuele & c.",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 69,
+      "nome": "Hotel Premeno di Barbini Simona & C. Sas",
+      "capitale": 24.32,
+      "percentuale": 0.01
+    },
+    {
+      "id": 70,
+      "nome": "S.I.A.L.M. S.p.a.",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 73,
+      "nome": "AL.MI.S SRL",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 76,
+      "nome": "Comune di Vogogna",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 77,
+      "nome": "Comune di Bognanco",
+      "capitale": 1500.0,
+      "percentuale": 0.48
+    },
+    {
+      "id": 79,
+      "nome": "Comune di Varzo",
+      "capitale": 3050.0,
+      "percentuale": 0.98
+    },
+    {
+      "id": 83,
+      "nome": "Comune di Vanzone con San Carlo",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 84,
+      "nome": "Comune di Macugnaga",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 86,
+      "nome": "Comune di Premia",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 87,
+      "nome": "Comune di Baceno",
+      "capitale": 258.22,
+      "percentuale": 0.08
+    },
+    {
+      "id": 88,
+      "nome": "Comune di Druogno",
+      "capitale": 823.33,
+      "percentuale": 0.26
+    },
+    {
+      "id": 89,
+      "nome": "Comune di Crodo",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 92,
+      "nome": "Comune di Crevoladossola",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 93,
+      "nome": "Comune di Malesco",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 94,
+      "nome": "Comune di Domodossola",
+      "capitale": 5000.0,
+      "percentuale": 1.61
+    },
+    {
+      "id": 95,
+      "nome": "Comune di Re",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 96,
+      "nome": "Comune di Villette",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 97,
+      "nome": "Comune di Santa Maria Maggiore",
+      "capitale": 2360.0,
+      "percentuale": 0.76
+    },
+    {
+      "id": 99,
+      "nome": "Comune di Calasca Castiglione",
+      "capitale": 24.32,
+      "percentuale": 0.01
+    },
+    {
+      "id": 100,
+      "nome": "Comune di Trontano",
+      "capitale": 24.32,
+      "percentuale": 0.01
+    },
+    {
+      "id": 101,
+      "nome": "Comune di Masera",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 106,
+      "nome": "Associazione B&BCase Piemontesi NO e VCO",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 110,
+      "nome": "G.A.L. Laghi e Monti del VCO SCRL",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 121,
+      "nome": "BL Acoustics Srl",
+      "capitale": 71.32,
+      "percentuale": 0.02
+    },
+    {
+      "id": 142,
+      "nome": "Associazione Turistica Pro Loco Malesco Finero Zornasco",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 154,
+      "nome": "Comune di Pella",
+      "capitale": 516.44,
+      "percentuale": 0.17
+    },
+    {
+      "id": 155,
+      "nome": "Comune di Gozzano",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 157,
+      "nome": "Fondazione Museo Arti e Industria di Omegna",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 158,
+      "nome": "Comune di Pettenasco",
+      "capitale": 1040.0,
+      "percentuale": 0.33
+    },
+    {
+      "id": 159,
+      "nome": "Comune di Omegna",
+      "capitale": 3727.28,
+      "percentuale": 1.2
+    },
+    {
+      "id": 161,
+      "nome": "Comune di Orta San Giulio",
+      "capitale": 5164.4,
+      "percentuale": 1.66
+    },
+    {
+      "id": 162,
+      "nome": "Comune di Valstrona",
+      "capitale": 24.32,
+      "percentuale": 0.01
+    },
+    {
+      "id": 163,
+      "nome": "Camping Cusio Srl",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 168,
+      "nome": "Associazione Turistica Pro loco Pettenasco Nostra",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 169,
+      "nome": "Associazione Ecomuseo del Lago d'Orta e del Mottarone",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 171,
+      "nome": "Camping Orta - Calea Group Srl",
+      "capitale": 24.32,
+      "percentuale": 0.01
+    },
+    {
+      "id": 187,
+      "nome": "Associazione Turistica Pro Loco Stresa APS",
+      "capitale": 194.56,
+      "percentuale": 0.06
+    },
+    {
+      "id": 192,
+      "nome": "Associazione Turistica Pro Loco Massino Visconti",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 193,
+      "nome": "Associazione Turistica Pro Loco Cannero Riviera",
+      "capitale": 258.22,
+      "percentuale": 0.08
+    },
+    {
+      "id": 196,
+      "nome": "Associazione Settimane Musicali Stresa",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 200,
+      "nome": "Confartigianato Imprese Piemonte Orientale",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 206,
+      "nome": "Viaggi Tomassucci",
+      "capitale": 48.64,
+      "percentuale": 0.02
+    },
+    {
+      "id": 210,
+      "nome": "Comune di Arona",
+      "capitale": 38247.48,
+      "percentuale": 12.29
+    },
+    {
+      "id": 211,
+      "nome": "Comune di Baveno",
+      "capitale": 10970.8,
+      "percentuale": 3.52
+    },
+    {
+      "id": 212,
+      "nome": "Comune di Belgirate",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 213,
+      "nome": "Comune di Cannero Riviera",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 214,
+      "nome": "Comune di Cannobio",
+      "capitale": 3120.0,
+      "percentuale": 1.0
+    },
+    {
+      "id": 215,
+      "nome": "Comune di Ghiffa",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 217,
+      "nome": "Comune di Massino Visconti",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 218,
+      "nome": "Comune di Meina",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 220,
+      "nome": "Comune di Nebbiuno",
+      "capitale": 97.28,
+      "percentuale": 0.03
+    },
+    {
+      "id": 221,
+      "nome": "Comune di Oggebbio",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 222,
+      "nome": "Comune di Premeno",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 223,
+      "nome": "Comune di Stresa",
+      "capitale": 2800.0,
+      "percentuale": 0.9
+    },
+    {
+      "id": 224,
+      "nome": "Comune di Trarego Viggiona",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 225,
+      "nome": "Comune di Verbania",
+      "capitale": 15249.98,
+      "percentuale": 4.9
+    },
+    {
+      "id": 229,
+      "nome": "Gestione Governativa Navigazione Laghi",
+      "capitale": 486.4,
+      "percentuale": 0.16
+    },
+    {
+      "id": 233,
+      "nome": "Vacanze Case S.r.l.",
+      "capitale": 516.44,
+      "percentuale": 0.17
+    },
+    {
+      "id": 245,
+      "nome": "Comune di Quarna Sopra",
+      "capitale": 150.0,
+      "percentuale": 0.05
+    },
+    {
+      "id": 246,
+      "nome": "Comune di Quarna Sotto",
+      "capitale": 400.0,
+      "percentuale": 0.13
+    },
+    {
+      "id": 247,
+      "nome": "Comune di Formazza",
+      "capitale": 1040.0,
+      "percentuale": 0.33
+    },
+    {
+      "id": 248,
+      "nome": "Comune di Anzola d' Ossola",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 250,
+      "nome": "Comune di Dormelletto",
+      "capitale": 48.64,
+      "percentuale": 0.02
+    },
+    {
+      "id": 252,
+      "nome": "Comune di Trasquera",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 254,
+      "nome": "Comune di Castelletto Sopra Ticino",
+      "capitale": 645.55,
+      "percentuale": 0.21
+    },
+    {
+      "id": 255,
+      "nome": "Associazione Culturale La Finestra sul Lago",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 257,
+      "nome": "Associazione Turistica Pro Loco Formazza",
+      "capitale": 1213.33,
+      "percentuale": 0.39
+    },
+    {
+      "id": 258,
+      "nome": "Pellanda Paola",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 260,
+      "nome": "Comune di Miasino",
+      "capitale": 258.22,
+      "percentuale": 0.08
+    },
+    {
+      "id": 266,
+      "nome": "Palazzo Penotti Ubertini di Ubertini Stefano",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 275,
+      "nome": "Hotel Primavera srl",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 284,
+      "nome": "Centro Internazionale di Documentazione Alpina Terre Alta Oscellana",
+      "capitale": 129.11,
+      "percentuale": 0.04
+    },
+    {
+      "id": 295,
+      "nome": "Hotel Ristorante Miramonti di Balconi A.",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 300,
+      "nome": "New Energy Srl - Hotel Approdo",
+      "capitale": 390.0,
+      "percentuale": 0.13
+    },
+    {
+      "id": 303,
+      "nome": "Grand Hotel Majestic - S.A.V. SPA",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 307,
+      "nome": "Carillon Srl",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 308,
+      "nome": "Comune di San Maurizio d'Opaglio",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 310,
+      "nome": "Comune di Ameno",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 316,
+      "nome": "Comune di Antrona Schieranco",
+      "capitale": 390.0,
+      "percentuale": 0.13
+    },
+    {
+      "id": 317,
+      "nome": "Comune di Bolzano Novarese",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 322,
+      "nome": "Unione Montana della Valle Strona e delle Quarne",
+      "capitale": 486.4,
+      "percentuale": 0.16
+    },
+    {
+      "id": 323,
+      "nome": "Unione Montana del Cusio e del Mottarone",
+      "capitale": 3016.0,
+      "percentuale": 0.97
+    },
+    {
+      "id": 324,
+      "nome": "Unione del Lago Maggiore",
+      "capitale": 520.0,
+      "percentuale": 0.17
+    },
+    {
+      "id": 328,
+      "nome": "Comitato Provinciale UNPLI del VCO",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 329,
+      "nome": "Unione Montana delle valli dell'Ossola",
+      "capitale": 5256.8,
+      "percentuale": 1.69
+    },
+    {
+      "id": 330,
+      "nome": "Unione Montana Alta Ossola",
+      "capitale": 5286.67,
+      "percentuale": 1.7
+    },
+    {
+      "id": 332,
+      "nome": "Unione Montana della Valle Vigezzo",
+      "capitale": 1300.0,
+      "percentuale": 0.42
+    },
+    {
+      "id": 333,
+      "nome": "Comune di Borgomezzavalle",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 334,
+      "nome": "Comune di Montecrestese",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 335,
+      "nome": "Comune di Craveggia",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 338,
+      "nome": "Consorzio Lago Maggiore Holidays",
+      "capitale": 4420.0,
+      "percentuale": 1.42
+    },
+    {
+      "id": 340,
+      "nome": "Hotel Cortese - Riviere Srl",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 341,
+      "nome": "Unione Industriale del Verbano Cusio Ossola",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 344,
+      "nome": "Veneranda Biblioteca Ambrosiana",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 346,
+      "nome": "San Domenico Ski Srl",
+      "capitale": 2520.0,
+      "percentuale": 0.81
+    },
+    {
+      "id": 347,
+      "nome": "Comune di Ornavasso",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 349,
+      "nome": "Associazione Turistica Pro Loco di Gignese",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 351,
+      "nome": "Culture d'Insieme nel VCO",
+      "capitale": 130.0,
+      "percentuale": 0.04
+    },
+    {
+      "id": 352,
+      "nome": "P.L.P. SRL",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 353,
+      "nome": "Comune di Mergozzo",
+      "capitale": 1300.0,
+      "percentuale": 0.42
+    },
+    {
+      "id": 354,
+      "nome": "Comune di Ceppo Morelli",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 356,
+      "nome": "BluLago Leisure Srl",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 357,
+      "nome": "Terme di Premia",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 358,
+      "nome": "Navigazione Lago d'Orta Srl",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 359,
+      "nome": "Ristorante Italia - Gillo Sas di Ruffoni Stefano & C.",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 360,
+      "nome": "V&F Srl",
+      "capitale": 1000.0,
+      "percentuale": 0.32
+    },
+    {
+      "id": 361,
+      "nome": "Macugnaga Trasporti e Servizi società cooperativa",
+      "capitale": 1000.0,
+      "percentuale": 0.32
+    },
+    {
+      "id": 362,
+      "nome": "Accademia delle arti e del muro dipinto APS",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 364,
+      "nome": "Siav Srl Hotel la Palma",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 365,
+      "nome": "Divin Porcello di Sartoretti Massimo & C. sas",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 366,
+      "nome": "VCO Trasporti Srl",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 367,
+      "nome": "Camera di Commercio Monte Rosa Laghi Alto Piemonte",
+      "capitale": 1000.0,
+      "percentuale": 0.32
+    },
+    {
+      "id": 368,
+      "nome": "Domobianca Srl",
+      "capitale": 3500.0,
+      "percentuale": 1.12
+    },
+    {
+      "id": 369,
+      "nome": "Luigi Guffanti 1876 Srl",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 370,
+      "nome": "Cantine Garrone Srl",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 372,
+      "nome": "Halpe Srl",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 374,
+      "nome": "FGV SRL - Hotel Internazionale",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 375,
+      "nome": "Tree Snc di Manzetti Giuditta - Lago d'Orta Adventure Park Le Pigne",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 376,
+      "nome": "La Casera Srl",
+      "capitale": 620.0,
+      "percentuale": 0.2
+    },
+    {
+      "id": 377,
+      "nome": "Associazione Turistica Pro Loco Domodossola",
+      "capitale": 500.0,
+      "percentuale": 0.16
+    },
+    {
+      "id": 378,
+      "nome": "M.R.C. Srls Albergo Panorama",
+      "capitale": 260.0,
+      "percentuale": 0.08
+    },
+    {
+      "id": 379,
+      "nome": "Ca.Pri Srl",
+      "capitale": 194.11,
+      "percentuale": 0.06
+    }
+  ]
+}

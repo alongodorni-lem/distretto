@@ -17,7 +17,22 @@ services:
       - path: /arpa/*
         name: Cache-Control
         value: no-store
+      - path: /admin
+        name: Cache-Control
+        value: no-store
+      - path: /admin/*
+        name: Cache-Control
+        value: no-store
+      - path: /admin.html
+        name: Cache-Control
+        value: no-store
     routes:
+      - type: rewrite
+        source: /admin
+        destination: /admin.html
+      - type: rewrite
+        source: /admin/
+        destination: /admin.html
       - type: rewrite
         source: /ddl/*
         destination: https://www.distrettolaghi.it/*

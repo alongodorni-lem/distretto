@@ -1,0 +1,109 @@
+{
+  "fonte": "iat 2025.xlsx",
+  "nota": "La quota IAT 2026 coincide con il Totale 2025 del foglio iat 2025.xlsx. È un beneficio ricevuto dai Comuni per la gestione degli uffici IAT, non capitale versato.",
+  "totale2025Foglio": 270001.0,
+  "uffici": [
+    {
+      "voce": "Verbania",
+      "comuni": [
+        "Verbania"
+      ],
+      "capitaleFoglio": 15249.98,
+      "totale2025": 51195.06112832761,
+      "quota2026": 51195.06112832761,
+      "condiviso": false
+    },
+    {
+      "voce": "Arona",
+      "comuni": [
+        "Arona"
+      ],
+      "capitaleFoglio": 38247.48,
+      "totale2025": 62962.52984776152,
+      "quota2026": 62962.52984776152,
+      "condiviso": false
+    },
+    {
+      "voce": "Baveno",
+      "comuni": [
+        "Baveno"
+      ],
+      "capitaleFoglio": 10970.8,
+      "totale2025": 47898.31076739068,
+      "quota2026": 47898.31076739068,
+      "condiviso": false
+    },
+    {
+      "voce": "Cannobio/Oggebbio/Trarego",
+      "comuni": [
+        "Cannobio",
+        "Oggebbio",
+        "Trarego Viggiona"
+      ],
+      "capitaleFoglio": 3640,
+      "totale2025": 33706.13754842426,
+      "quota2026": 33706.13754842426,
+      "condiviso": true
+    },
+    {
+      "voce": "Orta San Giulio",
+      "comuni": [
+        "Orta San Giulio"
+      ],
+      "capitaleFoglio": 5164.4,
+      "totale2025": 16201.90317987758,
+      "quota2026": 16201.90317987758,
+      "condiviso": false
+    },
+    {
+      "voce": "Santa Maria Maggiore",
+      "comuni": [
+        "Santa Maria Maggiore"
+      ],
+      "capitaleFoglio": 2360,
+      "totale2025": 20959.446772974043,
+      "quota2026": 20959.446772974043,
+      "condiviso": false
+    },
+    {
+      "voce": "Formazza",
+      "comuni": [
+        "Formazza"
+      ],
+      "capitaleFoglio": 2253.33,
+      "totale2025": 11205.27880670799,
+      "quota2026": 11205.27880670799,
+      "condiviso": false
+    },
+    {
+      "voce": "Mergozzo",
+      "comuni": [
+        "Mergozzo"
+      ],
+      "capitaleFoglio": 1300,
+      "totale2025": 7482.871138488758,
+      "quota2026": 7482.871138488758,
+      "condiviso": false
+    },
+    {
+      "voce": "Malesco",
+      "comuni": [
+        "Malesco"
+      ],
+      "capitaleFoglio": 520,
+      "totale2025": 9616.099275067636,
+      "quota2026": 9616.099275067636,
+      "condiviso": false
+    },
+    {
+      "voce": "Macugnaga",
+      "comuni": [
+        "Macugnaga"
+      ],
+      "capitaleFoglio": 500,
+      "totale2025": 8773.361534979913,
+      "quota2026": 8773.361534979913,
+      "condiviso": false
+    }
+  ]
+}
