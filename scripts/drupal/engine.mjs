@@ -299,9 +299,16 @@ export async function runSync(options = {}) {
     mediaRefreshed: 0,
     translations: 0,
     relatedUpdated: 0,
+    byType: {},
     errors: [],
     keptPrevious: false,
     deploy: null,
+  };
+
+  const bump = (type, lang, field) => {
+    if (lang !== "it") return;
+    result.byType[type] ||= { added: 0, updated: 0, removed: 0, seen: 0 };
+    result.byType[type][field] += 1;
   };
 
   await ensureDirs();
@@ -365,18 +372,25 @@ export async function runSync(options = {}) {
             if (byId.has(node.id) && !dryRun) {
               byId.delete(node.id);
               result.removed += 1;
+              bump(type, lang, "removed");
             }
             continue;
           }
           const incoming = applyOverrides(normalize(type, node, included, lang), overrides);
+          if (lang === "it") {
+            result.byType[type] ||= { added: 0, updated: 0, removed: 0, seen: 0 };
+            result.byType[type].seen += 1;
+          }
           const current = byId.get(node.id);
           if (!current) {
             byId.set(node.id, incoming);
             result.added += 1;
+            bump(type, lang, "added");
             if (lang !== "it") result.translations += 1;
           } else if (fingerprint(current) !== fingerprint(incoming) || current.changed !== incoming.changed) {
             byId.set(node.id, mergeDrupalItem(current, incoming));
             result.updated += 1;
+            bump(type, lang, "updated");
             if (lang !== "it") result.translations += 1;
           } else {
             result.unchanged += 1;
@@ -392,12 +406,14 @@ export async function runSync(options = {}) {
               if (fetched.node?.attributes?.status === false) {
                 byId.delete(item.uuid);
                 result.removed += 1;
+                bump(type, lang, "removed");
                 continue;
               }
               const incoming = applyOverrides(normalize(type, fetched.node, fetched.included, lang), overrides);
               byId.set(item.uuid, mergeDrupalItem(item, incoming));
               result.mediaRefreshed += 1;
               result.updated += 1;
+              bump(type, lang, "updated");
             } catch (error) {
               result.errors.push({ type, lang, uuid: item.uuid, message: error.message });
             }
@@ -431,6 +447,7 @@ export async function runSync(options = {}) {
               if (!publishedIds.has(uuid)) {
                 byId.delete(uuid);
                 result.removed += 1;
+                bump(type, lang, "removed");
               }
             }
             for (const row of published) {
@@ -442,6 +459,7 @@ export async function runSync(options = {}) {
                   const incoming = applyOverrides(normalize(type, fetched.node, fetched.included, lang), overrides);
                   byId.set(row.uuid, mergeDrupalItem(current, incoming));
                   result.updated += 1;
+                  bump(type, lang, "updated");
                   result.relatedUpdated += 1;
                 } catch (error) {
                   result.errors.push({ type, lang, uuid: row.uuid, message: error.message });
@@ -452,6 +470,7 @@ export async function runSync(options = {}) {
                   if (fetched.missing || !fetched.node || fetched.node.attributes?.status === false) continue;
                   byId.set(row.uuid, applyOverrides(normalize(type, fetched.node, fetched.included, lang), overrides));
                   result.added += 1;
+                  bump(type, lang, "added");
                 } catch (error) {
                   result.errors.push({ type, lang, uuid: row.uuid, message: error.message });
                 }

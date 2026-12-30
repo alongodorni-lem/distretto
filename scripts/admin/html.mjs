@@ -76,6 +76,9 @@ export function page(title, body) {
     form{display:inline} button{margin:.25rem .4rem .25rem 0;padding:.45rem .7rem;cursor:pointer}
     pre{background:#f6f7f8;padding:1rem;overflow:auto} .wrap{overflow:visible;max-width:100%}
     .login{max-width:28rem} input[type=password]{padding:.45rem;width:100%;margin:.4rem 0 0.8rem}
+    .sync-status{margin:.7rem 0 .3rem;font-weight:600}
+    .sync-report{margin:.2rem 0 1rem}
+    .sync-report li{margin:.15rem 0}
     .num{text-align:right;white-space:normal}
     .inc{display:block;margin-top:.15rem;color:#0b6b3a;font-weight:600;font-size:11px;white-space:normal}
     table.soci col.nome{width:11%} table.soci col.cap{width:8.5%} table.soci col.pct{width:4%}
@@ -102,11 +105,123 @@ export function loginPage({ error = "", action = "/riservato", note = "Pagina lo
     </div>`);
 }
 
+export const TYPE_LABELS = {
+  evento: "eventi",
+  luogo: "luoghi",
+  percorso_outdoor: "percorsi outdoor",
+  struttura: "strutture ricettive",
+  ispirazione: "ispirazioni",
+  prodotto_enogastronomico: "prodotti enogastronomici",
+  ricetta: "ricette",
+  webcam: "webcam",
+  ebook: "e-book",
+  article: "articoli",
+  page: "pagine",
+  categoria: "categorie",
+  sottocategoria: "sottocategorie",
+  news_media_room: "news",
+  foto_mediaroom: "foto media room",
+  video_mediaroom: "video media room",
+  press_media_room: "comunicati stampa",
+  monti_e_laghi_today: "articoli Laghi e Monti Today",
+  amministrazione_trasparente: "voci di amministrazione trasparente",
+};
+
+export function syncReportHtml(report = {}) {
+  const byType = report.byType || {};
+  const rows = Object.keys(TYPE_LABELS).map((type) => {
+    const counts = byType[type] || { added: 0, updated: 0, removed: 0, seen: 0 };
+    const label = TYPE_LABELS[type];
+    const removed = counts.removed ? ` · rimossi: ${counts.removed}` : "";
+    const seen = counts.seen ? ` · trovati dal 25 dicembre: ${counts.seen}` : "";
+    return `<li>Nuovi ${escapeHtml(label)} importati: ${counts.added || 0} · aggiornati: ${counts.updated || 0}${removed}${seen}</li>`;
+  }).join("");
+  const deployNote = report.deploy?.skipped
+    ? `Pubblicazione non avviata: ${report.deploy.reason || "deploy non disponibile"}.`
+    : "La pubblicazione del sito è partita: al termine della build il portale mostrerà i contenuti aggiornati.";
+  const eventi = byType.evento || { added: 0, updated: 0, removed: 0, seen: 0 };
+  return `<div class="sync-report"><p><strong>Eventi dal 25 dicembre: ${eventi.seen || 0}</strong> · nuovi eventi importati: ${eventi.added || 0} · eventi aggiornati: ${eventi.updated || 0}</p><ul>${rows}</ul><p>${deployNote}</p></div>`;
+}
+
 export function actionForms({ local = true, live = false } = {}) {
   if (live) {
     return `
     <p class="note">Aggiorna adesso importa i contenuti Drupal creati o modificati dal 25 dicembre 2026 e pubblica il sito. L'import parte solo quando premi il pulsante.</p>
-    <form method="post" action="/admin/azione"><input type="hidden" name="azione" value="sync"><button>Aggiorna adesso</button></form>`;
+    <form id="sync-form" method="post" action="/admin/azione"><input type="hidden" name="azione" value="sync"><button id="sync-button">Aggiorna adesso</button></form>
+    <p id="sync-status" class="sync-status" hidden></p>
+    <div id="sync-report"></div>
+    <script>
+    (() => {
+      const form = document.getElementById("sync-form");
+      const button = document.getElementById("sync-button");
+      const status = document.getElementById("sync-status");
+      const report = document.getElementById("sync-report");
+      if (!form || !button || !status || !report) return;
+      let timer = 0;
+      const show = (text, kind) => {
+        status.hidden = false;
+        status.className = "sync-status " + (kind || "");
+        status.textContent = text;
+      };
+      const renderDone = (payload) => {
+        button.disabled = false;
+        if (payload.status === "error") {
+          show(payload.message || "Importazione non riuscita.", "err");
+          report.innerHTML = "";
+          return;
+        }
+        show("Importazione completata.", "ok");
+        report.innerHTML = payload.html || "";
+      };
+      const poll = async () => {
+        const response = await fetch("/admin/stato", { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) throw new Error("Stato aggiornamento non disponibile.");
+        const payload = await response.json();
+        if (payload.status === "running") {
+          show("Importazione in corso, attendere...", "");
+          timer = window.setTimeout(() => { poll().catch(fail); }, 2000);
+          return;
+        }
+        if (payload.status === "done" || payload.status === "error") renderDone(payload);
+      };
+      const fail = (error) => {
+        button.disabled = false;
+        show(error.message || "Importazione non riuscita.", "err");
+      };
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        report.innerHTML = "";
+        show("Importazione in corso, attendere...", "");
+        try {
+          const response = await fetch("/admin/azione", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
+            body: "azione=sync",
+          });
+          const payload = await response.json();
+          if (!response.ok && payload.status !== "running") throw new Error(payload.message || "Importazione non riuscita.");
+          await poll();
+        } catch (error) {
+          fail(error);
+        }
+      });
+      fetch("/admin/stato", { credentials: "same-origin", cache: "no-store" })
+        .then((response) => response.ok ? response.json() : null)
+        .then((payload) => {
+          if (!payload) return;
+          if (payload.status === "running") {
+            button.disabled = true;
+            show("Importazione in corso, attendere...", "");
+            poll().catch(fail);
+          } else if (payload.status === "done" || payload.status === "error") {
+            renderDone(payload);
+          }
+        })
+        .catch(() => {});
+    })();
+    </script>`;
   }
   if (!local) {
     return `
