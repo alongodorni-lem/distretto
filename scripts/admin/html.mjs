@@ -102,7 +102,12 @@ export function loginPage({ error = "", action = "/riservato", note = "Pagina lo
     </div>`);
 }
 
-export function actionForms({ local = true } = {}) {
+export function actionForms({ local = true, live = false } = {}) {
+  if (live) {
+    return `
+    <p class="note">Aggiorna adesso importa i contenuti Drupal creati o modificati dal 25 dicembre 2026 e pubblica il sito. L'import parte solo quando premi il pulsante.</p>
+    <form method="post" action="/admin/azione"><input type="hidden" name="azione" value="sync"><button>Aggiorna adesso</button></form>`;
+  }
   if (!local) {
     return `
     <p class="note">Le azioni di aggiornamento restano solo sulla dashboard locale protetta. Questa copia online è uno snapshot in sola lettura e non avvia importazioni né deploy.</p>
@@ -210,11 +215,14 @@ export function dashboardBody({
   lastCheck = {},
   log = { entries: [] },
   local = true,
+  live = false,
   generatedAt = "",
 } = {}) {
   const rows = Object.entries(status?.counts || {}).map(([type, count]) => `<tr><td>${escapeHtml(type)}</td><td>${count}</td></tr>`).join("");
   const errors = [...(lastSync.errors || []), ...(status?.state?.lastError ? [{ message: status.state.lastError }] : [])];
-  const intro = local
+  const intro = live
+    ? "Dashboard live. Aggiorna adesso importa da Drupal i contenuti creati o modificati dal 25 dicembre 2026 e pubblica il sito. Regione Piemonte è esclusa dai conteggi e dalle medie. Provincia di Novara e Provincia del VCO non sono abbinate ai contenuti del portale."
+    : local
     ? "Dashboard locale. Non è indicizzabile e non avvia deploy pubblici. Regione Piemonte è esclusa dai conteggi e dalle medie. Provincia di Novara e Provincia del VCO non sono abbinate ai contenuti del portale."
     : `Snapshot riservato pubblicato sul sito statico${generatedAt ? ` il ${escapeHtml(generatedAt)}` : ""}. Non è indicizzabile. Le azioni di aggiornamento restano solo in locale. Regione Piemonte è esclusa dai conteggi e dalle medie. Provincia di Novara e Provincia del VCO non sono abbinate ai contenuti del portale.`;
   const drupalBlock = local && status
@@ -242,6 +250,8 @@ export function dashboardBody({
     <h2>Ultimo controllo differenze</h2>
     <pre>${escapeHtml(JSON.stringify({ hasChanges: lastCheck.hasChanges, added: lastCheck.added?.length, updated: lastCheck.updated?.length, errors: lastCheck.errors }, null, 2))}</pre>
     <p><form method="post" action="/riservato/esci"><button>Esci</button></form></p>`
+    : live
+    ? `<p><form method="post" action="/admin/esci"><button>Esci</button></form></p>`
     : `<p><button type="button" id="admin-logout">Esci</button></p>`;
 
   return `
@@ -249,7 +259,7 @@ export function dashboardBody({
     <p class="note">${intro}</p>
     ${drupalBlock}
     <h2>Azioni</h2>
-    ${actionForms({ local })}
+    ${actionForms({ local, live })}
     <h2>Contenuti pubblicati sul portale</h2>
     <p>Attrattori (luoghi): ${report.publishedTotals.attrattori} · Eventi online: ${report.publishedTotals.eventiOnline} · Eventi passati: ${report.publishedTotals.eventiPassati} · Strutture ricettive: ${report.publishedTotals.strutture} · Eventi senza data: ${report.publishedTotals.eventiSenzaData}</p>
     ${archiveTable}

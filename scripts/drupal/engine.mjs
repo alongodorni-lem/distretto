@@ -327,7 +327,7 @@ export async function runSync(options = {}) {
 
     const overrides = await loadOverrides();
     const sinceBase = state.groups?.[group]?.lastSuccessAt || state.lastSuccessAt || (await readJson(path.join(ARCHIVE_ROOT, "manifest.json"), {})).importedAt || "";
-    const since = reconcile ? "" : isoMinus(sinceBase, OVERLAP_MS);
+    const since = reconcile ? "" : (options.since || isoMinus(sinceBase, OVERLAP_MS));
     result.since = since;
 
     const mediaFiles = reconcile || !since ? [] : await changedFiles(since).catch((error) => {

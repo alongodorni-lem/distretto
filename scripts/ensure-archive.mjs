@@ -55,6 +55,10 @@ if (process.env.DATABASE_URL) {
 if (!archiveReady()) {
   console.log("Archivio Drupal assente o incompleto: importo i contenuti.");
   run("scripts/drupal/import.mjs");
+} else if (process.env.DRUPAL_SYNC_SINCE) {
+  console.log(`Archivio presente: sincronizzo i contenuti creati o modificati dal ${process.env.DRUPAL_SYNC_SINCE}.`);
+  const sync = spawnSync(process.execPath, ["scripts/drupal/sync.mjs", `--since=${process.env.DRUPAL_SYNC_SINCE}`], { stdio: "inherit" });
+  if (sync.status) process.exit(sync.status || 1);
 } else if (!categoriesReady()) {
   console.log("Categorie Drupal assenti: riallineo luoghi, percorsi e sapori.");
   for (const type of ["categoria", "sottocategoria", "luogo", "percorso_outdoor", "ricetta", "prodotto_enogastronomico", "ispirazione"]) {

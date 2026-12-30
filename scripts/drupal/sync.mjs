@@ -14,6 +14,7 @@ try {
     types,
     langs,
     dryRun: hasFlag("--dry-run"),
+    since: argValue("--since") || process.env.DRUPAL_SYNC_SINCE || "",
     deploy: hasFlag("--deploy") || process.env.RENDER_SYNC_DEPLOY === "true",
   });
   console.log(JSON.stringify({
