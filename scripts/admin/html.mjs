@@ -127,26 +127,47 @@ export const TYPE_LABELS = {
   amministrazione_trasparente: "voci di amministrazione trasparente",
 };
 
+export function formatRome(iso) {
+  const time = Date.parse(iso || "");
+  if (Number.isNaN(time)) return "";
+  return new Date(time).toLocaleString("it-IT", {
+    timeZone: "Europe/Rome",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
 export function syncReportHtml(report = {}) {
   const byType = report.byType || {};
   const rows = Object.keys(TYPE_LABELS).map((type) => {
     const counts = byType[type] || { added: 0, updated: 0, removed: 0, seen: 0 };
     const label = TYPE_LABELS[type];
     const removed = counts.removed ? ` · rimossi: ${counts.removed}` : "";
-    const seen = counts.seen ? ` · trovati dal 25 dicembre: ${counts.seen}` : "";
+    const seen = counts.seen ? ` · trovati dall'ultimo aggiornamento: ${counts.seen}` : "";
     return `<li>Nuovi ${escapeHtml(label)} importati: ${counts.added || 0} · aggiornati: ${counts.updated || 0}${removed}${seen}</li>`;
   }).join("");
   const deployNote = report.deploy?.skipped
     ? `Pubblicazione non avviata: ${report.deploy.reason || "deploy non disponibile"}.`
     : "La pubblicazione del sito è partita: al termine della build il portale mostrerà i contenuti aggiornati.";
   const eventi = byType.evento || { added: 0, updated: 0, removed: 0, seen: 0 };
-  return `<div class="sync-report"><p><strong>Eventi dal 25 dicembre: ${eventi.seen || 0}</strong> · nuovi eventi importati: ${eventi.added || 0} · eventi aggiornati: ${eventi.updated || 0}</p><ul>${rows}</ul><p>${deployNote}</p></div>`;
+  const from = formatRome(report.since);
+  const last = formatRome(report.lastSuccessAt);
+  const windowNote = from ? `<p>Contenuti creati o modificati dal ${escapeHtml(from)}.</p>` : "";
+  const lastNote = last ? `<p>Ultimo aggiornamento: ${escapeHtml(last)}. Il prossimo Aggiorna partirà da questo momento.</p>` : "";
+  return `<div class="sync-report">${windowNote}<p><strong>Eventi dall'ultimo aggiornamento: ${eventi.seen || 0}</strong> · nuovi eventi importati: ${eventi.added || 0} · eventi aggiornati: ${eventi.updated || 0}</p><ul>${rows}</ul>${lastNote}<p>${deployNote}</p></div>`;
 }
 
-export function actionForms({ local = true, live = false } = {}) {
+export function actionForms({ local = true, live = false, lastUpdateAt = "" } = {}) {
   if (live) {
+    const lastLabel = formatRome(lastUpdateAt);
+    const note = lastLabel
+      ? `Ultimo aggiornamento: ${lastLabel}. Aggiorna adesso importa i contenuti Drupal creati o modificati da quel momento e pubblica il sito. L'import parte solo quando premi il pulsante.`
+      : "Ultimo aggiornamento non ancora registrato. Aggiorna adesso importa i contenuti Drupal e pubblica il sito. L'import parte solo quando premi il pulsante.";
     return `
-    <p class="note">Aggiorna adesso importa i contenuti Drupal creati o modificati dal 25 dicembre 2026 e pubblica il sito. L'import parte solo quando premi il pulsante.</p>
+    <p class="note" id="sync-since-note">${escapeHtml(note)}</p>
     <form id="sync-form" method="post" action="/admin/azione"><input type="hidden" name="azione" value="sync"><button id="sync-button">Aggiorna adesso</button></form>
     <p id="sync-status" class="sync-status" hidden></p>
     <div id="sync-report"></div>
@@ -172,6 +193,10 @@ export function actionForms({ local = true, live = false } = {}) {
         }
         show("Importazione completata.", "ok");
         report.innerHTML = payload.html || "";
+        const note = document.getElementById("sync-since-note");
+        if (note && payload.lastUpdateLabel) {
+          note.textContent = "Ultimo aggiornamento: " + payload.lastUpdateLabel + ". Aggiorna adesso importa i contenuti Drupal creati o modificati da quel momento e pubblica il sito. L'import parte solo quando premi il pulsante.";
+        }
       };
       const poll = async () => {
         const response = await fetch("/admin/stato", { credentials: "same-origin", cache: "no-store" });
@@ -332,11 +357,12 @@ export function dashboardBody({
   local = true,
   live = false,
   generatedAt = "",
+  lastUpdateAt = "",
 } = {}) {
   const rows = Object.entries(status?.counts || {}).map(([type, count]) => `<tr><td>${escapeHtml(type)}</td><td>${count}</td></tr>`).join("");
   const errors = [...(lastSync.errors || []), ...(status?.state?.lastError ? [{ message: status.state.lastError }] : [])];
   const intro = live
-    ? "Dashboard live. Aggiorna adesso importa da Drupal i contenuti creati o modificati dal 25 dicembre 2026 e pubblica il sito. Regione Piemonte è esclusa dai conteggi e dalle medie. Provincia di Novara e Provincia del VCO non sono abbinate ai contenuti del portale."
+    ? "Dashboard live. Aggiorna adesso importa da Drupal i contenuti creati o modificati dall'ultimo aggiornamento e pubblica il sito. Regione Piemonte è esclusa dai conteggi e dalle medie. Provincia di Novara e Provincia del VCO non sono abbinate ai contenuti del portale."
     : local
     ? "Dashboard locale. Non è indicizzabile e non avvia deploy pubblici. Regione Piemonte è esclusa dai conteggi e dalle medie. Provincia di Novara e Provincia del VCO non sono abbinate ai contenuti del portale."
     : `Snapshot riservato pubblicato sul sito statico${generatedAt ? ` il ${escapeHtml(generatedAt)}` : ""}. Non è indicizzabile. Le azioni di aggiornamento restano solo in locale. Regione Piemonte è esclusa dai conteggi e dalle medie. Provincia di Novara e Provincia del VCO non sono abbinate ai contenuti del portale.`;
@@ -374,7 +400,7 @@ export function dashboardBody({
     <p class="note">${intro}</p>
     ${drupalBlock}
     <h2>Azioni</h2>
-    ${actionForms({ local, live })}
+    ${actionForms({ local, live, lastUpdateAt })}
     <h2>Contenuti pubblicati sul portale</h2>
     <p>Attrattori (luoghi): ${report.publishedTotals.attrattori} · Eventi online: ${report.publishedTotals.eventiOnline} · Eventi passati: ${report.publishedTotals.eventiPassati} · Strutture ricettive: ${report.publishedTotals.strutture} · Eventi senza data: ${report.publishedTotals.eventiSenzaData}</p>
     ${archiveTable}

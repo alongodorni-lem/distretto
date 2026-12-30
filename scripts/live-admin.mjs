@@ -6,14 +6,14 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { triggerDeployHook } from "./drupal/deploy-hook.mjs";
 import { buildAdminReport } from "./admin/report.mjs";
-import { dashboardBody, escapeHtml, loginPage, page, syncReportHtml } from "./admin/html.mjs";
+import { dashboardBody, escapeHtml, formatRome, loginPage, page, syncReportHtml } from "./admin/html.mjs";
 
 await loadEnvFile();
 
 const port = Number(process.env.PORT || process.env.ADMIN_PORT || 4330);
 const host = process.env.ADMIN_HOST || "0.0.0.0";
 const password = process.env.ADMIN_PASSWORD || "";
-const syncSince = process.env.DRUPAL_SYNC_SINCE || "2026-12-25T00:00:00+01:00";
+const fallbackSince = "2026-12-25T00:00:00+01:00";
 const sessions = new Map();
 const SESSION_MS = 12 * 60 * 60 * 1000;
 let running = false;
@@ -99,6 +99,20 @@ function cookie(session) {
   return `admin_session=${session}; HttpOnly; SameSite=Lax; Path=/;${secure}`;
 }
 
+function readJsonFile(file) {
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+function lastUpdateAt() {
+  const state = readJsonFile(path.join("data/archive", "sync-state.json"));
+  const manifest = readJsonFile(path.join("data/archive", "manifest.json"));
+  return state.lastSuccessAt || manifest.importedAt || fallbackSince;
+}
+
 function archiveReady() {
   const required = { evento: 100, luogo: 50, struttura: 50 };
   return Object.entries(required).every(([type, min]) => {
@@ -151,16 +165,20 @@ async function runUpdate() {
   running = true;
   job = { status: "running", startedAt: new Date().toISOString() };
   try {
+    const since = lastUpdateAt();
     const sync = archiveReady()
-      ? await runNode("scripts/drupal/sync.mjs", [`--since=${syncSince}`])
+      ? await runNode("scripts/drupal/sync.mjs", [`--since=${since}`])
       : await runNode("scripts/drupal/import.mjs");
     if (sync.code !== 0) throw new Error(sync.out || "Sincronizzazione Drupal non riuscita");
     const result = parseSyncResult(sync.out) || { byType: {}, added: 0, updated: 0, removed: 0 };
-    const deploy = await triggerDeployHook({ reason: `admin-sync-since-${syncSince}` });
-    const report = { ...result, deploy };
+    const deploy = await triggerDeployHook({ reason: `admin-sync-since-${since}` });
+    const updatedAt = lastUpdateAt();
+    const report = { ...result, since: result.since || since, lastSuccessAt: updatedAt, deploy };
     job = {
       status: "done",
       finishedAt: new Date().toISOString(),
+      lastSuccessAt: updatedAt,
+      lastUpdateLabel: formatRome(updatedAt),
       report,
       html: syncReportHtml(report),
     };
@@ -182,6 +200,7 @@ async function dashboardHtml() {
     local: false,
     live: true,
     generatedAt: new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" }),
+    lastUpdateAt: lastUpdateAt(),
   });
   return page("Area riservata", body);
 }

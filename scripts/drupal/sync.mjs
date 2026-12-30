@@ -24,6 +24,7 @@ try {
     added: result.added,
     updated: result.updated,
     removed: result.removed,
+    since: result.since || "",
     byType: result.byType || {},
     mediaRefreshed: result.mediaRefreshed,
     translations: result.translations,
