@@ -7,11 +7,11 @@
   },
   "copertura": {
     "finestraGiorni": 365,
-    "facebookUltimi12Mesi": 264,
+    "facebookUltimi12Mesi": 299,
     "instagramUltimi12Mesi": 12,
-    "facebookLettiSessione": 275,
-    "postArchivio": 276,
-    "nota": "Lettura Facebook della pagina Distretto dal 2026-03-18 al 2027-01-01 con sessione già autenticata. La raccolta visibile è stata interrotta prima del 2026-01-02. Il tentativo headless ha incontrato il muro di accesso. I post Instagram e i post Facebook già in archivio restano. Peso social = 1."
+    "facebookLettiSessione": 299,
+    "postArchivio": 311,
+    "nota": "Lettura Facebook della pagina Distretto dal 2026-01-02 al 2027-01-01. Il tratto dal 2026-01-02 al 2026-03-17 è stato letto con OCR dalla sessione già aperta: i testi sono parziali e alcuni giorni non hanno un post distinto. Dal 2026-03-18 al 2027-01-01 restano i post già in archivio. Peso social = 1."
   },
   "posts": [
     {
@@ -1669,6 +1669,216 @@
       "canale": "facebook",
       "data": "2026-03-18",
       "testo": "Parte oggi il 𝐕𝐢𝐚 𝐒𝐭𝐨𝐜𝐤𝐚𝐥𝐩𝐞𝐫, il progetto Interreg Italia-Svizzera che rilancia l’𝐚𝐧𝐭𝐢𝐜𝐚 𝐫𝐨𝐭𝐭𝐚 𝐝𝐞𝐥 𝐒𝐞𝐦𝐩𝐢𝐨𝐧𝐞. L’iniziativa del capofila italiano"
+    },
+    {
+      "id": "fb-2026-03-17-277",
+      "canale": "facebook",
+      "data": "2026-03-17",
+      "testo": "il video turistico promozionale presentato venerdì scorso dall'Amministrazione comunale è online sul canale youtube del Comune di Crevoladossola Buona visione a tutti!!"
+    },
+    {
+      "id": "fb-2026-03-17-278",
+      "canale": "facebook",
+      "data": "2026-03-17",
+      "testo": "Il Comune di Crevoladossola presenta il video turistico promozionale, nato da un'idea dell'amministrazione comunale! Lo trovate anche è online sul canale youtube del Comune! Buona visione a tutti!! Comune di Crevoladossola"
+    },
+    {
+      "id": "fb-2026-03-16-279",
+      "canale": "facebook",
+      "data": "2026-03-16",
+      "testo": "Oggi \"parla di noi\" il web magazine @bici.STYLE, che tratta di cicloturismo, viaggi in bici e benessere in bicicletta, con un interessante articolo di Andrea Cottini dedicato alla scoperta del Lago d'Orta in sella alla due ruote! Leggete qui l'articolo completo"
+    },
+    {
+      "id": "fb-2026-03-12-280",
+      "canale": "facebook",
+      "data": "2026-03-12",
+      "testo": "“LaXURY” sui laghi piemontesi: tra autenticità ed emozioni, vi proponiamo un’esperienza di completo benessere per il nuovo concetto di lusso in vacanza! Tra i laghi Maggiore, d’Orta, di Mergozzo e le valli dell’Ossola, il nuovo vero lusso è concedersi un soggiorno esperienziale di completo well-being, in ogni stagione. Ampi orizzonti ove tocchi di cultura, assaggi di gusto, proposte outdoor, eccellenze artigianali e un’ottima accoglienza dal risvolto green regalano il lusso di una vacanza totalizzante: oggi vi portiamo, per continuare il nostro viaggio, nei nostri borghi lacustri d’eccellenza, dove la storia e la pietra sussurrano racconti d'altri tempi in riva all'acqua. Il viaggio prosegue verso i borghi che si specchiano ed eleganti si riflettono sulle acque dei nostri laghi: gioielli come Arona, Cannero Riviera, Cannobio, Mergozzo e Orta San Giulio. Qui, tra le “Bandiere Arancioni del Touring Club Italiano” e i “Borghi più Belli d'Italia”, l'arte e la storia si fondono con la natura in uno stile di vita senza tempo. Passeggiare tra piazze accoglienti e palazzi eleganti significa immergersi in una 'Dolce Vita' fatta di artigianato di qualità, eccellenze enogastronomiche e un’accoglienza boutique ricercata. Sono piccoli mondi antichi che hanno ispirato poeti e donato marmi preziosi al Duomo di Milano, dove ogni scorcio è una promessa di bellezza, tutela e autentica ospitalità. Il lusso è la chance di abitare un tempo diluito, approfittando di luoghi dove la bellezza e la sostenibilità si fondono in uno stile di vacanza unico. È la nostra personale visione della Dolce Vita: un’esperienza che non finisce con il rientro, ma lascia un piacevole strascico di felicità nel quotidiano. Per approfondimenti sulla nostra proposta LaXURY Archivio Fotografico Distretto Turistico dei Laghi Foto di Foto di"
+    },
+    {
+      "id": "fb-2026-03-12-281",
+      "canale": "facebook",
+      "data": "2026-03-12",
+      "testo": "Riparte la stagione di Terre Borromeo: tutte le esperienze da vivere sul Lago Maggiore! L’apertura dei siti museali e dei parchi è fissata per oggi, giovedì 12 marzo (con stagione prolungata fino all'8 novembre)! Le Isole Borromee, il Parco Pallavicino, il Parco del Mottarone e i Castelli di Cannero vi aspettano per accogliervi in un magico mondo di bellezza e autenticità. Isole Borromee Sull’Isola Bella sbarca una novità tecnologica: nel percorso museale a Palazzo Borromeo entra RoBee, un robot che seguirà i visitatori tra le sale e supporterà le guide, rispondendo a domande e curiosità. Il giardino barocco all’italiana resta un must-see con le sue scenografiche architetture, le collezioni botaniche e le fioriture. Sull’Isola Madre, la più grande dell’arcipelago e la più esotica, il pubblico potrà tornare ad ammirare le collezioni botaniche uniche che offre l’isola. Il primo appuntamento sarà con le camelie. I Castelli di Cannero Dopo l’inaugurazione dello scorso anno, i Castelli di Cannero - al largo della costa piemontese, in direzione del confine svizzero - proseguono la loro rinascita culturale. L’esperienza museale a cielo aperto, ambientata tra gli spazi restaurati della fortezza quattrocentesca, è stata di recente premiata con il Gold - Design Intelligence Award (Dia) 2025 della China Academy of Art nella categoria Cultural Innovation. Il riconoscimento valorizza il nuovo concetto di audioguida Cannero Walking Tales (realizzato da Dotdotdot). I parchi Per chi sogna una full immersion di pace e meraviglia nella natura, la risposta è l’oasi di Parco Pallavicino. Il giardino con fioriture e alberi secolari, la fattoria e le aree in cui vivono numerose specie di animali - dagli alpaca alle mucche Galloway, dai canguri ai daini - danno vita ad uno scenario sorprendente, in particolare per i più piccoli. A loro sono dedicate diverse iniziative educative e ludiche. Tra le novità del parco spiccano due pulcini di pappagalli Ara, nati ad agosto per la prima volta al Parco, dal piumaggio variopinto e spettacolare. In continuità con le attività di salvataggio degli animali selvatici svolte da anni nel territorio del Verbano Cusio Ossola, Parco Pallavicino si prepara alla stagione primaverile con nuovi eventi di reimmissione in natura. Presto saranno liberati, dopo un percorso di cure, due piccoli roditori: un ghiro e un moscardino. Terre Borromeo ha pensato anche agli amanti dell’outdoor e dello sport. Il Parco del Mottarone offre divertimento e relax a tutta la famiglia con l’Adventure Park, il noleggio di MTB anche elettriche, il ristorante Rifugio Genziana in vetta e il Bar Stazione lungo la Strada Borromea. Una proposta ideale per chi desidera un’esperienza in montagna a contatto con la natura, nella purezza del bosco, tra escursioni in bicicletta o a piedi, arrampicate sugli alberi, viste mozzafiato e sapori della cucina locale. Per info e acquisti ticket, merchandising e prenotazioni Foto di e"
+    },
+    {
+      "id": "fb-2026-03-09-282",
+      "canale": "facebook",
+      "data": "2026-03-09",
+      "testo": "La primavera è alle porte e il fascino delle nostre isole e dei nostri giardini non è passato inosservato! Siamo felici di condividere il racconto di , che celebra le nostre aperture stagionali. Essere protagonisti sulla pagina ufficiale è per noi un grande orgoglio: un invito a scoprire il lato più autentico e luminoso dell'Italia. Pronti a lasciarvi ispirare? Trovate il post completo qui sotto! Italia.it Italia.it, account verificato"
+    },
+    {
+      "id": "fb-2026-03-09-283",
+      "canale": "facebook",
+      "data": "2026-03-09",
+      "testo": "C'è profumo di primavera nel nord del Piemonte: la natura si risveglia e il Lago Maggiore torna ad incantare! Dal 12 marzo l'Isola Bella, l'Isola Madre, i Castelli di Cannero e il Parco Pallavicino riaprono le porte per inaugurare la nuova stagione di visite. Dal 6 marzo nei weekend e dal 19 marzo tutti i giorni anche i Giardini Botanici di Villa Taranto, a Verbania Pallanza, vi accolgono con le prime, colorate fioriture primaverili . E con un solo biglietto potete aggiungere una tappa culturale al Museo del Paesaggio, tra capolavori pittorici e la gipsoteca di Paolo Troubetzkoy. . Spring is in the air in northern Piedmont: nature bursts back to life and Lake Maggiore once again works its magic! From March 12, Isola Bella, Isola Madre, the Castles of Cannero and Pallavicino Park reopen to welcome visitors for the new season. From March 6 (weekends only) and daily from March 19, the Botanical Gardens of Villa Taranto in Verbania Pallanza invite you to admire their first vibrant spring blooms . And with a single ticket, you can also include a cultural stop at the Museo del Paesaggio (Landscape Museum), home to remarkable paintings and the plaster cast collection of the sculptor Paolo Troubetzkoy. © Distretto Turistico dei Laghi - Ph. M.B. Cerini"
+    },
+    {
+      "id": "fb-2026-03-09-284",
+      "canale": "facebook",
+      "data": "2026-03-09",
+      "testo": "Cè profumo di primavera nel nord del Piemonte: la natura si risveglia e i Maggiore torna ad incantare! . Altro"
+    },
+    {
+      "id": "fb-2026-03-06-285",
+      "canale": "facebook",
+      "data": "2026-03-06",
+      "testo": "Verbania • Un viaggio tra i colori del mondo, senza lasciare il Lago Maggiore. S fioriture 2026 dei Giardini Botanici di Villa Taranto a Verbania! . Altro... Foto 0323 30416 infoturismo@distrettolaghi.it Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-03-06-286",
+      "canale": "facebook",
+      "data": "2026-03-06",
+      "testo": "Entra nella storia: visita il luogo dove nacque San Carlo Borromeo. LC Arona riapre i cancelli per la stagione 2026! O . Altro... Informazioni di contatto 0323 30416 infoturismo@distrettolaghi.it Foto Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-03-05-287",
+      "canale": "facebook",
+      "data": "2026-03-05",
+      "testo": "\"LaXURU\" sui eag.hi piemcntesi: tra autenticità ed emozioni, vi prc"
+    },
+    {
+      "id": "fb-2026-03-04-288",
+      "canale": "facebook",
+      "data": "2026-03-04",
+      "testo": "Sapevi che puoi guardare il Lago Maggiore dagli occhi di un Santo? @ Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-03-03-289",
+      "canale": "facebook",
+      "data": "2026-03-03",
+      "testo": "Berlino, Germania • BUONGIORNO BERLINO! Da oggi, martedì 3, a giovedì 5 marzo il Distretto Turistico dei Laghi è in IT l'immancabile appuntamento annuale per la promozione t... Altro... Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-03-03-290",
+      "canale": "facebook",
+      "data": "2026-03-03",
+      "testo": "La 190 edizione de GLI AGRUMI DI CANNERO RIVIERA proseguirà domenica 8 marzo con gli eventi clou! La manifestazione ha come tema \"rosso\". O . Altro... Foto Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-03-03-291",
+      "canale": "facebook",
+      "data": "2026-03-03",
+      "testo": "— a Cannero Rivie didannuc qiz»iera Comune di Riviera REGIONE 'PIEMONTE Dipartimento di Colture Arboree Università degli Studi di Torino II Parco degli Agrumi, allestito nel 2011, finanziato dal Comune di Cannero Riviera, dalla Regione Piemonte e dalla Comunità Montana del Verbano, nasce da un progetto di collaborazione tra il Comune e il Dipartimento di Colture Arboree dell'Università degli Studi di Torino, volto al recupero della tradizione agricola locale, oltre che ad un'indagine scientifica approfondita sulle carat- teristiche morfobiologiche degli agrumi del territorio cannerese The Citrus park, set up in 201 1 - financed by the municipality of Cannero Riviera, the Regione Piemonte and the Comunità Montana del Verbano - was creata/ from a collaboration project betueen the municipality and the Arboreal Culture Department Of the University of Turin. This project focu-sed on the recovery of the local awiculturui tradition , besides being based on a detailed scientific research of the morphobiological characteristics of Cannero' s Citrus"
+    },
+    {
+      "id": "fb-2026-03-03-292",
+      "canale": "facebook",
+      "data": "2026-03-03",
+      "testo": "— a Cannero Rivie Comune di Riviera REGIONE 'PIEMONTE Dipartimento di Colture Arboree Università degli Studi di Torino II Parco degli Agrumi, allestito nel 2011, finanziato dal Comune di Cannero Riviera, dalla Regione Piemonte e dalla Comunità Montana del Verbano, nasce da un progetto di collaborazione tra il Comune e il Dipartimento di Colture Arboree dell'Università degli Studi di Torino, volto al recupero della tradizione agricola locale, oltre che ad un'indagine scientifica approfondita sulle carat- teristiche morfobiologiche degli agrumi del territorio cannerese The Citrus park, set up in 201 1 - financed by the municipality of Cannero Riviera, the Regione Piemonte and the Comunità Montana del Verbano - was creata/ from a collaboration project betueen the municipality and the Arboreal Culture Department Of the University of Turin. This project focu-sed on the recovery of the local awiculturui tradition , besides being based on a detailed scientific research of the morphobiological characteristics of Cannero' s Citrus"
+    },
+    {
+      "id": "fb-2026-03-02-293",
+      "canale": "facebook",
+      "data": "2026-03-02",
+      "testo": "Tra il Lago Maggiore, il Lago d'Orta, il Lago di Mergozzo e le Valli dell'Ossc vero lusso ai giorni nostri è concedersi un soggiorno esperienziale di cornF Altro... Foto 0323 30416 infoturismo@distrettolaghi.it Vedi tutte le foto METTI UN • Distretto Turistico dei Laghi Maggiore, d'Orta, di Mergozzo e Valli ( limitato chi può commentare questo post. Distretto Turistico dei Laghi Maggiore, d'Orta, di Mergozzo e Vall"
+    },
+    {
+      "id": "fb-2026-03-02-294",
+      "canale": "facebook",
+      "data": "2026-03-02",
+      "testo": "\"LaXURU\" sui eag.hi piemcntesi: tra autenticità ed emozioni, vi prc un'esperienza di completo benessere per il nuovo concetto di lusso in vaci Tra i lagh... Altro"
+    },
+    {
+      "id": "fb-2026-02-25-295",
+      "canale": "facebook",
+      "data": "2026-02-25",
+      "testo": "La neve del Distretto Turistico dei Laghi e del comprensorio sciistico di Neveazzurra è su Vanity Fair Italia , richiestissimo magazine settimanale ec Condé Nas... Altro"
+    },
+    {
+      "id": "fb-2026-02-16-296",
+      "canale": "facebook",
+      "data": "2026-02-16",
+      "testo": "II Distretto Turistico dei Laghi promuove e valorizza, nel corso di tutte e 4 1 il prodotto outdoor estivo ed invernale del territorio. Altro... la LA STAMPA *tta a thx*axa b xi in n«turna Total Audience: Si.roo Tota I Audie 2.285.351"
+    },
+    {
+      "id": "fb-2026-02-13-297",
+      "canale": "facebook",
+      "data": "2026-02-13",
+      "testo": "La neve del Distretto Turistico dei Laghi e del comprensorio sciistico di Neveazzurra è su NEVEITALIA , la testata giornalistica online italiana e porl verticale s... Altro... NEVEITALIA.IT Domenica 1 febbraio alla scoperta del Mottarone tra neve abbo"
+    },
+    {
+      "id": "fb-2026-02-12-298",
+      "canale": "facebook",
+      "data": "2026-02-12",
+      "testo": "il Distretto Turistico dei Li presente alla BIT 2026 con proprio desk istituzionale all'interno dello Stanc P... Altro... ECCELLEF PIEMON DISTRETTO iemor Foto Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-02-12-299",
+      "canale": "facebook",
+      "data": "2026-02-12",
+      "testo": "il Distretto Turistico dei L presente alla BIT 2026 con proprio desk istituzionale all'interno dello Stanc . Altro... Foto Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-02-10-300",
+      "canale": "facebook",
+      "data": "2026-02-10",
+      "testo": "Cieli d'autore tra laghi e montagne Nel Golfo Borromeo, il confine tra l'oro dell'alba e il fuoco del tramonto si un gioco di riflessi che dal Mottaron... Altro"
+    },
+    {
+      "id": "fb-2026-02-02-301",
+      "canale": "facebook",
+      "data": "2026-02-02",
+      "testo": "II Distretto Turistico dei Laghi promuove e valorizza, nel corso di tutte e 4 1 il prodotto outdoor estivo ed invernale del territorio. Altro... LA STAMPA TGCOM24"
+    },
+    {
+      "id": "fb-2026-01-30-302",
+      "canale": "facebook",
+      "data": "2026-01-30",
+      "testo": "Dallo sci in pista al Parco del Mottarone in una veste invernale fii 40 cm di neve fresca, alla ciaspolata alla PIANA Dl VIGEZZO con vista moz sull... Altro... Foto 0323 30416 infoturismo@distrettolaghi.it Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-01-21-303",
+      "canale": "facebook",
+      "data": "2026-01-21",
+      "testo": "Sospesi tra acqua e cielo. Cè una magia silenziosa che avvolge le isole del Golfo Borromeo del Lago e le vette che le proteggono.... Altro... Commenta come Antonio Longo Dorni"
+    },
+    {
+      "id": "fb-2026-01-15-304",
+      "canale": "facebook",
+      "data": "2026-01-15",
+      "testo": "Ieri, mercoledì 14 gennaio, la torcia olimpica è passata proprio sotto le fin€ nostra sede, l'ATL e lo IAT del Distretto Turistico dei Laghi. Che energia!"
+    },
+    {
+      "id": "fb-2026-01-14-305",
+      "canale": "facebook",
+      "data": "2026-01-14",
+      "testo": "e, Mercoledì 14 Gennaio 2026 - IL VIAGGIO DELLA FIAMMA OLIMPICA SUL NOSTRO TERRITORIO! b . Altro"
+    },
+    {
+      "id": "fb-2026-01-14-306",
+      "canale": "facebook",
+      "data": "2026-01-14",
+      "testo": "In questa giornata magica di mercoledì 14 gennaio, la Fiamma Olim\\ incontrato un tedoforo d'eccezione, un vero gigante della nostra tradiziorm Italy, 28838 Piroscafo P... Altro... dell'Ossola @0istretto Turistico dei Laghi. Monti e V; t' Informazioni di contatto 0323 30416 infoturismo@distrettolaghi.it Foto Vedi tutte le foto"
+    },
+    {
+      "id": "fb-2026-01-13-307",
+      "canale": "facebook",
+      "data": "2026-01-13",
+      "testo": "e, Mercoledì 14 Gennaio 2026 - IL VIAGGIO DELLA FIAMMA OLIMPICA SUL NOSTRO TERRITORIO! b . Altro... IL VIAGGIO DELLA FIAMMA OLIMPICA"
+    },
+    {
+      "id": "fb-2026-01-12-308",
+      "canale": "facebook",
+      "data": "2026-01-12",
+      "testo": "Mercoledì 14 Gennaio 2026 - IL VIAGGIO DELLA FIAMMA OLIMPICA SUL NOSTRO TERRITORIO! b II . Altro... IL VIAGGIO DELLA FIAMMA OLIMPICA Olympic Tcrch relay Piemcmte e Lombardia"
+    },
+    {
+      "id": "fb-2026-01-08-309",
+      "canale": "facebook",
+      "data": "2026-01-08",
+      "testo": "Oltre 3,5 milioni di volte GRAZIE! . Altro"
+    },
+    {
+      "id": "fb-2026-01-05-310",
+      "canale": "facebook",
+      "data": "2026-01-05",
+      "testo": "Li riconoscete tutti? Sono i nostri \"Luoghi del Cuore\" in veste invernale e festiva, tra gli specchi dei nostri bellissimi laghi Maggiore, d'Orta e di Mergozzo!... Altro"
+    },
+    {
+      "id": "fb-2026-01-02-311",
+      "canale": "facebook",
+      "data": "2026-01-02",
+      "testo": "Dalle Valli dell'Ossola, con i tipici villaggi alpini imbiancati dalla neve, alle a cittadine affacciate su Lago Maggiore, d'Orta e di Mergozzo, i borghi sto... pei tep"
     }
   ]
 }
