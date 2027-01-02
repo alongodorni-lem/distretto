@@ -17,7 +17,7 @@ const fallbackSince = "2026-12-25T00:00:00+01:00";
 const sessions = new Map();
 const SESSION_MS = 12 * 60 * 60 * 1000;
 let running = false;
-let job = { status: "idle" };
+let job = { status: "idle", kind: "sync" };
 
 if (!password) {
   console.error("ADMIN_PASSWORD mancante.");
@@ -161,9 +161,40 @@ function wantsJson(req) {
   return String(req.headers.accept || "").includes("application/json");
 }
 
+async function runSocialUpdate() {
+  running = true;
+  job = { status: "running", kind: "social", startedAt: new Date().toISOString() };
+  try {
+    const refresh = await runNode("scripts/admin/refresh-social.mjs", ["--days=30"]);
+    if (refresh.code !== 0) throw new Error(refresh.out || "Aggiornamento social non riuscito");
+    const result = parseSyncResult(refresh.out) || {};
+    job = {
+      status: "done",
+      kind: "social",
+      finishedAt: new Date().toISOString(),
+      message: `Contenuti social aggiornati: Facebook ${result.facebook || 0}, Instagram ${result.instagram || 0}.`,
+      result,
+    };
+  } catch (error) {
+    job = {
+      status: "error",
+      kind: "social",
+      finishedAt: new Date().toISOString(),
+      message: error.message || "Aggiornamento social non riuscito.",
+    };
+  } finally {
+    running = false;
+  }
+}
+
+async function runSocialCron() {
+  if (running) return;
+  await runNode("scripts/admin/cron-social.mjs");
+}
+
 async function runUpdate() {
   running = true;
-  job = { status: "running", startedAt: new Date().toISOString() };
+  job = { status: "running", kind: "sync", startedAt: new Date().toISOString() };
   try {
     const since = lastUpdateAt();
     const sync = archiveReady()
@@ -176,6 +207,7 @@ async function runUpdate() {
     const report = { ...result, since: result.since || since, lastSuccessAt: updatedAt, deploy };
     job = {
       status: "done",
+      kind: "sync",
       finishedAt: new Date().toISOString(),
       lastSuccessAt: updatedAt,
       lastUpdateLabel: formatRome(updatedAt),
@@ -185,6 +217,7 @@ async function runUpdate() {
   } catch (error) {
     job = {
       status: "error",
+      kind: "sync",
       finishedAt: new Date().toISOString(),
       message: error.message || "Importazione non riuscita.",
     };
@@ -267,7 +300,8 @@ const server = createServer(async (req, res) => {
 
   if (req.method === "POST" && url.pathname === "/admin/azione") {
     const body = new URLSearchParams(await readBody(req));
-    if (body.get("azione") !== "sync") {
+    const azione = body.get("azione");
+    if (azione !== "sync" && azione !== "social") {
       if (wantsJson(req)) {
         json(res, 400, { status: "error", message: "Azione non valida." });
         return;
@@ -278,16 +312,17 @@ const server = createServer(async (req, res) => {
     }
     if (running) {
       if (wantsJson(req)) {
-        json(res, 202, { status: "running" });
+        json(res, 202, { status: "running", kind: job.kind || azione });
         return;
       }
       res.writeHead(200, headers());
-      res.end(page("Area riservata", `<p class="sync-status">Importazione in corso, attendere...</p><p><a href="/admin">Torna all'area riservata</a></p>`));
+      res.end(page("Area riservata", `<p class="sync-status">Operazione in corso, attendere...</p><p><a href="/admin">Torna all'area riservata</a></p>`));
       return;
     }
     running = true;
-    job = { status: "running", startedAt: new Date().toISOString() };
-    runUpdate();
+    job = { status: "running", kind: azione, startedAt: new Date().toISOString() };
+    if (azione === "social") runSocialUpdate();
+    else runUpdate();
     if (wantsJson(req)) {
       json(res, 202, { status: "running" });
       return;
@@ -310,3 +345,7 @@ const server = createServer(async (req, res) => {
 server.listen(port, host, () => {
   console.log(`Admin live su http://${host}:${port}/admin`);
 });
+
+const SOCIAL_CRON_MS = 24 * 60 * 60 * 1000;
+setTimeout(() => { runSocialCron().catch(() => {}); }, 30000);
+setInterval(() => { runSocialCron().catch(() => {}); }, SOCIAL_CRON_MS);

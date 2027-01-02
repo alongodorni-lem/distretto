@@ -7,3 +7,4 @@ node_modules/
 data/archive/
 data/logs/
 data/cache/
+data/admin/social-state.json

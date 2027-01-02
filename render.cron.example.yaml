@@ -66,3 +66,13 @@ services:
         sync: false
       - key: DATABASE_URL
         sync: false
+
+  - type: cron
+    name: distretto-social-monthly
+    runtime: node
+    schedule: "0 6 * * *"
+    buildCommand: npm ci
+    startCommand: npm run social:cron
+    envVars:
+      - key: CHROME_PATH
+        sync: false

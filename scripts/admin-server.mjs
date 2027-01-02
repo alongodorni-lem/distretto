@@ -105,6 +105,7 @@ const ACTIONS = {
   hospitality: { script: "scripts/drupal/sync.mjs", args: ["--group=hospitality"] },
   check: { script: "scripts/drupal/check.mjs", args: ["--group=all"] },
   reconcile: { script: "scripts/drupal/reconcile.mjs", args: [] },
+  social: { script: "scripts/admin/refresh-social.mjs", args: ["--days=30"] },
 };
 
 async function dashboardHtml() {
@@ -198,11 +199,13 @@ const server = createServer(async (req, res) => {
       res.end(page("Azione non valida", `<p class="err">Azione non valida</p><p><a href="/riservato">Torna all'area riservata</a></p>`));
       return;
     }
-    const lock = await readLock();
-    if (lock?.pid) {
-      res.writeHead(409, headers());
-      res.end(page("Area riservata", `<p class="err">Sincronizzazione già in corso.</p><p><a href="/riservato">Torna all'area riservata</a></p>`));
-      return;
+    if (body.get("azione") !== "social") {
+      const lock = await readLock();
+      if (lock?.pid) {
+        res.writeHead(409, headers());
+        res.end(page("Area riservata", `<p class="err">Sincronizzazione già in corso.</p><p><a href="/riservato">Torna all'area riservata</a></p>`));
+        return;
+      }
     }
     const result = await runScript(action.script, action.args);
     res.writeHead(result.code === 0 ? 200 : 500, headers());
@@ -237,3 +240,10 @@ const server = createServer(async (req, res) => {
 server.listen(port, host, () => {
   console.log(`Area riservata su http://${host}:${port}/riservato`);
 });
+
+const SOCIAL_CRON_MS = 24 * 60 * 60 * 1000;
+async function runSocialCron() {
+  await runScript("scripts/admin/cron-social.mjs");
+}
+setTimeout(() => { runSocialCron().catch(() => {}); }, 30000);
+setInterval(() => { runSocialCron().catch(() => {}); }, SOCIAL_CRON_MS);
