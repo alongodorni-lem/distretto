@@ -82,11 +82,11 @@ export function page(title, body) {
     .num{text-align:right;white-space:normal}
     .inc{display:block;margin-top:.15rem;color:#0b6b3a;font-weight:600;font-size:11px;white-space:normal}
     table.soci col.nome{width:11%} table.soci col.cap{width:8.5%} table.soci col.pct{width:4%}
-    table.soci col.n{width:4.6%} table.soci col.iat{width:8%} table.soci col.score{width:6%}
+    table.soci col.n{width:4.4%} table.soci col.iat{width:8%} table.soci col.score{width:6%}
     table.soci col.vs{width:11%}
-    table.altri col.id{width:3.5%} table.altri col.nome{width:16%} table.altri col.tipo{width:9%}
-    table.altri col.cap{width:9%} table.altri col.pct{width:4.5%} table.altri col.n{width:6%}
-    table.altri col.score{width:8%} table.altri col.vs{width:9%} table.altri col.promo{width:11%}
+    table.altri col.id{width:3.5%} table.altri col.nome{width:15%} table.altri col.tipo{width:8%}
+    table.altri col.cap{width:8.5%} table.altri col.pct{width:4.5%} table.altri col.n{width:5.5%}
+    table.altri col.score{width:8%} table.altri col.vs{width:9%} table.altri col.promo{width:10%}
     button[disabled]{opacity:.55;cursor:not-allowed}
   </style>
   </head><body>${body}</body></html>`;
@@ -202,6 +202,7 @@ export function actionForms({ local = true, live = false, lastUpdateAt = "" } = 
         const response = await fetch("/admin/stato", { credentials: "same-origin", cache: "no-store" });
         if (!response.ok) throw new Error("Stato aggiornamento non disponibile.");
         const payload = await response.json();
+        if (payload.kind && payload.kind !== "sync") return;
         if (payload.status === "running") {
           show("Importazione in corso, attendere...", "");
           timer = window.setTimeout(() => { poll().catch(fail); }, 2000);
@@ -235,7 +236,7 @@ export function actionForms({ local = true, live = false, lastUpdateAt = "" } = 
       fetch("/admin/stato", { credentials: "same-origin", cache: "no-store" })
         .then((response) => response.ok ? response.json() : null)
         .then((payload) => {
-          if (!payload) return;
+          if (!payload || (payload.kind && payload.kind !== "sync")) return;
           if (payload.status === "running") {
             button.disabled = true;
             show("Importazione in corso, attendere...", "");
@@ -268,6 +269,93 @@ export function actionForms({ local = true, live = false, lastUpdateAt = "" } = 
     <p><a href="/riservato/log">Visualizza log</a></p>`;
 }
 
+export function socialRefreshForms({ local = true, live = false, social = {} } = {}) {
+  const rilevato = social.rilevatoIl || "non ancora eseguita";
+  const note = `Ultimo controllo social: ${rilevato}. Il pulsante legge Facebook e Instagram degli ultimi 30 giorni, aggiorna la colonna Contenuti social e ricalcola la presenza. Lo stesso controllo parte in automatico ogni 30 giorni.`;
+  if (!local && !live) {
+    return `
+    <p class="note">${escapeHtml(note)}</p>
+    <p><button type="button" disabled>AGGIORNA CONTENUTI SOCIAL</button></p>`;
+  }
+  if (live) {
+    return `
+    <p class="note" id="social-note">${escapeHtml(note)}</p>
+    <form id="social-form" method="post" action="/admin/azione"><input type="hidden" name="azione" value="social"><button id="social-button">AGGIORNA CONTENUTI SOCIAL</button></form>
+    <p id="social-status" class="sync-status" hidden></p>
+    <script>
+    (() => {
+      const form = document.getElementById("social-form");
+      const button = document.getElementById("social-button");
+      const status = document.getElementById("social-status");
+      if (!form || !button || !status) return;
+      let timer = 0;
+      const show = (text, kind) => {
+        status.hidden = false;
+        status.className = "sync-status " + (kind || "");
+        status.textContent = text;
+      };
+      const renderDone = (payload) => {
+        button.disabled = false;
+        if (payload.status === "error") {
+          show(payload.message || "Aggiornamento social non riuscito.", "err");
+          return;
+        }
+        show(payload.message || "Contenuti social aggiornati.", "ok");
+        window.setTimeout(() => location.reload(), 800);
+      };
+      const poll = async () => {
+        const response = await fetch("/admin/stato", { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) throw new Error("Stato aggiornamento social non disponibile.");
+        const payload = await response.json();
+        if (payload.kind && payload.kind !== "social") return;
+        if (payload.status === "running") {
+          show("Controllo dei contenuti social in corso, attendere...", "");
+          timer = window.setTimeout(() => { poll().catch(fail); }, 2000);
+          return;
+        }
+        if (payload.status === "done" || payload.status === "error") renderDone(payload);
+      };
+      const fail = (error) => {
+        button.disabled = false;
+        show(error.message || "Aggiornamento social non riuscito.", "err");
+      };
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        show("Controllo dei contenuti social in corso, attendere...", "");
+        try {
+          const response = await fetch("/admin/azione", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
+            body: "azione=social",
+          });
+          const payload = await response.json();
+          if (!response.ok && payload.status !== "running") throw new Error(payload.message || "Aggiornamento social non riuscito.");
+          await poll();
+        } catch (error) {
+          fail(error);
+        }
+      });
+      fetch("/admin/stato", { credentials: "same-origin", cache: "no-store" })
+        .then((response) => response.ok ? response.json() : null)
+        .then((payload) => {
+          if (!payload || payload.kind !== "social") return;
+          if (payload.status === "running") {
+            button.disabled = true;
+            show("Controllo dei contenuti social in corso, attendere...", "");
+            poll().catch(fail);
+          }
+        })
+        .catch(() => {});
+    })();
+    </script>`;
+  }
+  return `
+    <p class="note">${escapeHtml(note)}</p>
+    <form method="post" action="/riservato/azione"><input type="hidden" name="azione" value="social"><button>AGGIORNA CONTENUTI SOCIAL</button></form>`;
+}
+
 export function comuneTable(rows) {
   const body = rows.map((row) => `<tr>
     <td>${escapeHtml(row.nome)}</td>
@@ -277,6 +365,7 @@ export function comuneTable(rows) {
     <td class="num">${row.counts.eventiOnline}</td>
     <td class="num">${row.counts.eventiPassati}</td>
     <td class="num">${row.counts.strutture}</td>
+    <td class="num">${row.counts.sociali || 0}</td>
     <td class="num">${row.presenza}</td>
     <td class="num">${euro(row.iatQuota2026)}${row.iatNote ? `<div class="note">${escapeHtml(row.iatNote)}</div>` : ""}</td>
     <td class="num">${num(row.punteggio)}</td>
@@ -290,13 +379,13 @@ export function comuneTable(rows) {
   return `<div class="wrap"><table class="soci">
     <colgroup>
       <col class="nome"><col class="cap"><col class="pct">
-      <col class="n"><col class="n"><col class="n"><col class="n"><col class="n">
+      <col class="n"><col class="n"><col class="n"><col class="n"><col class="n"><col class="n">
       <col class="iat"><col class="score"><col class="score"><col class="vs">
       <col class="score"><col class="vs">
     </colgroup>
     <thead><tr>
       <th>Comune socio</th><th>Capitale</th><th>%</th>
-      <th>Attrattori</th><th>Eventi online</th><th>Eventi passati</th><th>Strutture</th><th>Presenza</th>
+      <th>Attrattori</th><th>Eventi online</th><th>Eventi passati</th><th>Strutture</th><th>Contenuti social</th><th>Presenza</th>
       <th>IAT 2026 ricevuto</th><th>Punteggio capitale/presenza</th><th>Presenza attesa da capitale</th><th>Vs quota capitale</th>
       <th>Punteggio globale</th><th>Vs globale portale+IAT</th>
     </tr></thead>
@@ -304,7 +393,7 @@ export function comuneTable(rows) {
     <tfoot><tr>
       <td>Totale</td>
       <td class="num">${euro(totaleCapitale)}<span class="inc">+${euro(totaleIncremento)} da aggiungere</span></td>
-      <td colspan="12"></td>
+      <td colspan="13"></td>
     </tr></tfoot>
   </table></div>`;
 }
@@ -320,6 +409,7 @@ export function altriTable(rows) {
     <td class="num">${row.unmatched ? "non abbinato" : row.counts.eventiOnline}</td>
     <td class="num">${row.unmatched ? "non abbinato" : row.counts.eventiPassati}</td>
     <td class="num">${row.unmatched ? "non abbinato" : row.counts.strutture}</td>
+    <td class="num">${row.unmatched ? "non abbinato" : (row.counts.sociali || 0)}</td>
     <td class="num">${row.unmatched ? "n.d." : row.presenza}</td>
     <td class="num">${row.unmatched ? "n.d." : num(row.punteggio)}</td>
     <td class="${confrontoClass(row.confronto)}">${escapeHtml(row.confronto)}</td>
@@ -330,19 +420,19 @@ export function altriTable(rows) {
   return `<div class="wrap"><table class="altri">
     <colgroup>
       <col class="id"><col class="nome"><col class="tipo"><col class="cap"><col class="pct">
-      <col class="n"><col class="n"><col class="n"><col class="n"><col class="n">
+      <col class="n"><col class="n"><col class="n"><col class="n"><col class="n"><col class="n">
       <col class="score"><col class="vs"><col class="promo">
     </colgroup>
     <thead><tr>
       <th>ID</th><th>Socio</th><th>Tipo</th><th>Capitale</th><th>%</th>
-      <th>Attrattori</th><th>Eventi online</th><th>Eventi passati</th><th>Strutture</th><th>Presenza</th>
+      <th>Attrattori</th><th>Eventi online</th><th>Eventi passati</th><th>Strutture</th><th>Contenuti social</th><th>Presenza</th>
       <th>Punteggio capitale/presenza</th><th>Vs quota capitale</th><th>Promozioni</th>
     </tr></thead>
     <tbody>${body}</tbody>
     <tfoot><tr>
       <td></td><td>Totale</td><td></td>
       <td class="num">${euro(totaleCapitale)}<span class="inc">+${euro(totaleIncremento)} da aggiungere</span></td>
-      <td colspan="9"></td>
+      <td colspan="10"></td>
     </tr></tfoot>
   </table></div>`;
 }
@@ -403,11 +493,14 @@ export function dashboardBody({
     ${actionForms({ local, live, lastUpdateAt })}
     <h2>Contenuti pubblicati sul portale</h2>
     <p>Attrattori (luoghi): ${report.publishedTotals.attrattori} · Eventi online: ${report.publishedTotals.eventiOnline} · Eventi passati: ${report.publishedTotals.eventiPassati} · Strutture ricettive: ${report.publishedTotals.strutture} · Eventi senza data: ${report.publishedTotals.eventiSenzaData}</p>
+    <p>Contenuti social letti: ${report.social?.posts || 0} · peso ${report.social?.peso ?? 1} · Facebook ${escapeHtml(report.social?.fonti?.facebook || "")} · Instagram ${escapeHtml(report.social?.fonti?.instagram || "")}</p>
     ${archiveTable}
     ${eventsBlock}
     <h2>Come si calcolano i punteggi</h2>
     <ul>
       <li>Presenza portale = attrattori + eventi online + eventi passati + strutture ricettive.</li>
+      <li>Contenuti social = numero di post Facebook e Instagram del Distretto che citano il socio. Non si riportano i singoli link. Peso di un contenuto social = ${report.social?.peso ?? 1}. Presenza = presenza portale + contenuti social × peso.</li>
+      <li>Rilevazione social del ${escapeHtml(report.social?.rilevatoIl || "")}: ${report.social?.facebook || 0} post Facebook e ${report.social?.instagram || 0} post Instagram. ${escapeHtml(report.social?.copertura?.nota || "")}</li>
       <li>Il capitale sociale è ciò che il socio possiede e ha messo. La quota IAT 2026 è un beneficio ricevuto dal Comune per la gestione degli uffici IAT: non si somma al capitale e non è un investimento del Comune.</li>
       <li>Punteggio di ottimizzazione = capitale sociale posseduto / presenza portale. Un valore alto indica poca presenza rispetto al capitale.</li>
       <li>Vs quota capitale: presenza attesa = (capitale del socio / capitale del gruppo) × presenza totale del gruppo. Questa colonna confronta solo la presenza sul portale con la quota di capitale. "Riceve di più" significa più contenuti di quanti ne spetterebbero dal solo capitale. Il numero tra parentesi è presenza − presenza attesa.</li>
@@ -424,6 +517,8 @@ export function dashboardBody({
     <p>Capitale sociale: PDF soci 2026, totale ${euro(report.fonti.totaleCapitalePdf)}, di cui Regione Piemonte ${euro(report.fonti.capitaleRegioneEsclusa)} esclusa. Capitale considerato: ${euro(report.fonti.totaleCapitaleEsclusaRegione)}.</p>
     <p>IAT: foglio 2025, Totale 2025 complessivo ${euro(report.fonti.totaleIat2025)} usato come quota 2026 ricevuta dai Comuni, non come capitale versato.</p>
     <p>Medie Comuni: capitale ${euro(report.averages.comuneCapitale)}, presenza ${num(report.averages.comunePresenza, 0)}, IAT ricevuto ${euro(report.averages.comuneIat)}, benefici totali ${euro(report.averages.comuneBenefici)}. Valore di un contenuto sul portale: ${euro(report.averages.valoreUnitarioPresenza)}.</p>
+    <h2>Soci</h2>
+    ${socialRefreshForms({ local, live, social: report.social || {} })}
     <h2>Comuni soci</h2>
     ${comuneTable(report.comuni)}
     <h2>Soci privati e altri enti</h2>

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { eventStatus, romeToday } from "../lib/event-rules.mjs";
+import { loadSocialArchive, matchSocialPosts } from "./social.mjs";
 
 const ROOT = path.resolve(".");
 
@@ -56,11 +57,17 @@ function eventBucket(item, today) {
 }
 
 function emptyCounts() {
-  return { attrattori: 0, eventiOnline: 0, eventiPassati: 0, strutture: 0, eventiSenzaData: 0 };
+  return { attrattori: 0, eventiOnline: 0, eventiPassati: 0, strutture: 0, eventiSenzaData: 0, sociali: 0 };
+}
+
+export const PESO_CONTENUTI_SOCIAL = 1;
+
+function presenzaPortale(counts) {
+  return counts.attrattori + counts.eventiOnline + counts.eventiPassati + counts.strutture;
 }
 
 function presenza(counts) {
-  return counts.attrattori + counts.eventiOnline + counts.eventiPassati + counts.strutture;
+  return presenzaPortale(counts) + (counts.sociali || 0) * PESO_CONTENUTI_SOCIAL;
 }
 
 function addItem(counts, item, today) {
@@ -227,6 +234,14 @@ export async function buildAdminReport() {
   const strutture = await readJson(path.join(ROOT, "data/archive/struttura.json"), []);
   const eventi = await readJson(path.join(ROOT, "data/archive/evento.json"), []);
   const published = [...luoghi, ...strutture, ...eventi].filter((item) => item.status !== false);
+  const socialArchive = await loadSocialArchive();
+  const socialBySocio = matchSocialPosts(
+    capitalePdf.soci.map((row) => {
+      const base = byId.get(row.id) || {};
+      return { id: row.id, nome: row.nome, tipo: base.tipo || "", comune: base.comune || null };
+    }),
+    socialArchive,
+  );
 
   const publishedTotals = emptyCounts();
   for (const item of published) addItem(publishedTotals, item, today);
@@ -268,11 +283,14 @@ export async function buildAdminReport() {
     for (const item of published) {
       if (comuniOf(item).includes(needle)) addItem(counts, item, today);
     }
+    const social = socialBySocio.get(socio.id) || { facebook: 0, instagram: 0, totale: 0 };
+    counts.sociali = social.totale;
     const unmatched = !needle;
     const iatInfo = iatByComune.get(needle) || null;
     return {
       ...socio,
       counts,
+      social,
       unmatched,
       iatQuota2026: iatInfo ? iatInfo.quota2026 : 0,
       iatNote: iatInfo
@@ -299,13 +317,16 @@ export async function buildAdminReport() {
         }
       }
     }
-    const hasReliableKey = !skipMatch && (Boolean(socio.sito) || reasons.size > 0);
+    const social = socialBySocio.get(socio.id) || { facebook: 0, instagram: 0, totale: 0 };
+    counts.sociali = skipMatch ? 0 : social.totale;
+    const hasReliableKey = !skipMatch && (Boolean(socio.sito) || reasons.size > 0 || social.totale > 0);
     const unmatched = !hasReliableKey;
     return {
       ...socio,
       counts,
+      social: skipMatch ? { facebook: 0, instagram: 0, totale: 0 } : social,
       unmatched,
-      matchReasons: [...reasons],
+      matchReasons: [...reasons, ...(social.totale > 0 && !skipMatch ? ["social"] : [])],
       promozioni: [],
     };
   });
@@ -353,6 +374,15 @@ export async function buildAdminReport() {
     },
     publishedTotals,
     publishedCount: published.length,
+    social: {
+      peso: PESO_CONTENUTI_SOCIAL,
+      posts: (socialArchive.posts || []).length,
+      facebook: (socialArchive.posts || []).filter((post) => post.canale === "facebook").length,
+      instagram: (socialArchive.posts || []).filter((post) => post.canale === "instagram").length,
+      copertura: socialArchive.copertura || {},
+      fonti: socialArchive.fonti || {},
+      rilevatoIl: socialArchive.rilevatoIl || "",
+    },
     comuni: comuneRows,
     altri: altriRows,
     averages: {

@@ -23,6 +23,8 @@
     "test:events": "node scripts/test-events.mjs",
     "test:soci": "node data/source/verifica.mjs",
     "admin": "node scripts/admin-server.mjs",
+    "social:refresh": "node scripts/admin/refresh-social.mjs --days=30",
+    "social:cron": "node scripts/admin/cron-social.mjs",
     "bollettini": "node scripts/refresh-bollettini.mjs",
     "migration:map": "node scripts/build-redirect-map.mjs",
     "migration:sitemap": "node scripts/build-sitemap.mjs",
